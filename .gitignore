@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Optional Mac files
+.DS_Store
+# Local Netlify folder
+.netlify

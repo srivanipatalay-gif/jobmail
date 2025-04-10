@@ -1,0 +1,11 @@
+[build]
+  # This command is optional for simple function-only deploys, but good practice
+  command = "npm install"
+  # Directory containing the serverless functions
+  functions = "netlify/functions"
+
+# Optional: Redirects/rewrites if needed later
+# [[redirects]]
+#   from = "/api/*"
+#   to = "/.netlify/functions/:splat"
+#   status = 200
