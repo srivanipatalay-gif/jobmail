@@ -199,7 +199,7 @@ We potentially identified an email address: ${preExtractedEmail}.
 ${preferredRoles.join(", ")}
 
 **Task:**
-1. Extract the company name if clearly mentioned. If it's a message, the company might not be present. If not found or ambiguous, return "NA". Look for patterns like "at [Company Name]".
+1. Extract the company name from the job description. Usually in email the text after @ sign is company's name you can format (remove .com or any if there is, Make usual formatting like making First letter capital, adding space because in email its always Continuous) that to name and use it if name is clearly not mentioned but If not found, return "NA".
 2. Extract all possible job roles/titles mentioned (output as an array in "rolesFound"). If no role is explicitly mentioned (common in messages), try to infer it from the context or if not possible, default to "Relevant Role".
 3. From the roles found/inferred, choose the single best matching role from the Preferred Roles list above. If none match or only "Relevant Role" was found, return the most appropriate role found, or "Relevant Role" if nothing specific is identified. This chosen role should be placed in the "chosenRole" field.
 4. Provide a concise "jobSummary" focusing on key responsibilities, required skills, or the core topic of the message. Keep it brief and relevant for email tailoring. Exclude pleasantries or irrelevant details.
