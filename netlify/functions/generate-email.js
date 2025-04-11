@@ -1,4 +1,4 @@
-// File: netlify/functions/generate-email.js
+// File: /AI Email Extension Dev - Migration/Server/JobMail_AI/netlify/functions/generate-email.js
 
 const { connectToDatabase } = require('./utils/database');
 const fetch = require('node-fetch'); // Ensure node-fetch@2 is installed
@@ -215,7 +215,7 @@ ${preferredRoles.join(", ")}
 }
 `;
         // Use lower temperature for extraction
-        const extractionResultData = await callGeminiWithRetry(extractionPrompt, geminiApiKey, "gemini-2.0-flash", 0.3);
+        const extractionResultData = await callGeminiWithRetry(extractionPrompt, geminiApiKey, "gemini-2.0-flash", 0.3); // Changed model name to recommended
 
         // Parse the extracted JSON content
         let geminiContentText = extractionResultData.candidates[0].content.parts[0].text.trim();
@@ -275,7 +275,7 @@ ${resumeText}
 ${resumeText}
 `;
         // Use higher temperature for generation
-        const generationResultData = await callGeminiWithRetry(generationPrompt, geminiApiKey, "gemini-2.0-flash", 0.6);
+        const generationResultData = await callGeminiWithRetry(generationPrompt, geminiApiKey, "gemini-2.0-flash", 0.6); // Changed model name to recommended
 
         let finalEmailContent = generationResultData.candidates[0].content.parts[0].text.trim();
         // Basic cleaning (remove potential markdown/preamble) - Reuse original logic
@@ -302,16 +302,18 @@ ${resumeText}
             count: newUsageCount, limit: limit, isPremium: isPremium, canSend: newUsageCount < limit
         };
 
+        // ***** CHANGE: Return extractedData *****
         return {
             statusCode: 200,
             body: JSON.stringify({
                 emailContent: finalEmailContent,
-                // Optionally, return extracted data too if the client needs it for subject/recipient
-                // extractedData: jobDataForGeneration,
+                // Include the extracted and refined data for the client
+                extractedData: jobDataForGeneration,
                 usage: finalUsage
             }),
              headers: { 'Content-Type': 'application/json' }
         };
+        // ***** END CHANGE *****
 
     } catch (error) { // Catch errors from DB calls or API calls
         console.error(`Error in handler for user ${userId}:`, error);
