@@ -257,22 +257,27 @@ You are a professional career coach specializing in crafting compelling job appl
 **Candidate's Resume Snippets (Use for relevant skills/experience):**
 ${resumeText}
 
-**Task:** Generate a professional email body based on the context.
-
-**Guidelines:**
-1.  **Opening:** Start appropriately. Avoid "I hope this email finds you well."
-2.  **Purpose:** Clearly state the reason for writing. Mention the role if applying.
-3.  **Connection:** Briefly connect background to opportunity using resume snippets.
-4.  **Enthusiasm (if applicable):** Express genuine interest.
-5.  **Call to Action/Closing:** Suggest next steps. Professional closing.
-6.  **Signature:** End with candidate's name and phone (extract from resume text if possible).
-7.  **Resume Mention (if applying):** State resume is attached/available.
-8.  **Length:** Concise, 150-250 words.
-9.  **Tone:** Professional, clear, tailored.
-10. **CRITICAL:** Output ONLY the email body. No "Subject:", no "Dear...", no notes, no preamble.
-
-**Candidate Resume Details (for Name/Phone extraction):**
+**Candidate Resume Details**
 ${resumeText}
+
+**Email Requirements:**
+1. **Introduction:** Briefly introduce yourself, mentioning most recent work in AI and full-stack.
+2. **Skills & Experiences:** Highlight 2-3 specific skills or experiences from your resume that directly relate to the job role at ${jobDataForGeneration.company === 'NA' ? 'The organization' : jobDataForGeneration.company}. Do not include numerical values; focus on the impact you made.
+3. **Interest:** Express genuine enthusiasm for the company and the specific position.
+4. **Closing:** Include a final sign-off note and candidate name from resume along with Phone Number if available.
+5. **Length:** Aim for 150-250 words to ensure the email is concise yet comprehensive.
+6. **Attachments:** Mention that you have attached your resume for their review.
+7. **Tone:** Maintain a professional and enthusiastic tone throughout. Never say "Dear" in beginning, you can say "Greetings" or any words like that.
+
+**Additional Instructions:**
+- Ensure the email is unique and avoids repetitive phrases.
+- Do not include any placeholders or generic statements like "I hope this finds you well."
+- Do not add any introductory text, explanations, or notes (e.g., "Here's a draft email...").
+- The email should be tailored specifically to the job and company details provided.
+- Personalization and uniqueness are critical to avoid spam filters.
+- **Do not include the subject line or jargon in the email body.**
+
+**Task:** Generate a email body based on the context.
 `;
         // Use higher temperature for generation
         const generationResultData = await callGeminiWithRetry(generationPrompt, geminiApiKey, "gemini-2.0-flash", 0.6); // Changed model name to recommended
