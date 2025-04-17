@@ -39,7 +39,7 @@ exports.handler = async (event, context) => {
             const options = {
                 amount: amountINR, // amount in the smallest currency unit (paise)
                 currency: currency,
-                receipt: `receipt_order_${paymentId}`, // Unique receipt ID
+                receipt: paymentId, // Unique receipt ID
                 notes: { // Add any custom notes if needed
                     paymentId: paymentId,
                     userId: userId
