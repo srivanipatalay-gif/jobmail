@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // --- PayPal Initialization and Handling ---
     function initializePayPal() {
-        loadScript(`https://www.paypal.com/sdk/js?client-id=${paymentData.paypalClientId}¤cy=${paymentData.currency}`)
+        loadScript(`https://www.paypal.com/sdk/js?client-id=${paymentData.paypalClientId}&currency=${paymentData.currency}`)
             .then(() => {
                 if (!window.paypal) {
                      throw new Error("PayPal SDK loaded but 'paypal' object not found.");
