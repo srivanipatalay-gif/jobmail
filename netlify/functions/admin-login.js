@@ -1,4 +1,3 @@
-// Server/JobMail_AI/netlify/functions/admin-login.js
 const { connectToDatabase } = require('./utils/database');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
@@ -6,7 +5,6 @@ const jwt = require('jsonwebtoken');
 const JWT_SECRET = process.env.JWT_SECRET;
 if (!JWT_SECRET) {
     console.error("FATAL ERROR: JWT_SECRET environment variable is not set.");
-    // In a real app, you might prevent startup or return a specific error
 }
 
 exports.handler = async (event, context) => {
@@ -34,7 +32,6 @@ exports.handler = async (event, context) => {
             return { statusCode: 401, body: JSON.stringify({ error: 'Invalid credentials' }) };
         }
 
-        // Verify password
         const isMatch = await bcrypt.compare(password, admin.passwordHash);
 
         if (!isMatch) {
@@ -42,17 +39,16 @@ exports.handler = async (event, context) => {
             return { statusCode: 401, body: JSON.stringify({ error: 'Invalid credentials' }) };
         }
 
-        // --- Password is valid - Generate JWT ---
         const payload = {
-            userId: admin._id, // Use MongoDB ObjectId as internal ID
+            userId: admin._id, 
             email: admin.email,
-            role: admin.role || 'admin' // Use role from DB or default
+            role: admin.role || 'admin'
         };
 
         const token = jwt.sign(
             payload,
             JWT_SECRET,
-            { expiresIn: '8h' } // Token valid for 8 hours
+            { expiresIn: '8h' }
         );
 
         console.log(`Successful login for admin: ${email}`);
@@ -62,7 +58,7 @@ exports.handler = async (event, context) => {
                 success: true,
                 message: 'Login successful',
                 token: token,
-                admin: { email: admin.email, role: admin.role || 'admin' } // Send back basic admin info
+                admin: { email: admin.email, role: admin.role || 'admin' }
             }),
             headers: { 'Content-Type': 'application/json' }
         };
@@ -75,5 +71,4 @@ exports.handler = async (event, context) => {
             headers: { 'Content-Type': 'application/json' }
         };
     }
-    // MongoDB connection closing is handled globally or by cache timeout
 };

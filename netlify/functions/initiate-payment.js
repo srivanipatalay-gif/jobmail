@@ -1,30 +1,28 @@
-// Server/JobMail_AI/netlify/functions/initiate-payment.js
 const { connectToDatabase } = require('./utils/database');
 const { v4: uuidv4 } = require('uuid');
-const Razorpay = require('razorpay'); // Need to install razorpay: npm install razorpay
+const Razorpay = require('razorpay');
 
 exports.handler = async (event, context) => {
     if (event.httpMethod !== 'POST') {
         return { statusCode: 405, body: 'Method Not Allowed' };
     }
 
-    const { userId, gateway } = JSON.parse(event.body); // Expect { userId: "...", gateway: "razorpay" }
+    const { userId, gateway } = JSON.parse(event.body);
 
     if (!userId || !gateway) {
         return { statusCode: 400, body: JSON.stringify({ error: 'Missing userId or gateway' }) };
     }
 
-    // Check if user exists (optional but good practice)
-    // const db = await connectToDatabase();
-    // const usersCollection = db.collection('users');
-    // const user = await usersCollection.findOne({ userId: userId });
-    // if (!user) {
-    //     return { statusCode: 404, body: JSON.stringify({ error: 'User not found' }) };
-    // }
+    const db = await connectToDatabase();
+    const usersCollection = db.collection('users');
+    const user = await usersCollection.findOne({ userId: userId });
+    if (!user) {
+        return { statusCode: 404, body: JSON.stringify({ error: 'User not found' }) };
+    }
 
-    const paymentId = uuidv4(); // Our internal unique ID for this attempt
+    const paymentId = uuidv4();
     const amountINR = parseInt(process.env.PREMIUM_PRICE_INR || '17000', 10);
-    const currency = 'INR'; // Hardcode for Razorpay for now
+    const currency = 'INR';
 
     try {
         const db = await connectToDatabase();
@@ -37,10 +35,10 @@ exports.handler = async (event, context) => {
             });
 
             const options = {
-                amount: amountINR, // amount in the smallest currency unit (paise)
+                amount: amountINR,
                 currency: currency,
-                receipt: paymentId, // Unique receipt ID
-                notes: { // Add any custom notes if needed
+                receipt: paymentId,
+                notes: {
                     paymentId: paymentId,
                     userId: userId
                 }
@@ -53,12 +51,11 @@ exports.handler = async (event, context) => {
                  throw new Error(order.error?.description || 'Razorpay order creation failed');
             }
 
-            // Store pending payment in DB BEFORE returning to client
             const paymentRecord = {
                 userId: userId,
                 paymentId: paymentId,
                 gateway: 'razorpay',
-                gatewayOrderId: order.id, // Razorpay's Order ID
+                gatewayOrderId: order.id,
                 amount: amountINR,
                 currency: currency,
                 status: 'pending',
@@ -68,7 +65,6 @@ exports.handler = async (event, context) => {
             await paymentsCollection.insertOne(paymentRecord);
             console.log(`Pending payment ${paymentId} created for user ${userId}, Razorpay Order: ${order.id}`);
 
-            // Return OUR paymentId and the URL to the payment page
             const paymentPageUrl = `${process.env.APP_BASE_URL}/pay?paymentId=${paymentId}`;
 
             return {
@@ -76,13 +72,12 @@ exports.handler = async (event, context) => {
                 body: JSON.stringify({
                     success: true,
                     paymentId: paymentId,
-                    paymentPageUrl: paymentPageUrl // Send URL to the dedicated page
+                    paymentPageUrl: paymentPageUrl
                 }),
                  headers: { 'Content-Type': 'application/json' }
             };
 
         } else if (gateway === 'paypal') {
-            // TODO: Implement PayPal logic here in Phase 2
             return { statusCode: 501, body: JSON.stringify({ error: 'PayPal not yet implemented' }) };
         } else {
             return { statusCode: 400, body: JSON.stringify({ error: 'Unsupported gateway' }) };

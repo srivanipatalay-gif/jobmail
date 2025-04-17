@@ -1,6 +1,5 @@
-// Server/JobMail_AI/netlify/functions/webhook-razorpay.js
 const { connectToDatabase } = require('./utils/database');
-const crypto = require('crypto'); // Built-in Node.js module
+const crypto = require('crypto');
 
 exports.handler = async (event, context) => {
     if (event.httpMethod !== 'POST') {
@@ -9,9 +8,8 @@ exports.handler = async (event, context) => {
 
     const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
     const receivedSignature = event.headers['x-razorpay-signature'];
-    const rawBody = event.body; // Netlify provides the raw body
+    const rawBody = event.body;
 
-    // --- 1. Verify Webhook Signature ---
     try {
          const expectedSignature = crypto
             .createHmac('sha256', secret)
@@ -27,17 +25,15 @@ exports.handler = async (event, context) => {
          return { statusCode: 500, body: 'Signature verification error' };
     }
 
-    // --- 2. Process the Event (Signature is Valid) ---
     console.log("Razorpay Webhook Signature Verified. Processing event...");
     const body = JSON.parse(rawBody);
 
-    // Check if it's the event we care about: order.paid
     if (body.event === 'order.paid' && body.payload?.order?.entity) {
         const order = body.payload.order.entity;
         const razorpayOrderId = order.id;
-        const status = order.status; // should be 'paid'
-        const notes = order.notes; // Contains our paymentId and userId if added during creation
-        const paymentIdFromNotes = notes?.paymentId; // Retrieve our internal ID
+        const status = order.status;
+        const notes = order.notes;
+        const paymentIdFromNotes = notes?.paymentId;
 
         console.log(`Processing order.paid event for Razorpay Order ID: ${razorpayOrderId}, Status: ${status}`);
 
@@ -47,19 +43,16 @@ exports.handler = async (event, context) => {
                 const paymentsCollection = db.collection('payments');
                 const usersCollection = db.collection('users');
 
-                // Find the payment record using OUR paymentId from notes
                 const paymentRecord = await paymentsCollection.findOne({ paymentId: paymentIdFromNotes, status: 'pending' });
 
                 if (paymentRecord) {
                     console.log(`Found pending payment record ${paymentIdFromNotes} for user ${paymentRecord.userId}`);
 
-                     // Update payment status
                     const paymentUpdateResult = await paymentsCollection.updateOne(
                         { _id: paymentRecord._id },
                         { $set: { status: 'success', updatedAt: new Date() } }
                     );
 
-                     // Grant premium access to user
                     const durationMonths = parseInt(process.env.PREMIUM_DURATION_MONTHS || '1', 10);
                     const expirationDate = new Date();
                     expirationDate.setMonth(expirationDate.getMonth() + durationMonths);
@@ -70,7 +63,7 @@ exports.handler = async (event, context) => {
                             $set: {
                                 isPremium: true,
                                 premiumExpiration: expirationDate,
-                                updatedAt: new Date() // Optional: track user record update time
+                                updatedAt: new Date()
                             }
                         }
                     );
@@ -86,9 +79,7 @@ exports.handler = async (event, context) => {
                 }
             } catch (dbError) {
                 console.error('Database error processing Razorpay webhook:', dbError);
-                // Don't send 500 back to Razorpay if possible, as they might retry. Log thoroughly.
-                // If critical, maybe return 500, but be aware of retries.
-                 return { statusCode: 500, body: 'Database processing error' }; // Or 200 if you want to prevent retries
+                 return { statusCode: 500, body: 'Database processing error' };
             }
         } else {
              console.log(`Ignoring event: ${body.event} or Order Status: ${status} or missing paymentId in notes.`);
@@ -97,7 +88,5 @@ exports.handler = async (event, context) => {
         console.log(`Ignoring event type: ${body.event}`);
     }
 
-    // --- 3. Acknowledge Receipt ---
-    // Respond quickly to Razorpay to prevent timeouts/retries
     return { statusCode: 200, body: 'Webhook Received' };
 };

@@ -1,23 +1,12 @@
-// File: /AI Email Extension Dev - Migration/Server/JobMail_AI/netlify/functions/generate-email.js
-
 const { connectToDatabase } = require('./utils/database');
-const fetch = require('node-fetch'); // Ensure node-fetch@2 is installed
+const fetch = require('node-fetch');
 
-// Preferred roles list (can be defined here or loaded if needed)
 const preferredRoles = [
     "NodeJs Developer", "Full Stack Web", "Backend Developer", "Frontend Developer",
     "Software Engineer", "Web Developer", "Backend Engineer", "Frontend Engineer",
     "Full Stack Engineer", "Gen AI Engineer", "AI Engineer"
 ];
 
-/**
- * Helper function to build the Gemini API request configuration.
- * @param {string} prompt The prompt text.
- * @param {string} apiKey The Gemini API key.
- * @param {string} model The model name (e.g., "gemini-1.5-flash-latest").
- * @param {number} temperature The generation temperature.
- * @returns {object} { apiEndpoint, headers, body }
- */
 function buildApiRequestConfig(prompt, apiKey, model, temperature) {
     const apiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
     const headers = { 'Content-Type': 'application/json' };
@@ -30,7 +19,7 @@ function buildApiRequestConfig(prompt, apiKey, model, temperature) {
             temperature: temperature,
             // maxOutputTokens: 8192, // Optional
         },
-         safetySettings: [ // Explicitly set safety settings to BLOCK_NONE as requested
+         safetySettings: [
              { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
              { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
              { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
@@ -40,20 +29,9 @@ function buildApiRequestConfig(prompt, apiKey, model, temperature) {
     return { apiEndpoint, headers, body };
 }
 
-
-/**
- * Calls the Gemini API with retry logic.
- * @param {string} prompt The prompt for the API call.
- * @param {string} apiKey The Gemini API Key.
- * @param {string} model The model name to use.
- * @param {number} temperature The generation temperature.
- * @param {number} [retries=1] Number of remaining retries.
- * @returns {Promise<object>} The JSON response data from the API.
- * @throws {Error} Throws error on failure after retries.
- */
 async function callGeminiWithRetry(prompt, apiKey, model, temperature, retries = 1) {
     const { apiEndpoint, headers, body } = buildApiRequestConfig(prompt, apiKey, model, temperature);
-    const attemptNumber = 2 - retries; // Calculate attempt number for logging
+    const attemptNumber = 2 - retries;
 
     console.log(`Calling Gemini API (Attempt ${attemptNumber}). Endpoint: ${apiEndpoint.split('?')[0]}, Model: ${model}, Temp: ${temperature}`);
 
@@ -64,7 +42,6 @@ async function callGeminiWithRetry(prompt, apiKey, model, temperature, retries =
             body: JSON.stringify(body)
         });
 
-        // --- Error Handling ---
         if (!response.ok) {
             let errorBody;
             try {
@@ -75,19 +52,16 @@ async function callGeminiWithRetry(prompt, apiKey, model, temperature, retries =
             const errorMessage = errorBody.error?.message || `API Error (${response.status}): ${response.statusText}`;
             console.error(`Gemini API Error (Attempt ${attemptNumber}, Status ${response.status}):`, errorMessage, errorBody);
 
-            // Retry logic for specific server/rate limit errors
             if ((response.status === 500 || response.status === 503 || response.status === 429) && retries > 0) {
                 console.warn(`Retrying Gemini API call after ${response.status} error. Retries left: ${retries - 1}`);
-                await new Promise(resolve => setTimeout(resolve, 1000)); // Wait 1 second
+                await new Promise(resolve => setTimeout(resolve, 1000));
                 return callGeminiWithRetry(prompt, apiKey, model, temperature, retries - 1);
             }
-            throw new Error(errorMessage); // Throw for non-retried errors
+            throw new Error(errorMessage);
         }
 
-        // --- Success Handling ---
         const data = await response.json();
 
-        // Check for safety blocks or empty response structure
          if (!data.candidates || data.candidates.length === 0 || !data.candidates[0].content?.parts?.[0]?.text) {
              let blockReason = "Unknown reason or empty response";
              if (data.promptFeedback?.blockReason) {
@@ -98,22 +72,19 @@ async function callGeminiWithRetry(prompt, apiKey, model, temperature, retries =
                  blockReason = "Empty content part in response";
              }
               console.warn(`Gemini content possibly blocked or empty. Reason: ${blockReason}`, data);
-              // Throw a specific error for blocked/empty content to be caught by the main handler
               throw new Error(`Content generation blocked or empty: ${blockReason}`);
          }
 
         console.log(`Gemini API call (Attempt ${attemptNumber}) successful.`);
-        return data; // Return the full response data on success
+        return data;
 
     } catch (error) {
         console.error(`Error during fetch/processing Gemini response (Attempt ${attemptNumber}):`, error.message);
-        // Retry on network errors
          if (error instanceof Error && (error.message.includes('fetch') || error.message.includes('network') || error.name === 'FetchError') && retries > 0) {
              console.warn(`Retrying Gemini API call after fetch error. Retries left: ${retries - 1}`);
              await new Promise(resolve => setTimeout(resolve, 1000));
              return callGeminiWithRetry(prompt, apiKey, model, temperature, retries - 1);
          }
-        // Re-throw the error if retries exhausted or not a network error
         throw error;
     }
 }
@@ -146,13 +117,12 @@ exports.handler = async (event, context) => {
 
     let needsUpdate = false;
     let lastReset = null;
-    let extractedJobData = null; // To store data from the first call
+    let extractedJobData = null;
 
     try {
         const db = await connectToDatabase();
         const usersCollection = db.collection('users');
 
-        // --- 1. Fetch User and Check Usage ---
         const user = await usersCollection.findOne({ userId: userId });
         if (!user) { return { statusCode: 404, body: JSON.stringify({ error: 'User not found' }) }; }
 
@@ -181,10 +151,9 @@ exports.handler = async (event, context) => {
             };
         }
 
-        // --- 2. First API Call: Extract Job Data ---
         console.log(`Attempting job data extraction for user ${userId}. Current count: ${usageCount}`);
         const emailRegex = /([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/gi;
-        const preExtractedEmail = jobText.match(emailRegex)?.[0] || 'NA'; // Pre-extract email for the prompt
+        const preExtractedEmail = jobText.match(emailRegex)?.[0] || 'NA';
 
         const extractionPrompt = `
 You are an experienced HR Analyst skilled in extracting key details from job postings or LinkedIn messages.
@@ -214,12 +183,10 @@ ${preferredRoles.join(", ")}
 "email": "[email_value or NA]"
 }
 `;
-        // Use lower temperature for extraction
-        const extractionResultData = await callGeminiWithRetry(extractionPrompt, geminiApiKey, "gemini-2.0-flash", 0.3); // Changed model name to recommended
+        const extractionResultData = await callGeminiWithRetry(extractionPrompt, geminiApiKey, "gemini-2.0-flash", 0.3);
 
-        // Parse the extracted JSON content
         let geminiContentText = extractionResultData.candidates[0].content.parts[0].text.trim();
-        geminiContentText = geminiContentText.replace(/^```json\s*/, '').replace(/\s*```$/, ''); // Clean markdown
+        geminiContentText = geminiContentText.replace(/^```json\s*/, '').replace(/\s*```$/, '');
         try {
             extractedJobData = JSON.parse(geminiContentText);
             console.log(`Extraction successful for user ${userId}. Data:`, extractedJobData);
@@ -228,22 +195,18 @@ ${preferredRoles.join(", ")}
             throw new Error(`Failed to parse job data from AI response: ${jsonError.message}`);
         }
 
-        // Refine extracted data (handle potential inconsistencies)
         const finalEmail = (extractedJobData.email === 'NA' && preExtractedEmail !== 'NA') ? preExtractedEmail : (extractedJobData.email || "NA");
         const finalChosenRole = extractedJobData.chosenRole || (extractedJobData.rolesFound && extractedJobData.rolesFound.length > 0 ? extractedJobData.rolesFound[0] : "Relevant Role");
         const finalJobSummary = extractedJobData.jobSummary || "No summary extracted.";
         const finalCompany = extractedJobData.company || "NA";
 
-        // Prepare jobData object for the next step
         const jobDataForGeneration = {
             company: finalCompany,
-            role: finalChosenRole, // Use chosenRole field name consistently
+            role: finalChosenRole,
             email: finalEmail,
             summary: finalJobSummary
         };
 
-
-        // --- 3. Second API Call: Generate Email Body ---
         console.log(`Attempting email body generation for user ${userId}.`);
         const generationPrompt = `
 You are a professional career coach specializing in crafting compelling job application emails or professional replies based on context. Return ONLY the email body, with no additional text, preamble, or explanations.
@@ -279,50 +242,43 @@ ${resumeText}
 
 **Task:** Generate a email body based on the context.
 `;
-        // Use higher temperature for generation
-        const generationResultData = await callGeminiWithRetry(generationPrompt, geminiApiKey, "gemini-2.0-flash", 0.6); // Changed model name to recommended
+
+        const generationResultData = await callGeminiWithRetry(generationPrompt, geminiApiKey, "gemini-2.0-flash", 0.6);
 
         let finalEmailContent = generationResultData.candidates[0].content.parts[0].text.trim();
-        // Basic cleaning (remove potential markdown/preamble) - Reuse original logic
+
         finalEmailContent = finalEmailContent.replace(/^```(text|email)?\s*/i, '').replace(/\s*```$/, '');
         if (/^(here'?s|subject:|dear hiring manager)/i.test(finalEmailContent.substring(0, 50))) {
             console.warn(`Generated email for user ${userId} might contain unwanted preamble.`);
             finalEmailContent = finalEmailContent.replace(/^here'?s the email body:/i, '').trim();
             finalEmailContent = finalEmailContent.replace(/^dear hiring manager,?\s*/i, '').trim();
-            finalEmailContent = finalEmailContent.replace(/^subject:.*?\n/i, '').trim(); // Added subject removal
+            finalEmailContent = finalEmailContent.replace(/^subject:.*?\n/i, '').trim();
         }
 
         console.log(`Email body generation successful for user ${userId}.`);
 
-
-        // --- 4. Update Usage Count in DB (Only after BOTH calls succeed) ---
         const newUsageCount = usageCount + 1;
         const updateData = { $set: { emailCount: newUsageCount, lastReset: lastReset } };
         await usersCollection.updateOne({ userId: userId }, updateData);
-        needsUpdate = false; // Reset flag
+        needsUpdate = false;
         console.log(`Usage count updated for user ${userId} to ${newUsageCount}`);
 
-        // --- 5. Return Success Response ---
          const finalUsage = {
             count: newUsageCount, limit: limit, isPremium: isPremium, canSend: newUsageCount < limit
         };
 
-        // ***** CHANGE: Return extractedData *****
         return {
             statusCode: 200,
             body: JSON.stringify({
                 emailContent: finalEmailContent,
-                // Include the extracted and refined data for the client
                 extractedData: jobDataForGeneration,
                 usage: finalUsage
             }),
              headers: { 'Content-Type': 'application/json' }
         };
-        // ***** END CHANGE *****
 
-    } catch (error) { // Catch errors from DB calls or API calls
+    } catch (error) {
         console.error(`Error in handler for user ${userId}:`, error);
-         // Attempt to update reset date if needed, even on error
          if (needsUpdate && userId && lastReset) {
             try {
                 const db = await connectToDatabase();
@@ -332,11 +288,11 @@ ${resumeText}
                 console.error(`Failed to update usage count/date for user ${userId} after error:`, updateError);
             }
          }
-        // Determine appropriate status code based on error type if possible
+
         let statusCode = 500;
         if (error.message.includes("limit reached")) statusCode = 429;
-        if (error.message.includes("blocked")) statusCode = 400; // Content blocked
-        if (error.message.includes("parse job data")) statusCode = 500; // Or maybe 400 if AI gives bad JSON
+        if (error.message.includes("blocked")) statusCode = 400;
+        if (error.message.includes("parse job data")) statusCode = 500;
 
         return {
             statusCode: statusCode,

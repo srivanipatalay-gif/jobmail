@@ -1,4 +1,3 @@
-// Server/JobMail_AI/netlify/functions/get-payment-details.js
 const { connectToDatabase } = require('./utils/database');
 
 exports.handler = async (event, context) => {
@@ -16,30 +15,25 @@ exports.handler = async (event, context) => {
         const db = await connectToDatabase();
         const paymentsCollection = db.collection('payments');
 
-        // Find the payment record by our internal paymentId
         const paymentRecord = await paymentsCollection.findOne({ paymentId: paymentId });
 
         if (!paymentRecord) {
             return { statusCode: 404, body: JSON.stringify({ success: false, error: 'Payment record not found' }) };
         }
 
-        // Return only the necessary details for the frontend payment page
-        // IMPORTANT: DO NOT return sensitive info like secrets here.
         const responsePayload = {
             success: true,
             gateway: paymentRecord.gateway,
             amount: paymentRecord.amount,
             currency: paymentRecord.currency,
             status: paymentRecord.status,
-            userId: paymentRecord.userId // Needed for polling user status later
+            userId: paymentRecord.userId
         };
 
-        // Add gateway-specific details needed by the frontend
         if (paymentRecord.gateway === 'razorpay') {
              responsePayload.razorpayOrderId = paymentRecord.gatewayOrderId;
-             responsePayload.razorpayKeyId = process.env.RAZORPAY_KEY_ID; // Send the public Key ID
+             responsePayload.razorpayKeyId = process.env.RAZORPAY_KEY_ID;
         }
-        // Add PayPal details here if/when implemented
 
         return {
             statusCode: 200,

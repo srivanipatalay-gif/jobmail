@@ -1,11 +1,10 @@
 const { v4: uuidv4 } = require('uuid');
-const { connectToDatabase } = require('./utils/database'); // Adjust path if utils is inside functions
+const { connectToDatabase } = require('./utils/database');
 
 exports.handler = async (event, context) => {
-    // Only allow POST requests for registration
     if (event.httpMethod !== 'POST') {
         return {
-            statusCode: 405, // Method Not Allowed
+            statusCode: 405,
             body: JSON.stringify({ error: 'Method Not Allowed' }),
             headers: { 'Content-Type': 'application/json' },
         };
@@ -17,23 +16,21 @@ exports.handler = async (event, context) => {
 
         const newUserId = uuidv4();
         const currentDate = new Date();
-        const currentDateStr = currentDate.toISOString().split('T')[0]; // YYYY-MM-DD
+        const currentDateStr = currentDate.toISOString().split('T')[0]; 
 
         const newUser = {
             userId: newUserId,
             emailCount: 0,
             isPremium: false,
             premiumExpiration: null,
-            lastReset: currentDateStr, // Set last reset date to today
+            lastReset: currentDateStr,
             createdAt: currentDate,
         };
 
-        // Insert the new user document into the 'users' collection
         const result = await usersCollection.insertOne(newUser);
 
         console.log(`New user registered: ${newUserId}, DB Result ID: ${result.insertedId}`);
 
-        // Return the new User ID to the extension
         return {
             statusCode: 200,
             body: JSON.stringify({ userId: newUserId }),
@@ -48,6 +45,4 @@ exports.handler = async (event, context) => {
             headers: { 'Content-Type': 'application/json' },
         };
     }
-    // Note: MongoDB connection closing is handled by caching or process exit handler in database.js
-    // In serverless, connections are often reused across invocations.
 };
