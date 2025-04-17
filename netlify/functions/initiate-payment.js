@@ -1,121 +1,27 @@
-// const { connectToDatabase } = require('./utils/database');
-// const { v4: uuidv4 } = require('uuid');
-// const Razorpay = require('razorpay');
-
-// exports.handler = async (event, context) => {
-//     if (event.httpMethod !== 'POST') {
-//         return { statusCode: 405, body: 'Method Not Allowed' };
-//     }
-
-//     const { userId, gateway } = JSON.parse(event.body);
-
-//     if (!userId || !gateway) {
-//         return { statusCode: 400, body: JSON.stringify({ error: 'Missing userId or gateway' }) };
-//     }
-
-//     const db = await connectToDatabase();
-//     const usersCollection = db.collection('users');
-//     const user = await usersCollection.findOne({ userId: userId });
-//     if (!user) {
-//         return { statusCode: 404, body: JSON.stringify({ error: 'User not found' }) };
-//     }
-
-//     const paymentId = uuidv4();
-//     const amountINR = parseInt(process.env.PREMIUM_PRICE_INR || '17000', 10);
-//     const currency = 'INR';
-
-//     try {
-//         const db = await connectToDatabase();
-//         const paymentsCollection = db.collection('payments');
-
-//         if (gateway === 'razorpay') {
-//             const instance = new Razorpay({
-//                 key_id: process.env.RAZORPAY_KEY_ID,
-//                 key_secret: process.env.RAZORPAY_KEY_SECRET,
-//             });
-
-//             const options = {
-//                 amount: amountINR,
-//                 currency: currency,
-//                 receipt: paymentId,
-//                 notes: {
-//                     paymentId: paymentId,
-//                     userId: userId
-//                 }
-//             };
-
-//             const order = await instance.orders.create(options);
-
-//             if (!order || order.error) {
-//                  console.error("Razorpay order creation failed:", order);
-//                  throw new Error(order.error?.description || 'Razorpay order creation failed');
-//             }
-
-//             const paymentRecord = {
-//                 userId: userId,
-//                 paymentId: paymentId,
-//                 gateway: 'razorpay',
-//                 gatewayOrderId: order.id,
-//                 amount: amountINR,
-//                 currency: currency,
-//                 status: 'pending',
-//                 createdAt: new Date(),
-//                 updatedAt: new Date(),
-//             };
-//             await paymentsCollection.insertOne(paymentRecord);
-//             console.log(`Pending payment ${paymentId} created for user ${userId}, Razorpay Order: ${order.id}`);
-
-//             const paymentPageUrl = `${process.env.APP_BASE_URL}/pay?paymentId=${paymentId}`;
-
-//             return {
-//                 statusCode: 200,
-//                 body: JSON.stringify({
-//                     success: true,
-//                     paymentId: paymentId,
-//                     paymentPageUrl: paymentPageUrl
-//                 }),
-//                  headers: { 'Content-Type': 'application/json' }
-//             };
-
-//         } else if (gateway === 'paypal') {
-//             return { statusCode: 501, body: JSON.stringify({ error: 'PayPal not yet implemented' }) };
-//         } else {
-//             return { statusCode: 400, body: JSON.stringify({ error: 'Unsupported gateway' }) };
-//         }
-
-//     } catch (error) {
-//         console.error(`Error in /initiate-payment for user ${userId}:`, error);
-//         return {
-//             statusCode: 500,
-//             body: JSON.stringify({ error: 'Could not initiate payment', details: error.message }),
-//              headers: { 'Content-Type': 'application/json' }
-//         };
-//     }
-// };
-
 // File: /AI Email Extension Dev - Migration - Copy/Server/JobMail_AI/netlify/functions/initiate-payment.js
 
 const { connectToDatabase } = require('./utils/database');
 const { v4: uuidv4 } = require('uuid');
 const Razorpay = require('razorpay');
 const fetch = require('node-fetch');
-const { Buffer } = require('buffer'); // Needed for Basic Auth encoding
+const { Buffer } = require('buffer'); // Needed for Basic Auth encoding for PayPal token
 
 // --- PayPal API Helper ---
-// Base URL for PayPal API
+// Base URL for PayPal API (reads from environment)
 const PAYPAL_API_BASE = process.env.PAYPAL_ENVIRONMENT === 'sandbox'
     ? 'https://api-m.sandbox.paypal.com'
     : 'https://api-m.paypal.com';
 
-// Function to get PayPal Access Token
+// Function to get PayPal Access Token using Client ID and Secret
 async function getPayPalAccessToken() {
     const clientId = process.env.PAYPAL_CLIENT_ID;
     const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
 
     if (!clientId || !clientSecret) {
-        throw new Error('PayPal Client ID or Secret not configured');
+        throw new Error('PayPal Client ID or Secret environment variables not configured');
     }
 
+    // Encode Client ID and Secret for Basic Authentication
     const auth = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
 
     try {
@@ -124,206 +30,315 @@ async function getPayPalAccessToken() {
             headers: {
                 'Accept': 'application/json',
                 'Accept-Language': 'en_US',
-                'Authorization': `Basic ${auth}`,
+                'Authorization': `Basic ${auth}`, // Basic auth header
                 'Content-Type': 'application/x-www-form-urlencoded',
             },
-            body: 'grant_type=client_credentials',
+            body: 'grant_type=client_credentials', // Required body content for client credentials grant
         });
 
         if (!response.ok) {
-            const errorData = await response.json().catch(() => ({}));
+            // Log detailed error from PayPal if possible
+            const errorData = await response.json().catch(() => ({ message: 'Failed to parse error response' }));
             console.error("PayPal Auth Error Response:", errorData);
-            throw new Error(`Failed to get PayPal access token: ${response.status} ${response.statusText} - ${errorData.error_description || JSON.stringify(errorData)}`);
+            throw new Error(`Failed to get PayPal access token: ${response.status} ${response.statusText} - ${errorData.error_description || errorData.message || JSON.stringify(errorData)}`);
         }
 
         const data = await response.json();
+        // Return only the access token string
         return data.access_token;
     } catch (error) {
-        console.error("Error fetching PayPal access token:", error);
-        throw error; // Re-throw after logging
+        console.error("Error occurred while fetching PayPal access token:", error);
+        // Re-throw the error to be caught by the main handler
+        throw error;
     }
 }
 // --- End PayPal API Helper ---
 
-// Ensure required environment variables are present
-if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET || !process.env.PREMIUM_PRICE_INR || !process.env.APP_BASE_URL || !process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_CLIENT_SECRET || !process.env.PREMIUM_PRICE_USD) {
-    console.error("FATAL ERROR: Missing one or more required payment environment variables (Razorpay keys/price or PayPal client ID/Secret/price).");
-}
+// --- Environment Variable Checks ---
+// Check for essential variables needed by this function
+const requiredEnvVars = [
+    'RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET', 'PREMIUM_PRICE_INR',
+    'APP_BASE_URL', 'PAYPAL_CLIENT_ID', 'PAYPAL_CLIENT_SECRET',
+    'PREMIUM_PRICE_USD', 'MONGODB_URI' // MONGODB_URI needed for connectToDatabase
+];
+const missingEnvVars = requiredEnvVars.filter(varName => !process.env[varName]);
 
+if (missingEnvVars.length > 0) {
+    console.error(`FATAL ERROR: Missing required environment variables: ${missingEnvVars.join(', ')}`);
+    // In a real server, you might exit: process.exit(1);
+    // For Netlify, the function will fail later, but logging helps debugging.
+}
+// --- End Environment Variable Checks ---
+
+
+// --- Netlify Handler Function ---
 exports.handler = async (event, context) => {
+    // Only allow POST requests
     if (event.httpMethod !== 'POST') {
-        return { statusCode: 405, body: JSON.stringify({ error: 'Method Not Allowed' }) };
+        return {
+            statusCode: 405, // Method Not Allowed
+            body: JSON.stringify({ error: 'Method Not Allowed. Only POST requests are accepted.' })
+        };
     }
 
     let requestBody;
     try {
+        // Parse the incoming request body
         requestBody = JSON.parse(event.body);
     } catch (error) {
-        return { statusCode: 400, body: JSON.stringify({ error: 'Invalid JSON body' }) };
+        console.error("Error parsing request body:", error);
+        return {
+            statusCode: 400, // Bad Request
+            body: JSON.stringify({ error: 'Invalid JSON request body.' })
+        };
     }
 
+    // Extract userId from the parsed body
     const { userId } = requestBody;
 
+    // Validate userId presence
     if (!userId) {
-        return { statusCode: 400, body: JSON.stringify({ error: 'Missing userId' }) };
+        return {
+            statusCode: 400, // Bad Request
+            body: JSON.stringify({ error: 'Missing required field: userId.' })
+        };
     }
 
     let db;
-    let paymentId = uuidv4(); // Generate unique ID upfront
+    const paymentId = uuidv4(); // Generate a unique internal payment ID
+    const appBaseUrl = process.env.APP_BASE_URL || ''; // Get base URL once
+    if (!appBaseUrl) {
+         console.error("FATAL: APP_BASE_URL environment variable is not set.");
+         return {
+             statusCode: 500,
+             body: JSON.stringify({ error: 'Server configuration error: Missing application base URL.'}),
+             headers: { 'Content-Type': 'application/json' }
+            };
+    }
+    // Construct the payment page URL that the user will be sent to
+    const paymentPageUrl = `${appBaseUrl}/pay?paymentId=${paymentId}`;
 
     try {
+        // Connect to the database
         db = await connectToDatabase();
         const usersCollection = db.collection('users');
+
+        // Verify the user exists
         const user = await usersCollection.findOne({ userId: userId });
         if (!user) {
-            return { statusCode: 404, body: JSON.stringify({ error: 'User not found' }) };
+            console.warn(`Payment initiation attempt for non-existent User ID: ${userId}`);
+            return {
+                statusCode: 404, // Not Found
+                body: JSON.stringify({ error: 'User associated with the provided ID was not found.' })
+            };
         }
 
-        // IP Detection (same as before)
-        const clientIpAddress = event.headers['x-nf-client-connection-ip'] || event.headers['client-ip'] || event.headers['x-forwarded-for']?.split(',')[0].trim() || '127.0.0.1';
-        let countryCode = 'UNKNOWN';
+        // --- IP Address Detection ---
+        // Get client IP from Netlify headers or fallbacks
+        const clientIpAddress = event.headers['x-nf-client-connection-ip']
+                           || event.headers['client-ip']
+                           || event.headers['x-forwarded-for']?.split(',')[0].trim()
+                           || '127.0.0.1'; // Default for local testing?
+
+        let countryCode = 'UNKNOWN'; // Default country code
         try {
-            console.log(`Detecting country for IP: ${clientIpAddress}`);
+            console.log(`Attempting IP-based country detection for IP: ${clientIpAddress}`);
+            // Call external IP geolocation service
             const ipApiResponse = await fetch(`https://ipapi.co/${clientIpAddress}/json/`);
             if (ipApiResponse.ok) {
                 const ipData = await ipApiResponse.json();
                 countryCode = ipData.country_code || 'UNKNOWN';
-                console.log(`Detected Country: ${countryCode} for User ID: ${userId}`);
+                 console.log(`Detected Country: ${countryCode} for User ID: ${userId}`);
             } else {
-                console.warn(`IP API lookup failed for ${clientIpAddress}: ${ipApiResponse.status} ${ipApiResponse.statusText}`);
+                // Log failure but proceed (defaulting to non-IN -> PayPal)
+                console.warn(`IP API lookup failed for ${clientIpAddress}: ${ipApiResponse.status} ${ipApiResponse.statusText}. Defaulting country.`);
             }
         } catch (ipError) {
+            // Log error but proceed (defaulting to non-IN -> PayPal)
             console.error(`Error during IP detection for ${clientIpAddress}:`, ipError);
         }
+        // --- End IP Detection ---
 
         const paymentsCollection = db.collection('payments');
 
-        // Gateway Logic
+        // --- Gateway Decision Logic ---
         if (countryCode === 'IN') {
             // --- Razorpay Flow (India) ---
             console.log(`Initiating Razorpay payment for User ID: ${userId} (Country: IN)`);
-            const amountINR = parseInt(process.env.PREMIUM_PRICE_INR || '17000', 10);
+            const amountINR = parseInt(process.env.PREMIUM_PRICE_INR || '17000', 10); // Amount in paise
             const currencyINR = 'INR';
 
+            // Initialize Razorpay instance
             const razorpayInstance = new Razorpay({
                 key_id: process.env.RAZORPAY_KEY_ID,
                 key_secret: process.env.RAZORPAY_KEY_SECRET,
             });
 
+            // Prepare options for Razorpay order creation
             const razorpayOptions = {
-                amount: amountINR, currency: currencyINR, receipt: paymentId,
-                notes: { paymentId: paymentId, userId: userId }
+                amount: amountINR,
+                currency: currencyINR,
+                receipt: paymentId, // Use our internal ID as the receipt
+                notes: {
+                    paymentId: paymentId, // Pass our internal ID in notes
+                    userId: userId
+                }
             };
+
+            // Create the order with Razorpay API
             const order = await razorpayInstance.orders.create(razorpayOptions);
 
-            if (!order || order.error) { throw new Error(order.error?.description || 'Razorpay order creation failed'); }
+            // Check for errors during Razorpay order creation
+            if (!order || order.error) {
+                 console.error("Razorpay order creation failed:", order);
+                 // Throw specific error to be caught by the main catch block
+                 throw new Error(order.error?.description || 'Razorpay order creation failed');
+            }
 
+            // Prepare the payment record for our database
             const paymentRecord = {
-                userId: userId, paymentId: paymentId, gateway: 'razorpay',
-                gatewayOrderId: order.id, amount: amountINR, currency: currencyINR,
-                status: 'pending', createdAt: new Date(), updatedAt: new Date(),
+                userId: userId,
+                paymentId: paymentId,
+                gateway: 'razorpay',
+                gatewayOrderId: order.id, // Store Razorpay's order ID
+                amount: amountINR,
+                currency: currencyINR,
+                status: 'pending', // Initial status
+                createdAt: new Date(),
+                updatedAt: new Date(),
             };
+            // Insert the pending payment record
             await paymentsCollection.insertOne(paymentRecord);
-            console.log(`Pending Razorpay payment ${paymentId} created, Razorpay Order: ${order.id}`);
+            console.log(`Pending Razorpay payment ${paymentId} created for user ${userId}, Razorpay Order ID: ${order.id}`);
 
-            const paymentPageUrl = `${process.env.APP_BASE_URL || ''}/pay?paymentId=${paymentId}`;
+            // Return success with the payment page URL for Razorpay flow
             return {
                 statusCode: 200,
-                body: JSON.stringify({ success: true, paymentId: paymentId, gateway: 'razorpay', paymentPageUrl: paymentPageUrl }),
+                body: JSON.stringify({
+                    success: true,
+                    paymentId: paymentId, // Our internal ID
+                    gateway: 'razorpay',
+                    paymentPageUrl: paymentPageUrl // URL to our /pay page
+                }),
                 headers: { 'Content-Type': 'application/json' }
             };
 
         } else {
             // --- PayPal Checkout Flow (Non-India) ---
             console.log(`Initiating PayPal Checkout payment for User ID: ${userId} (Country: ${countryCode})`);
-            const amountUSD = process.env.PREMIUM_PRICE_USD || '1.99';
+            const amountUSD = process.env.PREMIUM_PRICE_USD || '1.99'; // Amount in USD
             const currencyUSD = 'USD';
 
-            // 1. Get Access Token
+            // 1. Get PayPal Access Token
+            console.log("Getting PayPal Access Token...");
             const accessToken = await getPayPalAccessToken();
+            console.log("PayPal Access Token obtained.");
 
-            // 2. Create PayPal Order using REST API
+            // 2. Prepare PayPal Order Payload
             const orderPayload = {
-                intent: 'CAPTURE', // Important: We intend to capture immediately after approval
+                intent: 'CAPTURE', // We intend to capture the payment immediately after approval
                 purchase_units: [{
                     amount: {
                         currency_code: currencyUSD,
-                        value: amountUSD,
+                        value: amountUSD, // The actual amount
                     },
-                    description: 'JobMail AI Premium (Monthly)',
-                    custom_id: paymentId, // Pass our internal ID here for tracking/webhooks
-                    // soft_descriptor: 'JobMailAI' // Optional: What appears on bank statements
+                    description: 'JobMail AI Premium (Monthly Subscription)', // Description shown to user
+                    custom_id: paymentId, // Pass our internal payment ID for tracking
+                    // soft_descriptor: 'JobMailAI' // Optional: Text appearing on card statements
                 }],
                 application_context: {
-                    // Optional context, return/cancel URLs are primarily handled by SDK but can be set as fallback
-                    // return_url: process.env.PAYPAL_RETURN_URL || `${process.env.APP_BASE_URL}/payment-success`,
-                    // cancel_url: process.env.PAYPAL_CANCEL_URL || `${process.env.APP_BASE_URL}/payment-cancel`,
-                    brand_name: 'JobMail AI',
-                    user_action: 'PAY_NOW', // Changes button text slightly
-                    shipping_preference: 'NO_SHIPPING'
+                    // Optional context settings
+                    brand_name: 'JobMail AI', // Your brand name displayed during checkout
+                    user_action: 'PAY_NOW', // Customize button text slightly ('Pay Now' vs 'Continue')
+                    shipping_preference: 'NO_SHIPPING', // We are selling a digital service
+                    // return_url and cancel_url are less critical here as SDK handles redirects/callbacks,
+                    // but can be set as fallbacks if needed.
+                    // return_url: `${appBaseUrl}/payment-success-fallback.html`,
+                    // cancel_url: `${appBaseUrl}/payment-cancel-fallback.html`,
                 }
             };
 
-            console.log("Creating PayPal order with payload:", JSON.stringify(orderPayload));
+            // 3. Create PayPal Order via REST API
+            console.log("Creating PayPal order via API...");
             const createOrderResponse = await fetch(`${PAYPAL_API_BASE}/v2/checkout/orders`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `Bearer ${accessToken}`,
-                    // 'PayPal-Request-Id': uuidv4() // Optional: for idempotency/debugging
+                    // 'PayPal-Request-Id': uuidv4() // Optional header for idempotency
                 },
                 body: JSON.stringify(orderPayload),
             });
 
             const orderData = await createOrderResponse.json();
 
+            // Check if PayPal order creation was successful
             if (!createOrderResponse.ok) {
-                console.error("PayPal Create Order Error Response:", orderData);
+                console.error("PayPal Create Order API Error Response:", orderData);
                 throw new Error(`Failed to create PayPal order: ${createOrderResponse.status} ${createOrderResponse.statusText} - ${orderData.message || JSON.stringify(orderData.details)}`);
             }
 
+            // Extract the PayPal Order ID from the successful response
             const paypalOrderId = orderData.id;
-            console.log(`PayPal Order created successfully: ${paypalOrderId}`);
+            console.log(`PayPal Order created successfully via API: ${paypalOrderId}`);
 
-            // 3. Save Pending Payment Record
+            // 4. Save Pending Payment Record to our Database
             const paymentRecord = {
-                userId: userId, paymentId: paymentId, gateway: 'paypal',
+                userId: userId,
+                paymentId: paymentId, // Our internal ID
+                gateway: 'paypal',
                 gatewayOrderId: paypalOrderId, // Store PayPal's Order ID
-                amount: parseFloat(amountUSD) * 100, // Store consistently? Or as float. Let's keep * 100 for now.
-                currency: currencyUSD, status: 'pending',
-                createdAt: new Date(), updatedAt: new Date(),
+                amount: Math.round(parseFloat(amountUSD) * 100), // Store consistently as integer cents
+                currency: currencyUSD,
+                status: 'pending', // Initial status
+                createdAt: new Date(),
+                updatedAt: new Date(),
             };
             await paymentsCollection.insertOne(paymentRecord);
-            console.log(`Pending PayPal payment ${paymentId} created for user ${userId}, PayPal Order: ${paypalOrderId}`);
+            console.log(`Pending PayPal payment ${paymentId} created for user ${userId}, PayPal Order ID: ${paypalOrderId}`);
 
-            // 4. Return PayPal Order ID to Frontend
+            // 5. Return success with PayPal Order ID and Payment Page URL
             return {
                 statusCode: 200,
                 body: JSON.stringify({
                     success: true,
                     paymentId: paymentId, // Our internal ID
                     gateway: 'paypal',
-                    paypalOrderId: paypalOrderId // Send PayPal's Order ID
+                    paypalOrderId: paypalOrderId, // PayPal's order ID for the JS SDK
+                    paymentPageUrl: paymentPageUrl // URL to our /pay page
                 }),
                 headers: { 'Content-Type': 'application/json' }
             };
         }
 
     } catch (error) {
-        console.error(`Error in /initiate-payment for user ${userId} (Payment ID: ${paymentId}):`, error);
-        // Optional: Attempt cleanup only if DB connection was successful
-        if (db) {
+        // --- Centralized Error Handling ---
+        console.error(`Error during payment initiation for User ID ${userId} (Internal Payment ID: ${paymentId}):`, error);
+
+        // Optional: Attempt to clean up pending payment record if database connection was established
+        if (db && paymentId) {
             try {
                 console.log(`Attempting cleanup for failed payment initiation ${paymentId}`);
+                // Delete the record only if it's still pending to avoid deleting successful/failed ones
                 await db.collection('payments').deleteOne({ paymentId: paymentId, status: 'pending' });
+                console.log(`Cleanup successful for payment record ${paymentId}.`);
             } catch (cleanupError) {
+                // Log cleanup error but don't let it mask the original error
                 console.error(`Failed to cleanup pending payment record ${paymentId}:`, cleanupError);
             }
         }
+
+        // Return a generic server error response
         return {
-            statusCode: 500,
-            body: JSON.stringify({ error: 'Could not initiate payment', details: error.message }),
+            statusCode: 500, // Internal Server Error
+            body: JSON.stringify({
+                 error: 'Could not initiate payment due to an internal server issue.',
+                 // Optionally include non-sensitive error details for debugging if needed
+                 details: error.message || 'An unspecified error occurred.'
+                }),
             headers: { 'Content-Type': 'application/json' }
         };
+        // --- End Error Handling ---
     }
 };
+// --- End Netlify Handler Function ---
