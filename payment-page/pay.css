@@ -80,7 +80,7 @@ p {
     color: #495057;
 }
 
-#pay-button {
+.pay-button {
     display: inline-block;
     width: 100%;
     padding: 12px 20px;
@@ -96,13 +96,13 @@ p {
     margin-top: 10px;
 }
 
-#pay-button:hover:not(:disabled) {
+.pay-button:hover:not(:disabled) {
     background: linear-gradient(45deg, #4d61d0, #7350d0);
     transform: translateY(-1px);
     box-shadow: 0 6px 8px rgba(94, 114, 228, 0.25);
 }
 
-#pay-button:disabled {
+.pay-button:disabled {
     background: linear-gradient(45deg, #adb5bd, #ced4da);
     cursor: not-allowed;
     box-shadow: none;
