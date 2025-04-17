@@ -168,14 +168,23 @@ exports.handler = async (event, context) => {
         // countryCode = 'UNKNOWN';
         // }
 
-            let countryCode = 'UNKNOWN';
-            if (context.geo && context.geo.country) {
-                countryCode = context.geo.country.code || 'UNKNOWN';
-                console.log(`Using Netlify geo context. Detected Country: ${countryCode} for User ID: ${userId}`);
+        const apiUrl = `http://ip-api.com/json/${clientIpAddress}`;
+        console.log(`Attempting IP-based country detection using URL: ${apiUrl}`);
+        const ipApiResponse = await fetch(apiUrl);
+        if (ipApiResponse.ok) {
+            const ipData = await ipApiResponse.json();
+            console.log("ip-api.com response:", JSON.stringify(ipData));
+            if (ipData.status === 'success') {
+                countryCode = ipData.countryCode || 'UNKNOWN'; // Field name is countryCode
             } else {
-                countryCode = 'UNKNOWN'; // Default if geo context is missing
-                console.log("Defaulting country to UNKNOWN due to missing geo context.");
+                console.warn(`ip-api.com returned error status: ${ipData.message}`);
+                countryCode = 'UNKNOWN';
             }
+            console.log(`Detected Country: ${countryCode} for User ID: ${userId}`);
+        } else {
+            // ... handle fetch failure ...
+            countryCode = 'UNKNOWN';
+        }
 
         const paymentsCollection = db.collection('payments');
 
