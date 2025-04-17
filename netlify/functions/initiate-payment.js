@@ -136,28 +136,37 @@ exports.handler = async (event, context) => {
         // --- IP Address Detection ---
         // Get client IP from Netlify headers or fallbacks
         const clientIpAddress = event.headers['x-nf-client-connection-ip']
-                           || event.headers['client-ip']
-                           || event.headers['x-forwarded-for']?.split(',')[0].trim()
-                           || '127.0.0.1'; // Default for local testing?
+        || event.headers['client-ip'] // Some proxies might use this
+        || event.headers['x-forwarded-for']?.split(',')[0].trim() // Standard proxy header
+        || '127.0.0.1'; // Fallback for local dev or if headers missing
 
-        let countryCode = 'UNKNOWN'; // Default country code
+        console.log(`Using IP for geolocation: ${clientIpAddress} (From headers: x-nf-client-connection-ip='${event.headers['x-nf-client-connection-ip']}', client-ip='${event.headers['client-ip']}', x-forwarded-for='${event.headers['x-forwarded-for']}')`);
+
+        let countryCode = 'UNKNOWN';
+        // Only call ipapi if we have a seemingly valid IP (not the fallback)
+        if (clientIpAddress !== '127.0.0.1') {
         try {
-            console.log(`Attempting IP-based country detection for IP: ${clientIpAddress}`);
-            // Call external IP geolocation service
-            const ipApiResponse = await fetch(`https://ipapi.co/${clientIpAddress}/json/`);
-            if (ipApiResponse.ok) {
-                const ipData = await ipApiResponse.json();
-                countryCode = ipData.country_code || 'UNKNOWN';
-                 console.log(`Detected Country: ${countryCode} for User ID: ${userId}`);
-            } else {
-                // Log failure but proceed (defaulting to non-IN -> PayPal)
-                console.warn(`IP API lookup failed for ${clientIpAddress}: ${ipApiResponse.status} ${ipApiResponse.statusText}. Defaulting country.`);
-            }
-        } catch (ipError) {
-            // Log error but proceed (defaulting to non-IN -> PayPal)
-            console.error(`Error during IP detection for ${clientIpAddress}:`, ipError);
+        console.log(`Attempting IP-based country detection for IP: ${clientIpAddress}`);
+        const ipApiResponse = await fetch(`https://ipapi.co/${clientIpAddress}/json/`);
+        if (ipApiResponse.ok) {
+        const ipData = await ipApiResponse.json();
+        // Log the full response for debugging
+        console.log("ipapi.co response:", JSON.stringify(ipData));
+        countryCode = ipData.country_code || 'UNKNOWN';
+        console.log(`Detected Country: ${countryCode} for User ID: ${userId}`);
+        } else {
+        console.warn(`IP API lookup failed for ${clientIpAddress}: ${ipApiResponse.status} ${ipApiResponse.statusText}. Response: ${await ipApiResponse.text()}. Defaulting country.`);
+        countryCode = 'UNKNOWN'; // Explicitly set to UNKNOWN on failure
         }
-        // --- End IP Detection ---
+        } catch (ipError) {
+        console.error(`Error during IP detection fetch for ${clientIpAddress}:`, ipError);
+        countryCode = 'UNKNOWN'; // Explicitly set to UNKNOWN on fetch error
+        }
+        } else {
+        console.log("Skipping IP detection for fallback IP address.");
+        // Decide default behavior for local/fallback IP. Defaulting to PayPal might be safer.
+        countryCode = 'UNKNOWN';
+        }
 
         const paymentsCollection = db.collection('payments');
 
