@@ -2,18 +2,23 @@
 [build]
   command = "npm install"
   functions = "netlify/functions"
-  publish = "." # Serve from the Server/JobMail_AI root
+  # Serve static files from the root of the Server/JobMail_AI directory
+  publish = "."
 
-# Payment Page
+# Payment Page (Ensure this path matches where pay.html lives)
 [[redirects]]
   from = "/pay"
-  to = "/payment-page/pay.html"
+  to = "/payment-page/pay.html" # Path relative to publish dir '.'
+  status = 200
+[[redirects]]
+  from = "/payment-page/*" # Serve payment page assets
+  to = "/payment-page/:splat"
   status = 200
 
 # Admin Login
 [[redirects]]
   from = "/admin"
-  to = "/admin-panel/login.html"
+  to = "/admin-panel/login.html" # Path relative to publish dir '.'
   status = 200
 [[redirects]]
   from = "/admin/login"
@@ -23,11 +28,11 @@
 # Admin Dashboard
 [[redirects]]
   from = "/admin/dashboard"
-  to = "/admin-panel/dashboard.html"
+  to = "/admin-panel/dashboard.html" # Path relative to publish dir '.'
   status = 200
 
-# Admin Assets (CSS/JS) - Use more specific paths
+# Serve ALL assets from admin-panel directory correctly
 [[redirects]]
-  from = "/admin-panel/*"
-  to = "/admin-panel/:splat"
+  from = "/admin-panel/*" # Match any request starting with /admin-panel/
+  to = "/admin-panel/:splat" # Serve the corresponding file from the actual directory
   status = 200
