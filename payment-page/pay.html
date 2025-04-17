@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobMail AI - Complete Payment</title>
+    <link rel="stylesheet" href="pay.css"> <!-- Optional CSS -->
+    <!-- Favicon links etc. -->
+</head>
+<body>
+    <div class="container">
+        <h1>JobMail AI Premium</h1>
+        <div id="status-message">Loading payment details...</div>
+        <div id="payment-details" style="display: none;">
+            <p><strong>Plan:</strong> Premium Monthly</p>
+            <p><strong>Amount:</strong> <span id="amount"></span> <span id="currency"></span></p>
+            <button id="pay-button" disabled>Pay Now</button>
+        </div>
+        <div id="processing-message" style="display: none;">
+            Processing your payment... Please do not close this window.
+        </div>
+        <div id="success-message" style="display: none;">
+            <h2>Payment Successful!</h2>
+            <p>Thank you for upgrading! Your premium access should activate within a minute.</p>
+            <p>You can now close this window and return to the extension.</p>
+            <p>(Status Check: <span id="activation-status">Waiting for activation...</span>)</p>
+        </div>
+         <div id="error-message" style="display: none;">
+             <h2>Payment Failed</h2>
+             <p>Something went wrong, or the payment was cancelled.</p>
+             <p id="error-details"></p>
+             <p>Please try again later or contact support.</p>
+         </div>
+    </div>
+
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <!-- Our Custom Payment Logic -->
+    <script src="pay.js"></script>
+</body>
+</html>

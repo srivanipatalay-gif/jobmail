@@ -1,11 +1,27 @@
 [build]
-  # This command is optional for simple function-only deploys, but good practice
   command = "npm install"
-  # Directory containing the serverless functions
   functions = "netlify/functions"
+  # Tell Netlify where the payment page static files are
+  publish = "payment-page" # <--- ADD THIS LINE
 
-# Optional: Redirects/rewrites if needed later
+# Redirect /pay to the payment page directory
+[[redirects]]
+  from = "/pay"
+  to = "/pay.html" # Serve pay.html from the 'publish' directory
+  status = 200
+
+# Optional: Redirect for the JS/CSS if needed, though Netlify might handle this
+[[redirects]]
+  from = "/pay.js"
+  to = "/pay.js"
+  status = 200
+ [[redirects]]
+  from = "/pay.css"
+  to = "/pay.css"
+  status = 200
+
+# Optional: Allow function access from the root path if needed
 # [[redirects]]
-#   from = "/api/*"
+#   from = "/.netlify/functions/*"
 #   to = "/.netlify/functions/:splat"
 #   status = 200
