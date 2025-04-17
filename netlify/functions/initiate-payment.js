@@ -140,33 +140,42 @@ exports.handler = async (event, context) => {
         || event.headers['x-forwarded-for']?.split(',')[0].trim() // Standard proxy header
         || '127.0.0.1'; // Fallback for local dev or if headers missing
 
-        console.log(`Using IP for geolocation: ${clientIpAddress} (From headers: x-nf-client-connection-ip='${event.headers['x-nf-client-connection-ip']}', client-ip='${event.headers['client-ip']}', x-forwarded-for='${event.headers['x-forwarded-for']}')`);
+        // console.log(`Using IP for geolocation: ${clientIpAddress} (From headers: x-nf-client-connection-ip='${event.headers['x-nf-client-connection-ip']}', client-ip='${event.headers['client-ip']}', x-forwarded-for='${event.headers['x-forwarded-for']}')`);
 
-        let countryCode = 'UNKNOWN';
-        // Only call ipapi if we have a seemingly valid IP (not the fallback)
-        if (clientIpAddress !== '127.0.0.1') {
-        try {
-        console.log(`Attempting IP-based country detection for IP: ${clientIpAddress}`);
-        const ipApiResponse = await fetch(`https://ipapi.co/${clientIpAddress}/json/`);
-        if (ipApiResponse.ok) {
-        const ipData = await ipApiResponse.json();
-        // Log the full response for debugging
-        console.log("ipapi.co response:", JSON.stringify(ipData));
-        countryCode = ipData.country_code || 'UNKNOWN';
-        console.log(`Detected Country: ${countryCode} for User ID: ${userId}`);
-        } else {
-        console.warn(`IP API lookup failed for ${clientIpAddress}: ${ipApiResponse.status} ${ipApiResponse.statusText}. Response: ${await ipApiResponse.text()}. Defaulting country.`);
-        countryCode = 'UNKNOWN'; // Explicitly set to UNKNOWN on failure
-        }
-        } catch (ipError) {
-        console.error(`Error during IP detection fetch for ${clientIpAddress}:`, ipError);
-        countryCode = 'UNKNOWN'; // Explicitly set to UNKNOWN on fetch error
-        }
-        } else {
-        console.log("Skipping IP detection for fallback IP address.");
-        // Decide default behavior for local/fallback IP. Defaulting to PayPal might be safer.
-        countryCode = 'UNKNOWN';
-        }
+        // let countryCode = 'UNKNOWN';
+        // // Only call ipapi if we have a seemingly valid IP (not the fallback)
+        // if (clientIpAddress !== '127.0.0.1') {
+        // try {
+        // console.log(`Attempting IP-based country detection for IP: ${clientIpAddress}`);
+        // const ipApiResponse = await fetch(`https://ipapi.co/${clientIpAddress}/json/`);
+        // if (ipApiResponse.ok) {
+        // const ipData = await ipApiResponse.json();
+        // // Log the full response for debugging
+        // console.log("ipapi.co response:", JSON.stringify(ipData));
+        // countryCode = ipData.country_code || 'UNKNOWN';
+        // console.log(`Detected Country: ${countryCode} for User ID: ${userId}`);
+        // } else {
+        // console.warn(`IP API lookup failed for ${clientIpAddress}: ${ipApiResponse.status} ${ipApiResponse.statusText}. Response: ${await ipApiResponse.text()}. Defaulting country.`);
+        // countryCode = 'UNKNOWN'; // Explicitly set to UNKNOWN on failure
+        // }
+        // } catch (ipError) {
+        // console.error(`Error during IP detection fetch for ${clientIpAddress}:`, ipError);
+        // countryCode = 'UNKNOWN'; // Explicitly set to UNKNOWN on fetch error
+        // }
+        // } else {
+        // console.log("Skipping IP detection for fallback IP address.");
+        // // Decide default behavior for local/fallback IP. Defaulting to PayPal might be safer.
+        // countryCode = 'UNKNOWN';
+        // }
+
+            let countryCode = 'UNKNOWN';
+            if (context.geo && context.geo.country) {
+                countryCode = context.geo.country.code || 'UNKNOWN';
+                console.log(`Using Netlify geo context. Detected Country: ${countryCode} for User ID: ${userId}`);
+            } else {
+                countryCode = 'UNKNOWN'; // Default if geo context is missing
+                console.log("Defaulting country to UNKNOWN due to missing geo context.");
+            }
 
         const paymentsCollection = db.collection('payments');
 
