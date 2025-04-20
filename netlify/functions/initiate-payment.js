@@ -1,5 +1,3 @@
-// File: /AI Email Extension Dev - Migration - Copy/Server/JobMail_AI/netlify/functions/initiate-payment.js
-
 const { connectToDatabase } = require('./utils/database');
 const { v4: uuidv4 } = require('uuid');
 const Razorpay = require('razorpay');
@@ -7,12 +5,10 @@ const fetch = require('node-fetch');
 const { Buffer } = require('buffer'); // Needed for Basic Auth encoding for PayPal token
 
 // --- PayPal API Helper ---
-// Base URL for PayPal API (reads from environment)
 const PAYPAL_API_BASE = process.env.PAYPAL_ENVIRONMENT === 'sandbox'
     ? 'https://api-m.sandbox.paypal.com'
     : 'https://api-m.paypal.com';
 
-// Function to get PayPal Access Token using Client ID and Secret
 async function getPayPalAccessToken() {
     const clientId = process.env.PAYPAL_CLIENT_ID;
     const clientSecret = process.env.PAYPAL_CLIENT_SECRET;
@@ -21,7 +17,6 @@ async function getPayPalAccessToken() {
         throw new Error('PayPal Client ID or Secret environment variables not configured');
     }
 
-    // Encode Client ID and Secret for Basic Authentication
     const auth = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
 
     try {
@@ -30,83 +25,68 @@ async function getPayPalAccessToken() {
             headers: {
                 'Accept': 'application/json',
                 'Accept-Language': 'en_US',
-                'Authorization': `Basic ${auth}`, // Basic auth header
+                'Authorization': `Basic ${auth}`, 
                 'Content-Type': 'application/x-www-form-urlencoded',
             },
-            body: 'grant_type=client_credentials', // Required body content for client credentials grant
+            body: 'grant_type=client_credentials',
         });
 
         if (!response.ok) {
-            // Log detailed error from PayPal if possible
             const errorData = await response.json().catch(() => ({ message: 'Failed to parse error response' }));
             console.error("PayPal Auth Error Response:", errorData);
             throw new Error(`Failed to get PayPal access token: ${response.status} ${response.statusText} - ${errorData.error_description || errorData.message || JSON.stringify(errorData)}`);
         }
 
         const data = await response.json();
-        // Return only the access token string
         return data.access_token;
     } catch (error) {
         console.error("Error occurred while fetching PayPal access token:", error);
-        // Re-throw the error to be caught by the main handler
         throw error;
     }
 }
-// --- End PayPal API Helper ---
 
-// --- Environment Variable Checks ---
-// Check for essential variables needed by this function
 const requiredEnvVars = [
     'RAZORPAY_KEY_ID', 'RAZORPAY_KEY_SECRET', 'PREMIUM_PRICE_INR',
     'APP_BASE_URL', 'PAYPAL_CLIENT_ID', 'PAYPAL_CLIENT_SECRET',
-    'PREMIUM_PRICE_USD', 'MONGODB_URI' // MONGODB_URI needed for connectToDatabase
+    'PREMIUM_PRICE_USD', 'MONGODB_URI'
 ];
 const missingEnvVars = requiredEnvVars.filter(varName => !process.env[varName]);
 
 if (missingEnvVars.length > 0) {
     console.error(`FATAL ERROR: Missing required environment variables: ${missingEnvVars.join(', ')}`);
-    // In a real server, you might exit: process.exit(1);
-    // For Netlify, the function will fail later, but logging helps debugging.
 }
-// --- End Environment Variable Checks ---
 
-
-// --- Netlify Handler Function ---
 exports.handler = async (event, context) => {
-    // Only allow POST requests
     if (event.httpMethod !== 'POST') {
         return {
-            statusCode: 405, // Method Not Allowed
+            statusCode: 405,
             body: JSON.stringify({ error: 'Method Not Allowed. Only POST requests are accepted.' })
         };
     }
 
     let requestBody;
     try {
-        // Parse the incoming request body
         requestBody = JSON.parse(event.body);
     } catch (error) {
         console.error("Error parsing request body:", error);
         return {
-            statusCode: 400, // Bad Request
+            statusCode: 400,
             body: JSON.stringify({ error: 'Invalid JSON request body.' })
         };
     }
 
-    // Extract userId from the parsed body
     const { userId } = requestBody;
 
-    // Validate userId presence
     if (!userId) {
         return {
-            statusCode: 400, // Bad Request
+            statusCode: 400,
             body: JSON.stringify({ error: 'Missing required field: userId.' })
         };
     }
 
     let db;
-    const paymentId = uuidv4(); // Generate a unique internal payment ID
-    const appBaseUrl = process.env.APP_BASE_URL || ''; // Get base URL once
+    const paymentId = uuidv4();
+    const appBaseUrl = process.env.APP_BASE_URL || '';
     if (!appBaseUrl) {
          console.error("FATAL: APP_BASE_URL environment variable is not set.");
          return {
@@ -115,58 +95,25 @@ exports.handler = async (event, context) => {
              headers: { 'Content-Type': 'application/json' }
             };
     }
-    // Construct the payment page URL that the user will be sent to
     const paymentPageUrl = `${appBaseUrl}/pay?paymentId=${paymentId}`;
 
     try {
-        // Connect to the database
         db = await connectToDatabase();
         const usersCollection = db.collection('users');
 
-        // Verify the user exists
         const user = await usersCollection.findOne({ userId: userId });
         if (!user) {
             console.warn(`Payment initiation attempt for non-existent User ID: ${userId}`);
             return {
-                statusCode: 404, // Not Found
+                statusCode: 404,
                 body: JSON.stringify({ error: 'User associated with the provided ID was not found.' })
             };
         }
 
-        // --- IP Address Detection ---
-        // Get client IP from Netlify headers or fallbacks
         const clientIpAddress = event.headers['x-nf-client-connection-ip']
-        || event.headers['client-ip'] // Some proxies might use this
-        || event.headers['x-forwarded-for']?.split(',')[0].trim() // Standard proxy header
-        || '127.0.0.1'; // Fallback for local dev or if headers missing
-
-        // console.log(`Using IP for geolocation: ${clientIpAddress} (From headers: x-nf-client-connection-ip='${event.headers['x-nf-client-connection-ip']}', client-ip='${event.headers['client-ip']}', x-forwarded-for='${event.headers['x-forwarded-for']}')`);
-
-        // let countryCode = 'UNKNOWN';
-        // // Only call ipapi if we have a seemingly valid IP (not the fallback)
-        // if (clientIpAddress !== '127.0.0.1') {
-        // try {
-        // console.log(`Attempting IP-based country detection for IP: ${clientIpAddress}`);
-        // const ipApiResponse = await fetch(`https://ipapi.co/${clientIpAddress}/json/`);
-        // if (ipApiResponse.ok) {
-        // const ipData = await ipApiResponse.json();
-        // // Log the full response for debugging
-        // console.log("ipapi.co response:", JSON.stringify(ipData));
-        // countryCode = ipData.country_code || 'UNKNOWN';
-        // console.log(`Detected Country: ${countryCode} for User ID: ${userId}`);
-        // } else {
-        // console.warn(`IP API lookup failed for ${clientIpAddress}: ${ipApiResponse.status} ${ipApiResponse.statusText}. Response: ${await ipApiResponse.text()}. Defaulting country.`);
-        // countryCode = 'UNKNOWN'; // Explicitly set to UNKNOWN on failure
-        // }
-        // } catch (ipError) {
-        // console.error(`Error during IP detection fetch for ${clientIpAddress}:`, ipError);
-        // countryCode = 'UNKNOWN'; // Explicitly set to UNKNOWN on fetch error
-        // }
-        // } else {
-        // console.log("Skipping IP detection for fallback IP address.");
-        // // Decide default behavior for local/fallback IP. Defaulting to PayPal might be safer.
-        // countryCode = 'UNKNOWN';
-        // }
+        || event.headers['client-ip']
+        || event.headers['x-forwarded-for']?.split(',')[0].trim()
+        || '127.0.0.1';
 
         const apiUrl = `http://ip-api.com/json/${clientIpAddress}`;
         console.log(`Attempting IP-based country detection using URL: ${apiUrl}`);

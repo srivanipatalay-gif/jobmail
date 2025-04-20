@@ -12,29 +12,25 @@
         <h1>JobMail AI Premium</h1>
         <div id="status-message">Loading payment details...</div>
 
-        <!-- Payment Details Section (Common) -->
         <div id="payment-details" style="display: none;">
             <p><strong>Plan:</strong> Monthly Premium</p>
             <p><strong>Amount:</strong> <span id="amount"></span> <span id="currency"></span></p>
-            <!-- Specific Gateway Buttons/Placeholders will be shown here -->
             <div id="razorpay-payment-section" style="display: none;">
                  <button id="razorpay-pay-button" class="pay-button" disabled>Pay with Razorpay</button>
             </div>
             <div id="paypal-payment-section" style="display: none;">
                  <p style="font-size: 13px; color: #6c757d; margin-bottom: 15px;">Complete your payment using PayPal:</p>
-                 <!-- PayPal buttons will be rendered here by the SDK -->
                  <div id="paypal-button-container"></div>
             </div>
         </div>
 
-        <!-- Status Messages (Common) -->
         <div id="processing-message" style="display: none;">
             Processing your payment... Please do not close this window.
         </div>
         <div id="success-message" style="display: none;">
             <h2>Payment Successful!</h2>
             <p>Thank you for upgrading! Your premium access should activate within a minute!</p>
-            <p id="activation-status" style="font-weight: 500; display: block; margin-top: 10px;"></p> <!-- Moved activation status here -->
+            <p id="activation-status" style="font-weight: 500; display: block; margin-top: 10px;"></p>
         </div>
          <div id="error-message" style="display: none;">
              <h2>Payment Failed</h2>
