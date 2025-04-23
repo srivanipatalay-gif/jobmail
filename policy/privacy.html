@@ -1,0 +1,66 @@
+<!-- File: /Server/JobMail_AI/policy/privacy.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - JobMail AI</title>
+    <link rel="stylesheet" href="/policy/policy.css">
+</head>
+<body>
+    <div class="policy-container">
+        <h1>Privacy Policy</h1>
+        <p>Last Updated: 23 April 2025</p>
+        <p>Your privacy is important to us. This Privacy Policy explains how JobMail AI collects, uses, and protects your information when you use our Chrome Extension.</p>
+
+        <h2>1. Information We Collect</h2>
+        <ul>
+            <li><strong>User ID:</strong> A unique identifier generated upon registration/first resume save, stored locally in the extension and on our server (MongoDB) to manage usage and premium status.</li>
+            <li><strong>Resume Text:</strong> The resume text you provide is stored locally in the extension's storage and sent to our server only when you request email generation. It is passed to the AI (Google Gemini) for processing and is NOT permanently stored on our servers after generation.</li>
+            <li><strong>Usage Data:</strong> We track the number of emails generated per day associated with your User ID on our server (MongoDB) to enforce usage limits. This includes your current count, limit, premium status, and the timestamp of the last reset.</li>
+            <li><strong>Payment Information:</strong> When you upgrade, payment is processed by third-party gateways (Razorpay/PayPal). We store a record of the transaction on our server (MongoDB), including User ID, payment ID, gateway, status, amount, and currency, but we DO NOT store your full credit card number or bank account details.</li>
+            <li><strong>Job Text:</strong> The job description text you input is sent to our server and the AI (Google Gemini) for processing email generation and is NOT permanently stored on our servers after generation.</li>
+            <li><strong>IP Address (for Payment):</strong> Your IP address may be used temporarily during payment initiation solely to determine your country for selecting the appropriate payment gateway (Razorpay for India, PayPal otherwise). It is not permanently stored by us for this purpose.</li>
+             <li><strong>Admin Credentials (Admin Panel):</strong> Email and hashed passwords for authorized administrators are stored on our server (MongoDB) for accessing the admin dashboard.</li>
+        </ul>
+
+        <h2>2. How We Use Your Information</h2>
+        <ul>
+            <li>To provide the core functionality of generating personalized emails.</li>
+            <li>To manage usage limits and track free/premium status.</li>
+            <li>To process payments for premium subscriptions via third-party gateways.</li>
+            <li>To improve the extension and AI performance (using anonymized/aggregated data where possible).</li>
+            <li>To respond to support requests.</li>
+        </ul>
+
+        <h2>3. Data Storage and Security</h2>
+        <ul>
+            <li>User ID, usage data, payment transaction records, and admin credentials are stored securely in our MongoDB database.</li>
+            <li>Resume text is primarily stored in your browser's local extension storage. It is transmitted securely (HTTPS) to our server and the AI service during generation but not stored long-term on the server.</li>
+            <li>We implement reasonable security measures to protect your data, but no method is 100% secure.</li>
+        </ul>
+
+        <h2>4. Third-Party Services</h2>
+        <ul>
+            <li><strong>Google Gemini:</strong> We use Google's Gemini API to generate email content. Job text and resume snippets are sent to this service for processing. Google's privacy policy applies to their handling of this data.</li>
+            <li><strong>Razorpay & PayPal:</strong> Payment processing is handled by these secure third-party gateways. Their respective privacy policies apply to the data they collect during the payment process.</li>
+            <li><strong>Netlify:</strong> Our backend functions and website are hosted on Netlify. Netlify's privacy policy applies to their platform usage.</li>
+            <li><strong>MongoDB Atlas:</strong> Our database is hosted on MongoDB Atlas. Their privacy policy applies.</li>
+        </ul>
+
+        <h2>5. Data Sharing</h2>
+        <p>We do not sell or rent your personal information. We only share data as necessary with the third-party services listed above to provide the extension's functionality (AI generation, payment processing).</p>
+
+        <h2>6. Your Choices</h2>
+        <p>You can update your resume text within the extension's settings. You can uninstall the extension at any time, which will remove locally stored data.</p>
+
+        <h2>7. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy. We will notify you of significant changes by posting the new policy within the extension or on our website.</p>
+
+        <h2>8. Contact Us</h2>
+        <p>If you have questions about this Privacy Policy, please contact us at <a href="mailto:digistore.services@gmail.com">digistore.services@gmail.com</a>.</p>
+
+        <p><a href="/">Back to Home (if applicable)</a></p>
+    </div>
+</body>
+</html>

@@ -31,3 +31,35 @@
   from = "/admin-panel/*"
   to = "/admin-panel/:splat"
   status = 200
+
+# --- NEW Policy Pages ---
+[[redirects]]
+  from = "/about"
+  to = "/policy/about.html"
+  status = 200
+[[redirects]]
+  from = "/pricing"
+  to = "/policy/pricing.html"
+  status = 200
+[[redirects]]
+  from = "/contact"
+  to = "/policy/contact.html"
+  status = 200
+[[redirects]]
+  from = "/terms"
+  to = "/policy/terms.html"
+  status = 200
+[[redirects]]
+  from = "/privacy"
+  to = "/policy/privacy.html"
+  status = 200
+[[redirects]]
+  from = "/refund"
+  to = "/policy/refund.html"
+  status = 200
+# Serve files directly from the policy folder too (for CSS etc.)
+[[redirects]]
+  from = "/policy/*"
+  to = "/policy/:splat"
+  status = 200
+# --- END Policy Pages ---
