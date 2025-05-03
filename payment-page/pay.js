@@ -137,8 +137,24 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         // --- If status is pending, proceed to show payment options ---
-        document.getElementById('amount').textContent = (paymentData.amount / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        document.getElementById('currency').textContent = paymentData.currency;
+                // --- Update Price Display ---
+                const discountedAmount = paymentData.amount; // The actual amount to be charged
+                const originalAmount = paymentData.originalAmount; // The fetched original amount
+                const currency = paymentData.currency;
+        
+                // Format discounted amount (what the user pays)
+                document.getElementById('amount').textContent = (discountedAmount / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                document.getElementById('currency').textContent = currency;
+        
+                // Format and display original amount (with strikethrough via CSS)
+                if (originalAmount !== null) {
+                     document.getElementById('original-amount').textContent = (originalAmount / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                } else {
+                     // Hide original price element if calculation failed (optional)
+                     document.querySelector('.original-price').style.display = 'none';
+                     console.warn("Original amount missing, hiding element.");
+                }
+                // --- End Price Display Update ---
 
         showSection('payment-details');
 

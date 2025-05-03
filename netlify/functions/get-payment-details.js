@@ -47,29 +47,47 @@ exports.handler = async (event, context) => {
              };
          }
 
-        const responsePayload = {
-            success: true,
-            gateway: paymentRecord.gateway,
-            amount: paymentRecord.amount,
-            currency: paymentRecord.currency,
-            status: paymentRecord.status,
-            userId: paymentRecord.userId,
-            paymentId: paymentRecord.paymentId
-        };
-
-        if (paymentRecord.gateway === 'razorpay') {
-             responsePayload.razorpayOrderId = paymentRecord.gatewayOrderId;
-             responsePayload.razorpayKeyId = process.env.RAZORPAY_KEY_ID;
-        } else if (paymentRecord.gateway === 'paypal') {
-            responsePayload.paypalOrderId = paymentRecord.gatewayOrderId;
-             responsePayload.paypalClientId = process.env.PAYPAL_CLIENT_ID;
-        }
-
-        return {
-            statusCode: 200,
-            body: JSON.stringify(responsePayload),
-            headers: { 'Content-Type': 'application/json' }
-        };
+         let originalAmount = null;
+         if (paymentRecord.amount && typeof paymentRecord.amount === 'number') {
+             // Assuming 50% discount, original price is double the charged amount
+             originalAmount = paymentRecord.amount * 2;
+         } else {
+             console.warn(`Payment record ${paymentId} is missing a valid amount for original price calculation.`);
+         }
+         // --- End Calculation ---
+ 
+         const responsePayload = {
+             success: true,
+             gateway: paymentRecord.gateway,
+             amount: paymentRecord.amount, // This is the amount to be charged (DISCOUNTED)
+             originalAmount: originalAmount, // The calculated original price for display
+             currency: paymentRecord.currency,
+             status: paymentRecord.status,
+             userId: paymentRecord.userId,
+             paymentId: paymentRecord.paymentId
+         };
+ 
+         if (paymentRecord.gateway === 'razorpay') {
+              responsePayload.razorpayOrderId = paymentRecord.gatewayOrderId;
+              responsePayload.razorpayKeyId = process.env.RAZORPAY_KEY_ID;
+         } else if (paymentRecord.gateway === 'paypal') {
+             responsePayload.paypalOrderId = paymentRecord.gatewayOrderId;
+              responsePayload.paypalClientId = process.env.PAYPAL_CLIENT_ID;
+         }
+ 
+         console.log(`Sending payment details for ${paymentId}:`, { // Log relevant parts for debugging
+              gateway: responsePayload.gateway,
+              amount: responsePayload.amount,
+              originalAmount: responsePayload.originalAmount,
+              currency: responsePayload.currency,
+              status: responsePayload.status
+         });
+ 
+         return {
+             statusCode: 200,
+             body: JSON.stringify(responsePayload),
+             headers: { 'Content-Type': 'application/json' }
+         };
 
     } catch (error) {
         console.error(`Error in /get-payment-details for paymentId ${paymentId}:`, error);

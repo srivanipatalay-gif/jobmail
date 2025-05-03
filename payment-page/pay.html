@@ -14,7 +14,19 @@
 
         <div id="payment-details" style="display: none;">
             <p><strong>Plan:</strong> Monthly Premium</p>
-            <p><strong>Amount:</strong> <span id="amount"></span> <span id="currency"></span></p>
+            <p><strong>Plan:</strong> Monthly Premium</p>
+            <!-- New Price Display Structure -->
+            <div class="price-display">
+                <strong>Amount:</strong>
+                <span class="original-price">
+                    <span id="original-amount"></span> <!-- Original price here -->
+                </span>
+                <span class="discounted-price">
+                    <span id="amount"></span> <span id="currency"></span> <!-- Discounted price & currency -->
+                </span>
+                <span class="discount-badge">50% OFF</span>
+            </div>
+            <!-- End New Price Display Structure -->
             <div id="razorpay-payment-section" style="display: none;">
                  <button id="razorpay-pay-button" class="pay-button" disabled>Pay with Razorpay</button>
             </div>

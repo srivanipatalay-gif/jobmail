@@ -152,3 +152,55 @@ p {
         font-size: 15px;
     }
 }
+
+/* --- New Discount Price Styling --- */
+.price-display {
+    display: flex;
+    align-items: baseline; /* Align text along the baseline */
+    justify-content: flex-start; /* Align items to the start */
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    margin-bottom: 8px; /* Match original paragraph margin */
+    font-size: 15px; /* Match original paragraph font size */
+    text-align: left;
+    color: #343a40; /* Match original paragraph color */
+}
+
+.price-display strong {
+    display: inline-block;
+    width: 120px; /* Match original strong width */
+    color: #495057; /* Match original strong color */
+    margin-right: 5px; /* Add some space */
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #888; /* Muted color for original price */
+    font-size: 0.9em; /* Slightly smaller */
+    margin-right: 8px; /* Space between original and discounted */
+}
+
+.discounted-price {
+    font-weight: 600; /* Make discounted price bold */
+    color: #28a745; /* Green color for emphasis */
+    font-size: 1.1em; /* Slightly larger */
+}
+
+.discount-badge {
+    background-color: #ffc107; /* Yellow badge background */
+    color: #333; /* Dark text on yellow */
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: 600;
+    margin-left: 10px; /* Space before badge */
+    white-space: nowrap; /* Prevent wrapping */
+}
+/* --- End Discount Price Styling --- */
+
+/* Optional: Adjust layout within payment-details if needed */
+#payment-details p:last-child { /* Re-apply if the div interferes */
+    margin-bottom: 0;
+}
+#payment-details .price-display:last-of-type { /* Ensure last element spacing is correct */
+     margin-bottom: 0;
+}
