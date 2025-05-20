@@ -254,10 +254,11 @@ body {
 }
 
 .mockup-image {
+    background: #f1f1f1;
     max-width: 100%;
     height: auto;
     border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    box-shadow: 0 10px 30px rgb(188 188 188 / 15%);
 }
 
 /* Pricing CTA Section */
