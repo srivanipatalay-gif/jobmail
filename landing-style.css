@@ -1,0 +1,227 @@
+/* JobMail AI Landing Page Styles - landing-style.css */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    color: #333;
+    background-color: #f4f8fa;
+    line-height: 1.6;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: white;
+    padding: 40px 20px 60px 20px;
+    text-align: center;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto 40px auto;
+    width: 100%;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+.logo-img {
+    width: 40px; /* Adjust as needed */
+    height: 40px; /* Adjust as needed */
+    margin-right: 10px;
+    border-radius: 6px; /* Optional */
+}
+
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+}
+
+nav a:hover {
+    opacity: 0.8;
+}
+
+.hero-content {
+    max-width: 700px;
+    margin: auto; /* Vertically and horizontally center within flex parent */
+}
+
+.hero-content h1 {
+    font-size: 2.8em;
+    margin-bottom: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero-content .subtitle {
+    font-size: 1.2em;
+    margin-bottom: 35px;
+    opacity: 0.9;
+    font-weight: 300;
+}
+
+.cta-button {
+    background-color: #ffffff;
+    color: #6e8efb;
+    padding: 15px 35px;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1em;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+.cta-button svg {
+    fill: #6e8efb; /* Ensure SVG matches button text color */
+}
+
+
+.small-text {
+    font-size: 0.9em;
+    margin-top: 15px;
+    opacity: 0.8;
+}
+
+.features-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #ffffff;
+}
+
+.features-section h2 {
+    font-size: 2.2em;
+    margin-bottom: 50px;
+    color: #444;
+}
+
+.features-grid {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.feature-card {
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 10px;
+    width: calc(33.333% - 40px); /* Adjust for gap */
+    min-width: 280px; /* Ensure cards don't get too small */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    transition: transform 0.2s ease;
+}
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+
+.feature-icon {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    color: #6e8efb;
+}
+
+.feature-card h3 {
+    font-size: 1.3em;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.testimonial-section {
+    padding: 50px 20px;
+    background-color: #eef2f7;
+    text-align: center;
+}
+
+.testimonial-section h2 {
+    font-size: 2em;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+.testimonial-section p {
+    font-size: 1.1em;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #555;
+    font-style: italic;
+}
+
+footer {
+    background-color: #333a45;
+    color: #a9b3c6;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9em;
+}
+
+.footer-links a {
+    color: #c8d0e0;
+    text-decoration: none;
+    margin: 0 10px;
+}
+.footer-links a:hover {
+    text-decoration: underline;
+}
+.footer-links {
+    margin-bottom: 10px;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .logo {
+        margin-bottom: 15px;
+    }
+    nav a {
+        margin: 0 10px 10px 10px;
+        display: inline-block;
+    }
+    .hero-section {
+        padding-top: 20px;
+        padding-bottom: 40px;
+        min-height: 75vh;
+    }
+    .hero-content h1 {
+        font-size: 2.2em;
+    }
+    .hero-content .subtitle {
+        font-size: 1.1em;
+    }
+    .features-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .feature-card {
+        width: 90%;
+        max-width: 400px; /* Limit width on mobile */
+        margin-bottom: 20px;
+    }
+}
