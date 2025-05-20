@@ -1,11 +1,11 @@
 /* style.css for JobMail AI landing page */
 :root {
-    --primary-color: #5e72e4; /* A nice blue, adjust as needed */
+    --primary-color: #5e72e4;
     --primary-hover: #4a5dcf;
-    --secondary-color: #f0f4f8; /* Light background */
+    --secondary-color: #f0f4f8;
     --text-dark: #2c3e50;
     --text-light: #566573;
-    --accent-color: #f39c12; /* An orange accent */
+    --accent-color: #f39c12;
     --white: #ffffff;
     --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
     --font-family: 'Poppins', sans-serif;
@@ -17,82 +17,121 @@
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth; /* For smooth scrolling with #links */
+}
+
 body {
     font-family: var(--font-family);
     line-height: 1.6;
     color: var(--text-dark);
-    background-color: var(--white); /* White background for the main page */
-    overflow-x: hidden; /* Prevent horizontal scroll */
+    background-color: var(--white);
+    overflow-x: hidden;
 }
 
 .landing-container {
     max-width: 100%;
 }
 
-/* Hero Section */
+/* Hero Section - Full Viewport Height */
 .hero-section {
-    background: linear-gradient(135deg, var(--primary-color) 0%, #7b4397 100%); /* Gradient background */
+    background: linear-gradient(135deg, var(--primary-color) 0%, #7b4397 100%);
     color: var(--white);
     text-align: center;
-    padding: 80px 20px 60px;
+    padding: 40px 20px 40px; /* Adjusted padding */
+    min-height: 100vh; /* Make hero take full viewport height */
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center; /* Center content vertically */
+    position: relative; /* For positioning the scroll indicator */
+}
+
+.hero-content { /* Wrapper for hero text and button for better control */
+    max-width: 700px; /* Constrain width of text content */
+    margin-bottom: 60px; /* Space before scroll indicator */
 }
 
 .hero-logo {
-    width: 100px; /* Adjust size as needed */
+    width: 100px;
     height: 100px;
-    margin-bottom: 20px;
-    border-radius: 20px; /* Optional rounded corners for logo */
+    margin-bottom: 25px; /* Increased margin */
+    border-radius: 20px;
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
 .hero-section h1 {
-    font-size: 2.8rem;
+    font-size: 2.8rem; /* Responsive font size handled below */
     font-weight: 700;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     letter-spacing: -1px;
 }
 
 .hero-section .tagline {
-    font-size: 1.3rem;
-    margin-bottom: 30px;
+    font-size: 1.3rem; /* Responsive font size handled below */
+    margin-bottom: 35px;
     max-width: 600px;
     line-height: 1.5;
     opacity: 0.9;
 }
 
 .cta-button {
-    display: inline-flex; /* For icon alignment */
-    align-items: center; /* For icon alignment */
-    gap: 10px; /* Space between icon and text */
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     background-color: var(--accent-color);
     color: var(--white);
     padding: 15px 35px;
     font-size: 1.1rem;
     font-weight: 600;
     text-decoration: none;
-    border-radius: 50px; /* Pill shape */
+    border-radius: 50px;
     transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
     box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
 
 .cta-button:hover {
-    background-color: #e68a00; /* Darker accent */
+    background-color: #e68a00;
     transform: translateY(-3px);
     box-shadow: 0 6px 15px rgba(0,0,0,0.2);
 }
 .cta-button i {
-    font-size: 1.2em; /* Adjust icon size */
+    font-size: 1.2em;
 }
 
-
 .version-note {
-    margin-top: 20px;
+    margin-top: 25px;
     font-size: 0.9rem;
     opacity: 0.8;
 }
+
+.scroll-down-indicator {
+    position: absolute;
+    bottom: 30px; /* Position at the bottom of the hero section */
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+    font-size: 1.8rem;
+    animation: bounce 2s infinite;
+    text-decoration: none;
+}
+
+.scroll-down-indicator:hover {
+    color: rgba(255, 255, 255, 1);
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateX(-50%) translateY(0);
+    }
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
 
 /* Features Section */
 .features-section {
@@ -100,6 +139,9 @@ body {
     text-align: center;
     background-color: var(--secondary-color);
 }
+/* Add an ID to the section in HTML if you want to scroll to it */
+/* e.g. <section class="features-section" id="features"> */
+
 
 .features-section h2 {
     font-size: 2.2rem;
@@ -132,7 +174,7 @@ body {
     font-size: 2.5rem;
     color: var(--primary-color);
     margin-bottom: 20px;
-    display: inline-block; /* Or block with margin auto for centering */
+    display: inline-block;
 }
 
 .feature-item h3 {
@@ -156,12 +198,12 @@ body {
     gap: 50px;
     max-width: 1100px;
     margin: 0 auto;
-    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    flex-wrap: wrap;
 }
 
 .how-it-works-content {
     flex: 1;
-    min-width: 300px; /* Ensure content has some width */
+    min-width: 300px;
     max-width: 500px;
 }
 
@@ -170,7 +212,7 @@ body {
     margin-bottom: 25px;
     color: var(--text-dark);
 }
-.how-it-works-content p {
+.how-it-works-content > p { /* Target only the direct paragraph child */
     font-size: 1.1rem;
     color: var(--text-light);
     margin-bottom: 30px;
@@ -183,16 +225,17 @@ body {
 
 .steps-list li {
     display: flex;
-    align-items: center;
+    align-items: flex-start; /* Align to top for potentially multi-line text */
     font-size: 1rem;
     color: var(--text-dark);
-    margin-bottom: 15px;
+    margin-bottom: 18px; /* Slightly more spacing */
+    line-height: 1.5; /* Ensure good line height for step text */
 }
 
-.steps-list li span {
+.steps-list li span { /* The number bubble */
     background-color: var(--primary-color);
     color: var(--white);
-    width: 30px;
+    min-width: 30px; /* Use min-width for consistency */
     height: 30px;
     border-radius: 50%;
     display: inline-flex;
@@ -200,7 +243,8 @@ body {
     justify-content: center;
     font-weight: 600;
     margin-right: 15px;
-    flex-shrink: 0; /* Prevent number from shrinking */
+    flex-shrink: 0;
+    margin-top: 1px; /* Slight adjustment for baseline alignment */
 }
 
 .how-it-works-image {
@@ -254,8 +298,8 @@ body {
 
 /* Footer */
 .landing-footer {
-    background-color: #2c3e50; /* Dark footer */
-    color: #bdc3c7; /* Light text for dark background */
+    background-color: #2c3e50;
+    color: #bdc3c7;
     text-align: center;
     padding: 40px 20px;
 }
@@ -266,7 +310,7 @@ body {
 }
 
 .footer-nav a {
-    color: #ecf0f1; /* Lighter link color */
+    color: #ecf0f1;
     text-decoration: none;
     margin: 0 10px;
     font-size: 0.9rem;
@@ -279,15 +323,27 @@ body {
 }
 
 /* Responsive Adjustments */
-@media (max-width: 768px) {
+@media (max-width: 992px) { /* Tablet and below */
     .hero-section h1 {
-        font-size: 2.2rem;
+        font-size: 2.5rem;
     }
     .hero-section .tagline {
-        font-size: 1.1rem;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 768px) { /* Mobile */
+    .hero-section {
+        padding-top: 60px; /* More padding at top on mobile */
+    }
+    .hero-section h1 {
+        font-size: 2.1rem;
+    }
+    .hero-section .tagline {
+        font-size: 1.05rem;
     }
     .cta-button {
-        padding: 12px 25px;
+        padding: 13px 30px;
         font-size: 1rem;
     }
     .features-section h2, .how-it-works-section h2, .pricing-cta-section h2 {
@@ -302,12 +358,16 @@ body {
         margin-top: 30px;
     }
     .steps-list li {
-        justify-content: center; /* Center steps text on mobile if section is centered */
-        text-align: left; /* Keep step text left-aligned */
+        /* If section is centered, step text might look better left-aligned in its container */
+         text-align: left;
     }
     .footer-nav {
         display: flex;
         flex-direction: column;
         gap: 10px;
+    }
+    .scroll-down-indicator {
+        font-size: 1.6rem;
+        bottom: 20px;
     }
 }
