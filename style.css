@@ -52,23 +52,42 @@ body {
     margin-bottom: 60px; /* Space before scroll indicator */
 }
 
+/* Product Hunt Embed Styling */
+.product-hunt-embed {
+    margin-bottom: 25px; /* Space below Product Hunt badge */
+}
+.product-hunt-embed img {
+    display: block; /* Prevents extra space below image */
+    margin-left: auto; /* Center the image if its container is wider */
+    margin-right: auto;
+}
+
+/* Hero Title Line (Logo + H1) */
+.hero-title-line {
+    display: flex;
+    align-items: center; /* Vertically align logo and text */
+    justify-content: center; /* Center the items horizontally within this flex container */
+    gap: 15px; /* Space between logo and H1 */
+    margin-bottom: 20px; /* Space below the logo+title line, before tagline */
+}
+
 .hero-logo {
-    width: 100px;
-    height: 100px;
-    margin-bottom: 25px; /* Increased margin */
-    border-radius: 20px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    width: 70px; /* Adjusted size for inline display */
+    height: 70px;
+    margin-bottom: 0; /* Removed original margin, spacing handled by .hero-title-line */
+    border-radius: 14px; /* Adjusted border-radius */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
 }
 
 .hero-section h1 {
-    font-size: 2.8rem; /* Responsive font size handled below */
+    font-size: 2.8rem; 
     font-weight: 700;
-    margin-bottom: 20px;
+    margin-bottom: 0; /* Removed original margin, spacing handled by .hero-title-line */
     letter-spacing: -1px;
 }
 
 .hero-section .tagline {
-    font-size: 1.3rem; /* Responsive font size handled below */
+    font-size: 1.3rem; 
     margin-bottom: 35px;
     max-width: 600px;
     line-height: 1.5;
@@ -139,9 +158,6 @@ body {
     text-align: center;
     background-color: var(--secondary-color);
 }
-/* Add an ID to the section in HTML if you want to scroll to it */
-/* e.g. <section class="features-section" id="features"> */
-
 
 .features-section h2 {
     font-size: 2.2rem;
@@ -328,6 +344,14 @@ body {
     .hero-section h1 {
         font-size: 2.5rem;
     }
+    .hero-logo {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+    }
+    .hero-title-line {
+        gap: 12px; /* Slightly smaller gap for tablet */
+    }
     .hero-section .tagline {
         font-size: 1.2rem;
     }
@@ -337,11 +361,26 @@ body {
     .hero-section {
         padding-top: 60px; /* More padding at top on mobile */
     }
+    .product-hunt-embed {
+        margin-bottom: 20px; 
+    }
+    .hero-title-line {
+        gap: 10px; /* Smaller gap on mobile */
+        margin-bottom: 15px; /* Adjust space before tagline on mobile */
+        /* Consider stacking if space is very tight, though user requested one line.
+           If needed: flex-direction: column; align-items: center; */
+    }
+    .hero-logo {
+        width: 50px; /* Smaller logo on mobile */
+        height: 50px;
+        border-radius: 10px;
+    }
     .hero-section h1 {
         font-size: 2.1rem;
     }
     .hero-section .tagline {
         font-size: 1.05rem;
+        margin-bottom: 30px;
     }
     .cta-button {
         padding: 13px 30px;
@@ -359,7 +398,6 @@ body {
         margin-top: 30px;
     }
     .steps-list li {
-        /* If section is centered, step text might look better left-aligned in its container */
          text-align: left;
     }
     .footer-nav {
