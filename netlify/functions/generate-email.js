@@ -227,7 +227,11 @@ ${resumeText}
 1. **Introduction:** Briefly introduce yourself, mentioning most recent work in AI and full-stack.
 2. **Skills & Experiences:** Highlight 2-3 specific skills or experiences from your resume that directly relate to the job role at ${jobDataForGeneration.company === 'NA' ? 'The organization' : jobDataForGeneration.company}. Do not include numerical values; focus on the impact you made.
 3. **Interest:** Express genuine enthusiasm for the company and the specific position.
-4. **Closing:** Include a final sign-off note and candidate name from resume along with Phone Number if available.
+4. **Closing:** Analyze the resume for the candidate's full name and contact details (phone number or email).
+- If a clear name and contact details are found, end the email with a professional closing (e.g., "Sincerely,") followed by the candidate's name and contact information.
+- If the resume is generic or lacks clear contact details (e.g., it only says "my cv"), you MUST end the email with the following placeholder text VERBATIM, on two separate lines:
+[Your Name and Contact Info]
+(To auto-fill this, please add your details to the resume in JobMail AI settings.)
 5. **Length:** Aim for 150-250 words to ensure the email is concise yet comprehensive.
 6. **Attachments:** Mention that you have attached your resume for their review.
 7. **Tone:** Maintain a professional and enthusiastic tone throughout. Never say "Dear" in beginning, you can say "Greetings" or any words like that.
