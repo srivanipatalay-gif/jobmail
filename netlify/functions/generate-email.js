@@ -241,7 +241,7 @@ Riya Sharma
 *Input Resume Snippet:* "my cv" OR "This is my resume. Skills are..."
 *Required Output Closing:*
 [Your Name and Contact Information]
-(To auto-fill this, please add your details to the resume in JobMail AI settings.)
+(To auto-fill this, please add your details to resume in JobMail AI settings.)
 
 **Your Task:** Based on the **Candidate Resume Details** provided for this specific user, generate the closing.
 - If the resume contains a clear name and contact details (like in Example 1), create a personalized signature.
