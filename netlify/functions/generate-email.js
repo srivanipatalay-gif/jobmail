@@ -232,6 +232,7 @@ ${resumeText}
 - If the resume lacks clear contact details (name, email/phone), you MUST end the email with the following placeholder text VERBATIM, on two separate lines:
 [Your Name and Contact Info]
 (To auto-fill this, please add your details to resume in JobMail AI settings.)
+- DO NOT GENERATE name or contact if not found in resume, use the placeholder text above.
 5. **Length:** Aim for 150-250 words to ensure the email is concise yet comprehensive.
 6. **Attachments:** Mention that you have attached your resume for their review.
 7. **Tone:** Maintain a professional and enthusiastic tone throughout. Never say "Dear" in beginning, you can say "Greetings" or any words like that.
