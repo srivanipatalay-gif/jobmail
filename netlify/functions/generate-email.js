@@ -229,9 +229,9 @@ ${resumeText}
 3. **Interest:** Express genuine enthusiasm for the company and the specific position.
 4. **Closing:** Analyze the resume for the candidate's full name and contact details (phone number or email).
 - If a clear name and contact details are found, end the email with a professional closing (e.g., "Sincerely,") followed by the candidate's name and contact information.
-- If the resume is generic or lacks clear contact details (e.g., it only says "my cv"), you MUST end the email with the following placeholder text VERBATIM, on two separate lines:
+- If the resume lacks clear contact details (name, email/phone), you MUST end the email with the following placeholder text VERBATIM, on two separate lines:
 [Your Name and Contact Info]
-(To auto-fill this, please add your details to the resume in JobMail AI settings.)
+(To auto-fill this, please add your details to resume in JobMail AI settings.)
 5. **Length:** Aim for 150-250 words to ensure the email is concise yet comprehensive.
 6. **Attachments:** Mention that you have attached your resume for their review.
 7. **Tone:** Maintain a professional and enthusiastic tone throughout. Never say "Dear" in beginning, you can say "Greetings" or any words like that.
