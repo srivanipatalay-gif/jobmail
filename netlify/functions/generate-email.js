@@ -227,12 +227,26 @@ ${resumeText}
 1. **Introduction:** Briefly introduce yourself, mentioning most recent work in AI and full-stack.
 2. **Skills & Experiences:** Highlight 2-3 specific skills or experiences from your resume that directly relate to the job role at ${jobDataForGeneration.company === 'NA' ? 'The organization' : jobDataForGeneration.company}. Do not include numerical values; focus on the impact you made.
 3. **Interest:** Express genuine enthusiasm for the company and the specific position.
-4. **Closing:** Analyze the resume for the candidate's full name and contact details (phone number or email).
-- If a clear name and contact details are found, end the email with a professional closing (e.g., "Sincerely,") followed by the candidate's name and contact information.
-- If the resume text lacks clear contact details (name, email/phone), you MUST end the email with the following placeholder text VERBATIM, on two separate lines:
-[Your Name and Contact Info]
-(To auto-fill this, please add your details to resume in JobMail AI settings.)
-- DO NOT GENERATE name or contact if not found in **Candidate Resume Details**, use the placeholder text above.
+4. **Closing:** Your final task is to add a signature. Follow these rules and examples precisely.
+
+**Example 1: When Resume Has Details**
+*Input Resume Snippet:* "Riya Sharma | anshuman@email.com | +91-9999999999 | Skills: Java, Python..."
+*Required Output Closing:*
+Sincerely,
+
+Riya Sharma
++91-9999999999
+
+**Example 2: When Resume Lacks Details**
+*Input Resume Snippet:* "my cv" OR "This is my resume. Skills are..."
+*Required Output Closing:*
+[Your Name and Contact Information]
+(To auto-fill this, please add your details to the resume in JobMail AI settings.)
+
+**Your Task:** Based on the **Candidate Resume Details** provided for this specific user, generate the closing.
+- If the resume contains a clear name and contact details (like in Example 1), create a personalized signature.
+- If the resume is very short, generic, or clearly lacks a name and contact number/email (like in Example 2), you MUST use the exact placeholder text from Example 2.
+- Do not invent any information. Your output must follow one of the two example formats.
 5. **Length:** Aim for 150-250 words to ensure the email is concise yet comprehensive.
 6. **Attachments:** Mention that you have attached your resume for their review.
 7. **Tone:** Maintain a professional and enthusiastic tone throughout. Never say "Dear" in beginning, you can say "Greetings" or any words like that.
