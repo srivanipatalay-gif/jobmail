@@ -19,11 +19,11 @@ function buildApiRequestConfig(prompt, apiKey, model, temperature) {
             temperature: temperature,
             // maxOutputTokens: 8192, // Optional
         },
-         safetySettings: [
-             { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
-             { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
-             { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
-             { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" },
+        safetySettings: [
+            { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
+            { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
+            { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
+            { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" },
         ],
     };
     return { apiEndpoint, headers, body };
@@ -62,29 +62,29 @@ async function callGeminiWithRetry(prompt, apiKey, model, temperature, retries =
 
         const data = await response.json();
 
-         if (!data.candidates || data.candidates.length === 0 || !data.candidates[0].content?.parts?.[0]?.text) {
-             let blockReason = "Unknown reason or empty response";
-             if (data.promptFeedback?.blockReason) {
-                  blockReason = `Safety Filter: ${data.promptFeedback.blockReason}`;
-             } else if (data.candidates?.[0]?.finishReason === 'SAFETY') {
-                 blockReason = 'Safety Filter: SAFETY';
-             } else if (!data.candidates?.[0]?.content?.parts?.[0]?.text) {
-                 blockReason = "Empty content part in response";
-             }
-              console.warn(`Gemini content possibly blocked or empty. Reason: ${blockReason}`, data);
-              throw new Error(`Content generation blocked or empty: ${blockReason}`);
-         }
+        if (!data.candidates || data.candidates.length === 0 || !data.candidates[0].content?.parts?.[0]?.text) {
+            let blockReason = "Unknown reason or empty response";
+            if (data.promptFeedback?.blockReason) {
+                blockReason = `Safety Filter: ${data.promptFeedback.blockReason}`;
+            } else if (data.candidates?.[0]?.finishReason === 'SAFETY') {
+                blockReason = 'Safety Filter: SAFETY';
+            } else if (!data.candidates?.[0]?.content?.parts?.[0]?.text) {
+                blockReason = "Empty content part in response";
+            }
+            console.warn(`Gemini content possibly blocked or empty. Reason: ${blockReason}`, data);
+            throw new Error(`Content generation blocked or empty: ${blockReason}`);
+        }
 
         console.log(`Gemini API call (Attempt ${attemptNumber}) successful.`);
         return data;
 
     } catch (error) {
         console.error(`Error during fetch/processing Gemini response (Attempt ${attemptNumber}):`, error.message);
-         if (error instanceof Error && (error.message.includes('fetch') || error.message.includes('network') || error.name === 'FetchError') && retries > 0) {
-             console.warn(`Retrying Gemini API call after fetch error. Retries left: ${retries - 1}`);
-             await new Promise(resolve => setTimeout(resolve, 1000));
-             return callGeminiWithRetry(prompt, apiKey, model, temperature, retries - 1);
-         }
+        if (error instanceof Error && (error.message.includes('fetch') || error.message.includes('network') || error.name === 'FetchError') && retries > 0) {
+            console.warn(`Retrying Gemini API call after fetch error. Retries left: ${retries - 1}`);
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            return callGeminiWithRetry(prompt, apiKey, model, temperature, retries - 1);
+        }
         throw error;
     }
 }
@@ -92,11 +92,11 @@ async function callGeminiWithRetry(prompt, apiKey, model, temperature, retries =
 
 // --- Main Handler ---
 exports.handler = async (event, context) => {
-     const geminiApiKey = process.env.GEMINI_API_KEY;
-     if (!geminiApiKey || geminiApiKey === 'LOCAL_TEST_KEY_PLACEHOLDER') {
-         console.error("FATAL ERROR: GEMINI_API_KEY environment variable is not set or is a placeholder.");
-         return { statusCode: 500, body: JSON.stringify({ error: 'Server configuration error: Missing or invalid API key' }) };
-     }
+    const geminiApiKey = process.env.GEMINI_API_KEY;
+    if (!geminiApiKey || geminiApiKey === 'LOCAL_TEST_KEY_PLACEHOLDER') {
+        console.error("FATAL ERROR: GEMINI_API_KEY environment variable is not set or is a placeholder.");
+        return { statusCode: 500, body: JSON.stringify({ error: 'Server configuration error: Missing or invalid API key' }) };
+    }
 
     if (event.httpMethod !== 'POST') {
         return { statusCode: 405, body: JSON.stringify({ error: 'Method Not Allowed' }) };
@@ -170,7 +170,7 @@ ${preferredRoles.join(", ")}
 **Task:**
 1. Extract the company name from the job description. Usually in email the text after @ sign is company's name you can format (remove .com or any if there is, Make usual formatting like making First letter capital, adding space because in email its always Continuous) that to name and use it if name is clearly not mentioned but If not found, return "NA".
 2. Extract all possible job roles/titles mentioned (output as an array in "rolesFound"). If no role is explicitly mentioned (common in messages), try to infer it from the context or if not possible, default to "Relevant Role".
-3. From the roles found/inferred, choose the single best matching role from the Preferred Roles list above. If none match or only "Relevant Role" was found, return the most appropriate role found, or "Relevant Role" if nothing specific is identified. This chosen role should be placed in the "chosenRole" field.
+3. Review the roles you found in "rolesFound". If there is a specific, clear job title (like "Production Support Analyst" or "Java Developer"), use that exact title for the "chosenRole" field. If the roles found are generic or unclear, THEN and only then, choose the single best matching role from the Preferred Roles list. If no specific role is found and nothing from the list matches, default to "Relevant Role".
 4. Provide a concise "jobSummary" focusing on key responsibilities, required skills, or the core topic of the message. Keep it brief and relevant for email tailoring. Exclude pleasantries or irrelevant details.
 5. Include the most likely contact "email" in the final JSON. Prioritize explicitly mentioned emails. If the preExtractedEmail (${preExtractedEmail}) looks valid and no other email is explicitly found in the text, use it. If uncertain or none found, return "NA".
 
@@ -263,7 +263,7 @@ ${resumeText}
         needsUpdate = false;
         console.log(`Usage count updated for user ${userId} to ${newUsageCount}`);
 
-         const finalUsage = {
+        const finalUsage = {
             count: newUsageCount, limit: limit, isPremium: isPremium, canSend: newUsageCount < limit
         };
 
@@ -274,12 +274,12 @@ ${resumeText}
                 extractedData: jobDataForGeneration,
                 usage: finalUsage
             }),
-             headers: { 'Content-Type': 'application/json' }
+            headers: { 'Content-Type': 'application/json' }
         };
 
     } catch (error) {
         console.error(`Error in handler for user ${userId}:`, error);
-         if (needsUpdate && userId && lastReset) {
+        if (needsUpdate && userId && lastReset) {
             try {
                 const db = await connectToDatabase();
                 await db.collection('users').updateOne({ userId: userId }, { $set: { emailCount: 0, lastReset: lastReset } });
@@ -287,7 +287,7 @@ ${resumeText}
             } catch (updateError) {
                 console.error(`Failed to update usage count/date for user ${userId} after error:`, updateError);
             }
-         }
+        }
 
         let statusCode = 500;
         if (error.message.includes("limit reached")) statusCode = 429;
