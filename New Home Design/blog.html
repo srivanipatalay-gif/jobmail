@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - JobMail AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: #ffffff;
+            padding: 1.2rem 5%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #000000;
+            cursor: pointer;
+            transition: transform 0.3s, color 0.3s;
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            color: #333333;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #FF6B6B;
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: #FF6B6B;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFA07A 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.05) 0%, rgba(78, 205, 196, 0.05) 100%);
+            padding: 6rem 5% 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '✍️';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.05;
+            top: 20px;
+            right: 10%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '📰';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.05;
+            bottom: 40px;
+            left: 8%;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        /* Hero Illustration */
+        .hero-illustration {
+            max-width: 900px;
+            margin: 4rem auto 3rem;
+            text-align: center;
+            padding: 0 5%;
+        }
+
+        .hero-illustration svg {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 25px rgba(0,0,0,0.1));
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+            text-align: center;
+            background: white;
+        }
+
+        .intro-section p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 2;
+            margin-bottom: 1.5rem;
+        }
+
+        .intro-section .coming-soon {
+            font-size: 1.4rem;
+            color: #FF6B6B;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 107, 107, 0.05);
+            border-radius: 15px;
+            border-left: 5px solid #FF6B6B;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            text-align: center;
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.03) 0%, rgba(255, 107, 107, 0.03) 100%);
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .category-tag {
+            padding: 1rem 2rem;
+            background: white;
+            border: 3px solid #f0f0f0;
+            border-radius: 30px;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .category-tag:hover {
+            border-color: #4ECDC4;
+            color: #4ECDC4;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.2);
+        }
+
+        /* Blog Section */
+        .blog-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 5%;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .blog-card-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #F5F5F5 0%, #E8E8E8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-card-image svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .blog-card-content {
+            padding: 2rem;
+        }
+
+        .blog-card-tag {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: rgba(78, 205, 196, 0.15);
+            color: #4ECDC4;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .blog-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .blog-card p {
+            font-size: 1.05rem;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #999;
+            font-size: 0.95rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        /* Newsletter CTA */
+        .newsletter-cta {
+            background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+            padding: 6rem 5%;
+            text-align: center;
+            margin-top: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .newsletter-cta::before {
+            content: '💌';
+            position: absolute;
+            font-size: 150px;
+            opacity: 0.1;
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%) rotate(-15deg);
+        }
+
+        .newsletter-cta::after {
+            content: '✨';
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.1;
+            top: 50%;
+            right: 10%;
+            transform: translateY(-50%) rotate(15deg);
+        }
+
+        .newsletter-cta h2 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .newsletter-cta p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .newsletter-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            display: flex;
+            gap: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1.2rem 2rem;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            font-size: 1.05rem;
+            outline: none;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.95);
+        }
+
+        .newsletter-form input:focus {
+            border-color: white;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .newsletter-form button {
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFA07A 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .blog-card {
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        .blog-card:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .blog-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                width: 100%;
+                justify-content: center;
+                margin-top: 1rem;
+                gap: 1.5rem;
+            }
+
+            .newsletter-cta h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">JobMail AI</a>
+        <div class="nav-menu">
+            <a href="about.html">About Us</a>
+            <a href="features.html">Features</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="blog.html">Blog</a>
+            <a href="subscription.html">Subscription</a>
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">Add to Chrome</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>JobMail AI Blog</h1>
+        <p>Welcome to the JobMail AI Blog — your source for updates, insights, and resources to apply smarter and land your dream job faster.</p>
+    </section>
+
+    <!-- Hero Illustration -->
+    <div class="hero-illustration">
+        <svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background circles -->
+            <circle cx="450" cy="300" r="220" fill="rgba(78, 205, 196, 0.08)"/>
+            <circle cx="180" cy="150" r="80" fill="rgba(255, 215, 0, 0.1)"/>
+            <circle cx="720" cy="180" r="70" fill="rgba(255, 107, 107, 0.1)"/>
+            
+            <!-- Workspace desk -->
+            <ellipse cx="450" cy="520" rx="300" ry="20" fill="rgba(0,0,0,0.05)"/>
+            <rect x="250" y="420" width="400" height="20" rx="10" fill="#8B7355"/>
+            <rect x="220" y="440" width="460" height="90" rx="8" fill="#A0826D"/>
+            
+            <!-- Left person - at laptop -->
+            <g id="leftPerson">
+                <!-- Shadow -->
+                <ellipse cx="350" cy="520" rx="70" ry="15" fill="rgba(0,0,0,0.06)"/>
+                
+                <!-- Laptop -->
+                <rect x="290" y="350" width="120" height="80" rx="6" fill="#2C3E50"/>
+                <rect x="300" y="360" width="100" height="62" fill="#4ECDC4"/>
+                <line x1="350" y1="422" x2="350" y2="440" stroke="#2C3E50" stroke-width="8"/>
+                <rect x="320" y="440" width="60" height="5" rx="2" fill="#2C3E50"/>
+                
+                <!-- Body -->
+                <rect x="325" y="300" width="50" height="60" rx="25" fill="#FF6B6B"/>
+                <!-- Arms -->
+                <rect x="308" y="320" width="18" height="50" rx="9" fill="#FF6B6B" transform="rotate(-12 317 345)"/>
+                <rect x="374" y="320" width="18" height="50" rx="9" fill="#FF6B6B" transform="rotate(12 383 345)"/>
+                
+                <!-- Head -->
+                <circle cx="350" cy="275" r="25" fill="#FFD7A8"/>
+                <!-- Hair -->
+                <path d="M 330 270 Q 328 250 340 252 Q 345 242 352 252 Q 360 245 365 252 Q 370 250 370 270 Z" fill="#4A2C2A"/>
+                <!-- Eyes -->
+                <circle cx="342" cy="275" r="2" fill="#333"/>
+                <circle cx="358" cy="275" r="2" fill="#333"/>
+                <!-- Smile -->
+                <path d="M 342 283 Q 350 287 358 283" stroke="#333" stroke-width="1.5" fill="none"/>
+            </g>
+            
+            <!-- Right person - reading/discussing -->
+            <g id="rightPerson">
+                <!-- Shadow -->
+                <ellipse cx="600" cy="520" rx="70" ry="15" fill="rgba(0,0,0,0.06)"/>
+                
+                <!-- Body -->
+                <rect x="575" y="320" width="50" height="70" rx="25" fill="#6BCF7F"/>
+                <!-- Arms -->
+                <rect x="555" y="345" width="20" height="55" rx="10" fill="#6BCF7F" transform="rotate(-18 565 372)"/>
+                <rect x="625" y="345" width="20" height="55" rx="10" fill="#6BCF7F" transform="rotate(18 635 372)"/>
+                
+                <!-- Head -->
+                <circle cx="600" cy="290" r="28" fill="#FFD7A8"/>
+                <!-- Hair -->
+                <ellipse cx="600" cy="280" rx="32" ry="22" fill="#2C3E50"/>
+                <!-- Glasses -->
+                <circle cx="590" cy="290" r="8" fill="none" stroke="#333" stroke-width="2"/>
+                <circle cx="610" cy="290" r="8" fill="none" stroke="#333" stroke-width="2"/>
+                <line x1="598" y1="290" x2="602" y2="290" stroke="#333" stroke-width="2"/>
+                <!-- Smile -->
+                <path d="M 590 300 Q 600 305 610 300" stroke="#333" stroke-width="2" fill="none"/>
+                
+                <!-- Document -->
+                <rect x="530" y="370" width="60" height="85" rx="6" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="3"/>
+                <rect x="540" y="388" width="40" height="5" rx="2" fill="#4ECDC4"/>
+                <rect x="540" y="400" width="40" height="3" rx="1.5" fill="#DDD"/>
+                <rect x="540" y="408" width="35" height="3" rx="1.5" fill="#DDD"/>
+                <rect x="540" y="416" width="40" height="3" rx="1.5" fill="#DDD"/>
+                <rect x="540" y="424" width="38" height="3" rx="1.5" fill="#DDD"/>
+                <rect x="540" y="432" width="40" height="3" rx="1.5" fill="#DDD"/>
+                <rect x="540" y="440" width="36" height="3" rx="1.5" fill="#DDD"/>
+            </g>
+            
+            <!-- Coffee cups -->
+            <g transform="translate(270, 410)">
+                <ellipse cy="10" rx="15" ry="8" fill="#8B4513"/>
+                <rect x="-12" y="-5" width="24" height="15" rx="3" fill="#D2691E"/>
+                <ellipse cy="-5" rx="12" ry="6" fill="#6F4E37"/>
+                <path d="M 15 2 Q 22 2 22 8" stroke="#8B4513" stroke-width="2" fill="none"/>
+            </g>
+            
+            <g transform="translate(630, 430)">
+                <ellipse cy="10" rx="15" ry="8" fill="#8B4513"/>
+                <rect x="-12" y="-5" width="24" height="15" rx="3" fill="#D2691E"/>
+                <ellipse cy="-5" rx="12" ry="6" fill="#6F4E37"/>
+                <path d="M 15 2 Q 22 2 22 8" stroke="#8B4513" stroke-width="2" fill="none"/>
+            </g>
+            
+            <!-- Floating icons -->
+            <g transform="translate(450, 140)">
+                <circle r="45" fill="#4ECDC4" opacity="0.95"/>
+                <text x="0" y="18" text-anchor="middle" fill="#FFFFFF" font-size="50">✍️</text>
+            </g>
+            
+            <g transform="translate(240, 220)">
+                <circle r="38" fill="#FFD93D" opacity="0.95"/>
+                <text x="0" y="15" text-anchor="middle" fill="#FFFFFF" font-size="42">💡</text>
+            </g>
+            
+            <g transform="translate(660, 240)">
+                <circle r="40" fill="#FF6B6B" opacity="0.95"/>
+                <text x="0" y="16" text-anchor="middle" fill="#FFFFFF" font-size="45">📰</text>
+            </g>
+            
+            <!-- Connection line -->
+            <path d="M 375 275 Q 450 230 575 290" stroke="#4ECDC4" stroke-width="3" stroke-dasharray="6,6" fill="none" opacity="0.5"/>
+            
+            <!-- Decorative sparkles -->
+            <text x="200" y="320" fill="#6BCF7F" font-size="28" opacity="0.7">✨</text>
+            <text x="700" y="360" fill="#FF6B6B" font-size="24" opacity="0.7">⭐</text>
+            <text x="750" y="450" fill="#FFD93D" font-size="22" opacity="0.6">💫</text>
+            <text x="150" y="450" fill="#4ECDC4" font-size="26" opacity="0.6">🎯</text>
+        </svg>
+    </div>
+
+    <!-- Introduction Section -->
+    <section class="intro-section">
+        <p>Welcome! Here, we share tips, product updates, industry insights, and practical career advice to help you stand out to recruiters and speed up your job search.</p>
+        <p class="coming-soon">Stay tuned—new articles are coming soon!</p>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <h2 class="section-title">Explore Topics</h2>
+        <div class="categories">
+            <div class="category-tag">Job Search Tips</div>
+            <div class="category-tag">AI & Career</div>
+            <div class="category-tag">Product Updates</div>
+            <div class="category-tag">Interview Advice</div>
+            <div class="category-tag">Resume Tips</div>
+            <div class="category-tag">LinkedIn Strategies</div>
+        </div>
+    </section>
+
+    <!-- Blog Articles Section -->
+    <section class="blog-section">
+        <h2 class="section-title">Featured Posts</h2>
+        <p class="section-subtitle">Check back soon for our latest articles and insights</p>
+        
+        <div class="blog-grid">
+            <!-- Blog Card 1 -->
+            <div class="blog-card">
+                <div class="blog-card-image">
+                    <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="250" fill="#F8F9FA"/>
+                        <circle cx="200" cy="125" r="80" fill="#4ECDC4" opacity="0.15"/>
+                        <circle cx="200" cy="125" r="50" fill="#4ECDC4" opacity="0.25"/>
+                        <text x="200" y="150" text-anchor="middle" fill="#4ECDC4" font-size="70">📝</text>
+                    </svg>
+                </div>
+                <div class="blog-card-content">
+                    <span class="blog-card-tag">Job Search Tips</span>
+                    <h3>Coming Soon: Job Search Strategies</h3>
+                    <p>Learn proven strategies to optimize your job search and land interviews faster with AI-powered tools.</p>
+                    <div class="blog-card-footer">
+                        <span>📅 Coming Soon</span>
+                        <span>⏱️ 5 min read</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Card 2 -->
+            <div class="blog-card">
+                <div class="blog-card-image">
+                    <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="250" fill="#F8F9FA"/>
+                        <circle cx="200" cy="125" r="80" fill="#FFD93D" opacity="0.15"/>
+                        <circle cx="200" cy="125" r="50" fill="#FFD93D" opacity="0.25"/>
+                        <text x="200" y="150" text-anchor="middle" fill="#FFD93D" font-size="70">🤖</text>
+                    </svg>
+                </div>
+                <div class="blog-card-content">
+                    <span class="blog-card-tag">AI & Career</span>
+                    <h3>Coming Soon: AI in Job Applications</h3>
+                    <p>Discover how artificial intelligence is transforming the job application process and helping candidates stand out.</p>
+                    <div class="blog-card-footer">
+                        <span>📅 Coming Soon</span>
+                        <span>⏱️ 7 min read</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Card 3 -->
+            <div class="blog-card">
+                <div class="blog-card-image">
+                    <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="400" height="250" fill="#F8F9FA"/>
+                        <circle cx="200" cy="125" r="80" fill="#FF6B6B" opacity="0.15"/>
+                        <circle cx="200" cy="125" r="50" fill="#FF6B6B" opacity="0.25"/>
+                        <text x="200" y="150" text-anchor="middle" fill="#FF6B6B" font-size="70">✨</text>
+                    </svg>
+                </div>
+                <div class="blog-card-content">
+                    <span class="blog-card-tag">Product Updates</span>
+                    <h3>Coming Soon: New Features Released</h3>
+                    <p>Stay updated with the latest JobMail AI features and improvements designed to enhance your experience.</p>
+                    <div class="blog-card-footer">
+                        <span>📅 Coming Soon</span>
+                        <span>⏱️ 4 min read</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

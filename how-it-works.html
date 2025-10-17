@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - JobMail AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: #ffffff;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            color: #000;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #FF6B6B;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFA07A 100%);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: #FFFFFF;
+            color: #333;
+            padding: 5rem 5% 6rem;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-image svg {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.08));
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 4rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Steps Section */
+        .steps-container {
+            display: grid;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .step:nth-child(even) .step-content { order: 2; }
+        .step:nth-child(even) .step-image { order: 1; }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFA07A 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .step:nth-child(2) .step-number { background: linear-gradient(135deg, #4ECDC4 0%, #45B7D1 100%); }
+        .step:nth-child(3) .step-number { background: linear-gradient(135deg, #FFD93D 0%, #FFA07A 100%); }
+        .step:nth-child(4) .step-number { background: linear-gradient(135deg, #6BCF7F 0%, #4ECDC4 100%); }
+        .step:nth-child(5) .step-number { background: linear-gradient(135deg, #FF6B6B 0%, #764ba2 100%); }
+
+        .step-content h3 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .step-content p {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .step-image { text-align: center; }
+        .step-image svg,
+        .step-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 5rem 5%;
+            background: #FFFFFF;
+            margin-top: 4rem;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-section .cta-btn {
+            font-size: 1.2rem;
+            padding: 1rem 2.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step { animation: fadeInUp 0.6s ease-out; }
+        .step:nth-child(2) { animation-delay: 0.1s; }
+        .step:nth-child(3) { animation-delay: 0.2s; }
+        .step:nth-child(4) { animation-delay: 0.3s; }
+        .step:nth-child(5) { animation-delay: 0.4s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content { grid-template-columns: 1fr; }
+            .hero-text { text-align: center; }
+            .hero h1 { font-size: 2rem; }
+            .step { grid-template-columns: 1fr; }
+            .step:nth-child(even) .step-content { order: 1; }
+            .step:nth-child(even) .step-image { order: 2; }
+            nav { justify-content: center; gap: 1rem; }
+            .nav-menu { width: 100%; justify-content: center; margin-top: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">JobMail AI</a>
+        <div class="nav-menu">
+            <a href="about.html">About Us</a>
+            <a href="features.html">Features</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="blog.html">Blog</a>
+            <a href="subscription.html">Subscription</a>
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">Add to Chrome</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>How It Works</h1>
+                <p>JobMail AI transforms the way you apply to jobs on LinkedIn, making the process incredibly fast and effortless.</p>
+            </div>
+            <div class="hero-image">
+                <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Background circles -->
+                    <circle cx="250" cy="250" r="200" fill="rgba(78, 205, 196, 0.05)"/>
+                    <circle cx="100" cy="100" r="50" fill="rgba(255, 215, 0, 0.1)"/>
+                    <circle cx="400" cy="120" r="40" fill="rgba(255, 107, 107, 0.08)"/>
+                    
+                    <!-- Lightbulb (Innovation concept) -->
+                    <g transform="translate(250, 200)">
+                        <!-- Base -->
+                        <ellipse cy="90" rx="35" ry="18" fill="#E0E0E0"/>
+                        <rect x="-25" y="70" width="50" height="20" fill="#E0E0E0"/>
+                        
+                        <!-- Bulb -->
+                        <circle cy="0" r="60" fill="#FFD93D" opacity="0.9"/>
+                        <circle cy="0" r="50" fill="#FFE66D"/>
+                        
+                        <!-- Light rays -->
+                        <line x1="0" y1="-80" x2="0" y2="-110" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="-60" y1="-40" x2="-80" y2="-55" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="60" y1="-40" x2="80" y2="-55" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="-75" y1="0" x2="-105" y2="0" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="75" y1="0" x2="105" y2="0" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="-60" y1="40" x2="-80" y2="55" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="60" y1="40" x2="80" y2="55" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                        
+                        <!-- Filament -->
+                        <path d="M -20 -20 Q 0 0 20 -20" stroke="#FF6B6B" stroke-width="3" fill="none"/>
+                    </g>
+                    
+                    <!-- Gear icons (process/system) -->
+                    <g transform="translate(120, 380)">
+                        <circle r="25" fill="#4ECDC4" opacity="0.9"/>
+                        <circle r="15" fill="#FFFFFF"/>
+                        <rect x="-3" y="-28" width="6" height="10" rx="2" fill="#4ECDC4"/>
+                        <rect x="-3" y="18" width="6" height="10" rx="2" fill="#4ECDC4"/>
+                        <rect x="-28" y="-3" width="10" height="6" rx="2" fill="#4ECDC4"/>
+                        <rect x="18" y="-3" width="10" height="6" rx="2" fill="#4ECDC4"/>
+                    </g>
+                    
+                    <g transform="translate(380, 350)">
+                        <circle r="30" fill="#6BCF7F" opacity="0.9"/>
+                        <circle r="18" fill="#FFFFFF"/>
+                        <rect x="-3" y="-33" width="6" height="12" rx="2" fill="#6BCF7F"/>
+                        <rect x="-3" y="21" width="6" height="12" rx="2" fill="#6BCF7F"/>
+                        <rect x="-33" y="-3" width="12" height="6" rx="2" fill="#6BCF7F"/>
+                        <rect x="21" y="-3" width="12" height="6" rx="2" fill="#6BCF7F"/>
+                    </g>
+                    
+                    <!-- Decorative elements -->
+                    <text x="90" y="150" fill="#FF6B6B" font-size="28" opacity="0.7">✨</text>
+                    <text x="380" y="180" fill="#4ECDC4" font-size="24" opacity="0.7">⭐</text>
+                    <text x="420" y="260" fill="#6BCF7F" font-size="22" opacity="0.7">✨</text>
+                    
+                    <!-- Arrow pointing down (flow) -->
+                    <path d="M 100 420 Q 150 440 200 420" stroke="#FF6B6B" stroke-width="3" stroke-dasharray="5,5" fill="none" opacity="0.5"/>
+                    <path d="M 300 420 Q 350 440 400 420" stroke="#4ECDC4" stroke-width="3" stroke-dasharray="5,5" fill="none" opacity="0.5"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Step 1 -->
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-content">
+                    <div class="step-number">1</div>
+                    <h3>Search on LinkedIn</h3>
+                    <p>Start by searching for jobs with keywords like "we are hiring [job role]." Browse through the posts to find opportunities that match your skills and interests.</p>
+                </div>
+                <div class="step-image">
+                    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background -->
+                        <rect width="500" height="400" fill="#FFFFFF"/>
+                        
+                        <!-- Search bar -->
+                        <rect x="80" y="80" width="340" height="50" rx="25" fill="#F5F5F5" stroke="#E0E0E0" stroke-width="2"/>
+                        <text x="110" y="112" fill="#999" font-size="20">Search: "we are hiring"</text>
+                        
+                        <!-- Magnifying glass -->
+                        <circle cx="390" cy="105" r="15" fill="none" stroke="#FF6B6B" stroke-width="3"/>
+                        <line x1="402" y1="117" x2="415" y2="130" stroke="#FF6B6B" stroke-width="3" stroke-linecap="round"/>
+                        
+                        <!-- LinkedIn-style posts -->
+                        <rect x="80" y="160" width="340" height="80" rx="10" fill="#F8F9FA" stroke="#E0E0E0" stroke-width="1"/>
+                        <circle cx="110" cy="185" r="15" fill="#4ECDC4"/>
+                        <rect x="135" y="175" width="200" height="8" rx="4" fill="#DDD"/>
+                        <rect x="135" y="195" width="150" height="8" rx="4" fill="#EEE"/>
+                        <rect x="135" y="210" width="250" height="8" rx="4" fill="#EEE"/>
+                        
+                        <rect x="80" y="260" width="340" height="80" rx="10" fill="#F8F9FA" stroke="#E0E0E0" stroke-width="1"/>
+                        <circle cx="110" cy="285" r="15" fill="#6BCF7F"/>
+                        <rect x="135" y="275" width="200" height="8" rx="4" fill="#DDD"/>
+                        <rect x="135" y="295" width="150" height="8" rx="4" fill="#EEE"/>
+                        <rect x="135" y="310" width="250" height="8" rx="4" fill="#EEE"/>
+                        
+                        <!-- Cursor -->
+                        <polygon points="200,200 200,220 205,215 215,225 220,220 210,210 215,210" fill="#333"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+                <div class="step-content">
+                    <div class="step-number">2</div>
+                    <h3>Copy and Paste</h3>
+                    <p>Copy the text from posts that include recruiter emails. Open the JobMail AI extension and paste the copied content into the extension interface.</p>
+                </div>
+                <div class="step-image">
+                    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background -->
+                        <rect width="500" height="400" fill="#FFFFFF"/>
+                        
+                        <!-- Document being copied -->
+                        <rect x="80" y="100" width="160" height="200" rx="10" fill="#F8F9FA" stroke="#E0E0E0" stroke-width="2"/>
+                        <rect x="100" y="130" width="120" height="8" rx="4" fill="#DDD"/>
+                        <rect x="100" y="150" width="100" height="8" rx="4" fill="#EEE"/>
+                        <rect x="100" y="170" width="120" height="8" rx="4" fill="#EEE"/>
+                        <rect x="100" y="190" width="90" height="8" rx="4" fill="#EEE"/>
+                        <text x="110" y="230" fill="#FF6B6B" font-size="16" font-weight="bold">📧 recruiter@...</text>
+                        
+                        <!-- Copy arrow -->
+                        <path d="M 260 200 L 300 200" stroke="#4ECDC4" stroke-width="4" stroke-linecap="round"/>
+                        <polygon points="300,200 290,195 290,205" fill="#4ECDC4"/>
+                        <text x="250" y="185" fill="#4ECDC4" font-size="18" font-weight="bold">Copy</text>
+                        
+                        <!-- Extension popup -->
+                        <rect x="320" y="100" width="160" height="200" rx="10" fill="#FFFFFF" stroke="#4ECDC4" stroke-width="3"/>
+                        <rect x="330" y="115" width="140" height="30" rx="5" fill="#4ECDC4"/>
+                        <text x="365" y="135" fill="#FFFFFF" font-size="14" font-weight="bold">JobMail AI</text>
+                        <rect x="335" y="160" width="130" height="100" rx="8" fill="#F5F5F5"/>
+                        <text x="345" y="180" fill="#666" font-size="12">Paste content here</text>
+                        <rect x="350" y="270" width="100" height="20" rx="10" fill="#FF6B6B"/>
+                        <text x="370" y="284" fill="#FFFFFF" font-size="12" font-weight="bold">Generate</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step">
+                <div class="step-content">
+                    <div class="step-number">3</div>
+                    <h3>Smart Email Detection</h3>
+                    <p>The extension automatically detects recruiter emails in posts and adds a convenient "Generate Email" button directly on LinkedIn for instant access.</p>
+                </div>
+                <div class="step-image">
+                    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background -->
+                        <rect width="500" height="400" fill="#FFFFFF"/>
+                        
+                        <!-- Lightbulb (innovation/smart detection) -->
+                        <ellipse cx="250" cy="280" rx="30" ry="15" fill="#FFD93D" opacity="0.3"/>
+                        <rect x="240" y="250" width="20" height="30" fill="#FFD93D"/>
+                        <circle cx="250" cy="200" r="50" fill="#FFD93D"/>
+                        <path d="M 250 150 L 250 120 M 250 150 L 230 135 M 250 150 L 270 135 M 210 200 L 180 200 M 290 200 L 320 200 M 220 165 L 200 150 M 280 165 L 300 150 M 220 235 L 200 250 M 280 235 L 300 250" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                        
+                        <!-- Detected email -->
+                        <rect x="150" y="310" width="200" height="50" rx="10" fill="#6BCF7F"/>
+                        <text x="180" y="340" fill="#FFFFFF" font-size="18" font-weight="bold">✓ Email Detected</text>
+                        
+                        <!-- Sparkles -->
+                        <text x="180" y="180" fill="#4ECDC4" font-size="30">✨</text>
+                        <text x="300" y="190" fill="#FF6B6B" font-size="25">✨</text>
+                        <text x="220" y="130" fill="#6BCF7F" font-size="20">⭐</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step">
+                <div class="step-content">
+                    <div class="step-number">4</div>
+                    <h3>AI-Powered Personalization</h3>
+                    <p>With one click, our AI crafts a personalized, compelling email using both the job post details and your resume to create the perfect application.</p>
+                </div>
+                <div class="step-image">
+                    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background -->
+                        <rect width="500" height="400" fill="#FFFFFF"/>
+                        
+                        <!-- AI Brain/Processing -->
+                        <circle cx="250" cy="150" r="60" fill="#4ECDC4" opacity="0.1"/>
+                        <circle cx="250" cy="150" r="45" fill="#4ECDC4" opacity="0.2"/>
+                        <circle cx="250" cy="150" r="30" fill="#4ECDC4"/>
+                        <text x="235" y="165" fill="#FFFFFF" font-size="30" font-weight="bold">AI</text>
+                        
+                        <!-- Input documents -->
+                        <rect x="50" y="120" width="80" height="60" rx="5" fill="#F8F9FA" stroke="#E0E0E0" stroke-width="2"/>
+                        <text x="60" y="145" fill="#666" font-size="12">Job Post</text>
+                        <rect x="60" y="155" width="60" height="4" fill="#DDD"/>
+                        <rect x="60" y="165" width="50" height="4" fill="#EEE"/>
+                        
+                        <rect x="370" y="120" width="80" height="60" rx="5" fill="#F8F9FA" stroke="#E0E0E0" stroke-width="2"/>
+                        <text x="380" y="145" fill="#666" font-size="12">Resume</text>
+                        <rect x="380" y="155" width="60" height="4" fill="#DDD"/>
+                        <rect x="380" y="165" width="50" height="4" fill="#EEE"/>
+                        
+                        <!-- Arrows to AI -->
+                        <path d="M 130 150 L 190 150" stroke="#4ECDC4" stroke-width="3"/>
+                        <polygon points="190,150 185,145 185,155" fill="#4ECDC4"/>
+                        
+                        <path d="M 370 150 L 310 150" stroke="#4ECDC4" stroke-width="3"/>
+                        <polygon points="310,150 315,145 315,155" fill="#4ECDC4"/>
+                        
+                        <!-- Output email -->
+                        <rect x="150" y="260" width="200" height="100" rx="10" fill="#6BCF7F"/>
+                        <text x="200" y="290" fill="#FFFFFF" font-size="16" font-weight="bold">📧 Perfect Email</text>
+                        <rect x="170" y="305" width="160" height="4" fill="rgba(255,255,255,0.5)"/>
+                        <rect x="170" y="315" width="140" height="4" fill="rgba(255,255,255,0.5)"/>
+                        <rect x="170" y="325" width="150" height="4" fill="rgba(255,255,255,0.5)"/>
+                        <rect x="170" y="335" width="130" height="4" fill="rgba(255,255,255,0.5)"/>
+                        
+                        <!-- Arrow down -->
+                        <path d="M 250 210 L 250 250" stroke="#6BCF7F" stroke-width="3"/>
+                        <polygon points="250,250 245,245 255,245" fill="#6BCF7F"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="step">
+                <div class="step-content">
+                    <div class="step-number">5</div>
+                    <h3>Ready to Send in Gmail</h3>
+                    <p>Your email draft opens instantly in Gmail, ready for you to review and send. Make any final adjustments and hit send with confidence!</p>
+                </div>
+                <div class="step-image">
+                    <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background -->
+                        <rect width="500" height="400" fill="#FFFFFF"/>
+                        
+                        <!-- Gmail window -->
+                        <rect x="80" y="60" width="340" height="280" rx="10" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="2"/>
+                        
+                        <!-- Gmail header -->
+                        <rect x="80" y="60" width="340" height="40" rx="10" fill="#FF6B6B"/>
+                        <rect x="80" y="85" width="340" height="15" fill="#FF6B6B"/>
+                        <text x="110" y="87" fill="#FFFFFF" font-size="20" font-weight="bold">Gmail</text>
+                        
+                        <!-- Email content -->
+                        <text x="100" y="130" fill="#666" font-size="14">To: recruiter@company.com</text>
+                        <line x1="100" y1="140" x2="400" y2="140" stroke="#E0E0E0" stroke-width="1"/>
+                        
+                        <text x="100" y="165" fill="#666" font-size="14">Subject: Application for [Job Role]</text>
+                        <line x1="100" y1="175" x2="400" y2="175" stroke="#E0E0E0" stroke-width="1"/>
+                        
+                        <rect x="100" y="190" width="300" height="6" rx="3" fill="#DDD"/>
+                        <rect x="100" y="205" width="280" height="6" rx="3" fill="#EEE"/>
+                        <rect x="100" y="220" width="290" height="6" rx="3" fill="#EEE"/>
+                        <rect x="100" y="235" width="260" height="6" rx="3" fill="#EEE"/>
+                        <rect x="100" y="250" width="270" height="6" rx="3" fill="#EEE"/>
+                        
+                        <!-- Send button -->
+                        <rect x="100" y="290" width="100" height="35" rx="18" fill="#4ECDC4"/>
+                        <text x="125" y="313" fill="#FFFFFF" font-size="16" font-weight="bold">Send ✓</text>
+                        
+                        <!-- Success checkmark -->
+                        <circle cx="380" cy="180" r="30" fill="#6BCF7F"/>
+                        <path d="M 368 180 L 375 190 L 392 170" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to apply smarter and faster?</h2>
+        <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">Try JobMail AI Now</a>
+    </section>
+</body>
+</html>
+

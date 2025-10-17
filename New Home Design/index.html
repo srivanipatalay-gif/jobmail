@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobMail AI - Transform Your Job Hunt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        nav {
+            background: #ffffff;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            color: #000;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #FF6B6B;
+        }
+
+        .nav-cta-btn {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFA07A 100%);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .nav-cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Main Banner Section */
+        .banner {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8FFFE 100%);
+            padding: 5rem 5%;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.1) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .banner::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.08) 0%, transparent 70%);
+            bottom: -80px;
+            left: -80px;
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .banner-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .banner-image {
+            text-align: center;
+            order: 2;
+        }
+
+        .banner-image svg {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.08));
+        }
+
+        .banner-text {
+            text-align: left;
+            order: 1;
+        }
+
+        .banner-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #2C3E50, #E74C3C, #8E44AD, #3498DB);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .banner-text p {
+            font-size: 1.3rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFA07A 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Connect Section */
+        .connect-section {
+            background: #FFFFFF;
+            padding: 2rem 5%;
+            text-align: center;
+            margin: 0;
+        }
+
+        .connect-section h2 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .linkedin-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #0077B5;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .linkedin-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 119, 181, 0.4);
+        }
+
+        .linkedin-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Footer */
+        footer {
+            background: #F8F9FA;
+            padding: 1.5rem 5%;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #FF6B6B;
+        }
+
+        .copyright {
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .banner-image {
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .banner-text {
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .banner-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .banner-text {
+                text-align: center;
+            }
+
+            .banner-text h1 {
+                font-size: 2rem;
+            }
+
+            .banner-text p {
+                font-size: 1.1rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                width: 100%;
+                justify-content: center;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">JobMail AI</a>
+        <div class="nav-menu">
+            <a href="about.html">About Us</a>
+            <a href="features.html">Features</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="blog.html">Blog</a>
+            <a href="subscription.html">Subscription</a>
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="nav-cta-btn">Add to Chrome</a>
+        </div>
+    </nav>
+
+    <!-- Main Banner Section -->
+    <section class="banner">
+        <div class="banner-content">
+            <!-- Left Side - Image -->
+            <div class="banner-image">
+                <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Background elements with animation feel -->
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4ECDC4;stop-opacity:0.3" />
+                            <stop offset="100%" style="stop-color:#45B7D1;stop-opacity:0.1" />
+                        </linearGradient>
+                        <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:0.3" />
+                            <stop offset="100%" style="stop-color:#FFA07A;stop-opacity:0.1" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <circle cx="300" cy="300" r="280" fill="url(#grad1)"/>
+                    <circle cx="450" cy="150" r="100" fill="rgba(255, 107, 107, 0.06)"/>
+                    <circle cx="150" cy="450" r="120" fill="rgba(107, 207, 127, 0.06)"/>
+                    
+                    <!-- Modern workspace setup -->
+                    <!-- Desk -->
+                    <rect x="150" y="420" width="300" height="12" rx="6" fill="#8B7355"/>
+                    <rect x="130" y="432" width="340" height="60" rx="4" fill="#A0826D"/>
+                    
+                    <!-- Laptop - centered -->
+                    <rect x="240" y="330" width="120" height="90" rx="6" fill="#2C3E50"/>
+                    <rect x="248" y="338" width="104" height="72" fill="#3498DB"/>
+                    <rect x="285" y="420" width="30" height="4" fill="#2C3E50"/>
+                    
+                    <!-- Screen content - AI animation -->
+                    <circle cx="300" cy="370" r="25" fill="#FFFFFF" opacity="0.9"/>
+                    <text x="300" y="380" text-anchor="middle" fill="#3498DB" font-size="28" font-weight="bold">AI</text>
+                    
+                    <!-- Floating UI elements around laptop -->
+                    <g opacity="0.95">
+                        <rect x="260" y="350" width="28" height="28" rx="4" fill="#E74C3C"/>
+                        <text x="274" y="370" text-anchor="middle" fill="#FFFFFF" font-size="18">📧</text>
+                    </g>
+                    
+                    <g opacity="0.95">
+                        <rect x="312" y="350" width="28" height="28" rx="4" fill="#2ECC71"/>
+                        <text x="326" y="370" text-anchor="middle" fill="#FFFFFF" font-size="18">✓</text>
+                    </g>
+                    
+                    <!-- Person working - modern style -->
+                    <ellipse cx="300" cy="500" rx="70" ry="12" fill="rgba(0,0,0,0.04)"/>
+                    
+                    <!-- Body -->
+                    <rect x="275" y="250" width="50" height="80" rx="25" fill="#2C3E50"/>
+                    
+                    <!-- Arms on laptop -->
+                    <rect x="245" y="280" width="22" height="65" rx="11" fill="#2C3E50" transform="rotate(-25 256 312)"/>
+                    <rect x="333" y="280" width="22" height="65" rx="11" fill="#2C3E50" transform="rotate(25 344 312)"/>
+                    
+                    <!-- Hands typing -->
+                    <circle cx="260" cy="360" r="10" fill="#E8B89B"/>
+                    <circle cx="340" cy="360" r="10" fill="#E8B89B"/>
+                    
+                    <!-- Head -->
+                    <circle cx="300" cy="230" r="28" fill="#E8B89B"/>
+                    
+                    <!-- Modern hair -->
+                    <path d="M 276 225 Q 276 200 295 205 Q 300 195 305 205 Q 324 200 324 225" fill="#2C3E50"/>
+                    <rect x="290" y="200" width="20" height="30" rx="10" fill="#2C3E50"/>
+                    
+                    <!-- Glasses -->
+                    <rect x="285" y="228" width="14" height="10" rx="2" fill="none" stroke="#2C3E50" stroke-width="2"/>
+                    <rect x="301" y="228" width="14" height="10" rx="2" fill="none" stroke="#2C3E50" stroke-width="2"/>
+                    <line x1="299" y1="233" x2="301" y2="233" stroke="#2C3E50" stroke-width="2"/>
+                    
+                    <!-- Floating notification cards -->
+                    <g transform="translate(450, 280)">
+                        <rect width="80" height="60" rx="8" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="2"/>
+                        <circle cx="20" cy="20" r="12" fill="#3498DB"/>
+                        <text x="20" y="26" text-anchor="middle" fill="#FFFFFF" font-size="14">💼</text>
+                        <rect x="38" y="14" width="32" height="4" rx="2" fill="#DDD"/>
+                        <rect x="38" y="24" width="28" height="4" rx="2" fill="#EEE"/>
+                        <rect x="12" y="38" width="56" height="3" rx="1.5" fill="#F0F0F0"/>
+                        <rect x="12" y="46" width="48" height="3" rx="1.5" fill="#F0F0F0"/>
+                    </g>
+                    
+                    <g transform="translate(100, 260)">
+                        <rect width="70" height="55" rx="8" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="2"/>
+                        <circle cx="18" cy="18" r="10" fill="#2ECC71"/>
+                        <path d="M 13 18 L 16 21 L 23 14" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <rect x="34" y="13" width="28" height="3" rx="1.5" fill="#DDD"/>
+                        <rect x="34" y="20" width="24" height="3" rx="1.5" fill="#EEE"/>
+                        <rect x="10" y="34" width="50" height="3" rx="1.5" fill="#F0F0F0"/>
+                        <rect x="10" y="41" width="42" height="3" rx="1.5" fill="#F0F0F0"/>
+                    </g>
+                    
+                    <!-- Decorative elements -->
+                    <circle cx="480" cy="380" r="8" fill="#FF6B6B" opacity="0.6"/>
+                    <circle cx="130" cy="180" r="10" fill="#3498DB" opacity="0.5"/>
+                    <circle cx="520" cy="200" r="6" fill="#2ECC71" opacity="0.6"/>
+                    
+                    <!-- Coffee cup -->
+                    <g transform="translate(380, 405)">
+                        <ellipse cy="10" rx="14" ry="7" fill="#8B4513"/>
+                        <rect x="-12" y="-8" width="24" height="18" rx="2" fill="#D2691E"/>
+                        <path d="M 12 0 Q 20 0 20 6" stroke="#8B4513" stroke-width="2" fill="none"/>
+                        <!-- Steam -->
+                        <path d="M -4 -12 Q -6 -18 -4 -24" stroke="#AAA" stroke-width="1.5" fill="none" opacity="0.5"/>
+                        <path d="M 4 -12 Q 2 -18 4 -24" stroke="#AAA" stroke-width="1.5" fill="none" opacity="0.5"/>
+                    </g>
+                    
+                    <!-- Plant decoration -->
+                    <g transform="translate(190, 395)">
+                        <ellipse cy="12" rx="18" ry="8" fill="#8B4513"/>
+                        <rect x="-12" y="-3" width="24" height="15" rx="2" fill="#A0826D"/>
+                        <circle cx="-8" cy="-12" r="10" fill="#2ECC71"/>
+                        <circle cx="0" cy="-18" r="12" fill="#2ECC71"/>
+                        <circle cx="8" cy="-12" r="10" fill="#2ECC71"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Right Side - Text Content -->
+            <div class="banner-text">
+                <h1>Transform Your Job Hunt with JobMail AI</h1>
+                <p>Smart, personalized job recommendations delivered right to your inbox. Apply faster, land interviews quicker, and take control of your career journey.</p>
+                <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">Add to Chrome</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect Us Section -->
+    <section class="connect-section">
+        <h2>Connect With Us</h2>
+        <a href="https://www.linkedin.com/company/the-cogniq-ai/posts/?feedView=all" target="_blank" class="linkedin-btn">
+            <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+            Follow us on LinkedIn
+            <span style="font-size: 1.2rem;">↗</span>
+        </a>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-service.html">Terms of Service</a>
+                <a href="refund-policy.html">Refund Policy</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="about.html">About</a>
+            </div>
+            <p class="copyright">© 2025 Cogniq Labs. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
