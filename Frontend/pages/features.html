@@ -14,15 +14,18 @@
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            color: #333;
-            background: #ffffff;
+            color: #2C3E50;
+            background: #FFFFFF;
+            overflow-x: hidden;
+            min-height: 100vh;
         }
 
         /* Navigation */
         nav {
-            background: #ffffff;
-            padding: 1rem 5%;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: #638ecb;
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            box-shadow: 0 2px 10px rgba(99, 142, 203, 0.3);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -35,7 +38,7 @@
         .logo {
             font-size: 1.5rem;
             font-weight: bold;
-            color: #333;
+            color: #FFFFFF;
             cursor: pointer;
             transition: transform 0.3s;
             text-decoration: none;
@@ -43,7 +46,7 @@
 
         .logo:hover {
             transform: scale(1.05);
-            color: #000;
+            color: #4FACFE;
         }
 
         .nav-menu {
@@ -55,200 +58,381 @@
 
         .nav-menu a {
             text-decoration: none;
-            color: #333;
+            color: #FFFFFF;
             font-weight: 500;
-            transition: color 0.3s;
+            transition: all 0.3s;
+            position: relative;
         }
 
         .nav-menu a:hover {
-            color: #FF6B6B;
+            color: #4FACFE;
         }
 
         .cta-btn {
-            background: linear-gradient(135deg, #FF6B6B 0%, #FFA07A 100%);
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
             color: white;
             padding: 0.7rem 1.5rem;
             border-radius: 25px;
             text-decoration: none;
             font-weight: 600;
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: none;
+            transition: all 0.3s;
+            border: 2px solid #0f3460;
             cursor: pointer;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.4);
         }
 
-        .cta-btn:hover {
+        .cta-btn:hover,
+        .cta-btn:focus,
+        .cta-btn:active,
+        .cta-btn:visited {
+            color: #4FACFE !important;
+            text-decoration: none;
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            box-shadow: 0 6px 25px rgba(15, 52, 96, 0.6);
+            border-color: #4FACFE;
+        }
+
+        .chrome-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
         }
 
         /* Hero Section */
         .hero {
             background: #FFFFFF;
-            color: #333;
-            padding: 5rem 5% 6rem;
+            padding: 4rem 2%;
             position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 142, 203, 0.08), transparent);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
         }
 
         .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            min-height: 40vh;
+        }
+
+        .hero-text {
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #16213e;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #5A6C7D;
+            max-width: 100%;
+            margin: 0 0 2rem 0;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        /* Features Container */
+        .features-container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 5%;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Main Feature Showcase */
+        .feature-showcase {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(15, 52, 96, 0.1);
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 3rem;
             align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+            border: 2px solid #E9ECEF;
+            transition: all 0.3s ease;
         }
 
-        .hero-text {
-            text-align: left;
+        .feature-showcase:hover {
+            box-shadow: 0 15px 50px rgba(15, 52, 96, 0.15);
+            transform: translateY(-5px);
+            border-color: #0f3460;
         }
 
-        .hero h1 {
-            font-size: 3rem;
+        .feature-showcase:nth-child(even) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .feature-showcase:nth-child(even) .feature-visual {
+            order: -1;
+        }
+
+        .feature-content h2 {
+            font-size: 1.8rem;
             margin-bottom: 1rem;
-            color: #333;
-            line-height: 1.2;
+            color: #16213e;
+            font-weight: 700;
         }
 
-        .hero p {
-            font-size: 1.2rem;
-            color: #555;
+        .feature-content p {
+            font-size: 1rem;
+            color: #5A6C7D;
+            margin-bottom: 1.5rem;
             line-height: 1.8;
         }
 
-        .hero-image {
-            text-align: center;
-        }
-
-       
-
-        /* Features Section */
-        .features-section {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 5%;
-        }
-
-        .features-grid {
+        .feature-benefits {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2.5rem;
-            margin-top: 3rem;
+            gap: 0.8rem;
         }
 
-        .feature-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-            transition: transform 0.3s, box-shadow 0.3s;
-            border-top: 4px solid;
-        }
-
-        .feature-card:nth-child(10n+1) { border-top-color: #FF6B6B; }
-        .feature-card:nth-child(10n+2) { border-top-color: #4ECDC4; }
-        .feature-card:nth-child(10n+3) { border-top-color: #FFD93D; }
-        .feature-card:nth-child(10n+4) { border-top-color: #6BCF7F; }
-        .feature-card:nth-child(10n+5) { border-top-color: #FF6B6B; }
-        .feature-card:nth-child(10n+6) { border-top-color: #4ECDC4; }
-        .feature-card:nth-child(10n+7) { border-top-color: #FFD93D; }
-        .feature-card:nth-child(10n+8) { border-top-color: #6BCF7F; }
-        .feature-card:nth-child(10n+9) { border-top-color: #FF6B6B; }
-        .feature-card:nth-child(10n+10) { border-top-color: #4ECDC4; }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-        }
-
-        .feature-number {
-            display: inline-block;
-            width: 40px;
-            height: 40px;
-            background: #F5F5F5;
-            color: #333;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 40px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 1rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.5rem;
-            color: #333;
-            margin-bottom: 1rem;
-        }
-
-        .feature-card > p {
-            font-size: 1rem;
-            color: #555;
-            margin-bottom: 1rem;
-            line-height: 1.6;
-        }
-
-        .feature-list {
-            list-style: none;
-            margin-top: 1rem;
-        }
-
-        .feature-list li {
-            padding: 0.5rem 0;
-            padding-left: 1.5rem;
-            position: relative;
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem;
+            background: #F8F9FA;
+            border-radius: 10px;
+            transition: all 0.3s;
             font-size: 0.95rem;
-            color: #666;
+            color: #2C3E50;
+            font-weight: 500;
+            border: 2px solid #E9ECEF;
         }
 
-        .feature-list li:before {
-            
-            position: absolute;
-            left: 0;
-            color: #6BCF7F;
+        .benefit-item:hover {
+            background: linear-gradient(135deg, rgba(15, 52, 96, 0.05), rgba(22, 33, 62, 0.05));
+            transform: translateX(10px);
+            border-color: #0f3460;
+            box-shadow: 0 4px 12px rgba(15, 52, 96, 0.15);
+        }
+
+        .benefit-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
             font-weight: bold;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 8px rgba(15, 52, 96, 0.3);
+        }
+
+        .feature-visual {
+            border-radius: 15px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #F8F9FA 0%, #FFFFFF 100%);
+            border: 2px solid #E9ECEF;
+        }
+
+        .feature-visual img {
+            width: 65%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        /* Additional Features Grid */
+        .additional-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card-modern {
+            background: #FFFFFF;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(15, 52, 96, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #E9ECEF;
+        }
+
+        .feature-card-modern:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #0f3460, #16213e, #0f3460);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+
+        .feature-card-modern:hover:before {
+            transform: translateX(0);
+        }
+
+        .feature-card-modern:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(15, 52, 96, 0.15);
+            border-color: #0f3460;
+        }
+
+        .feature-icon-large {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #0f3460, #16213e);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 6px 20px rgba(15, 52, 96, 0.3);
+            border: 2px solid #0f3460;
+        }
+
+        .feature-card-modern h3 {
+            font-size: 1.4rem;
+            color: #16213e;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .feature-card-modern p {
+            color: #5A6C7D;
+            line-height: 1.8;
+            font-size: 0.98rem;
         }
 
         /* CTA Section */
         .cta-section {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            color: #FFFFFF;
+            padding: 4rem 5%;
             text-align: center;
-            padding: 5rem 5%;
-            background: #FFFFFF;
-            margin-top: 4rem;
+            margin-top: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.1), transparent);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
         }
 
         .cta-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            color: #333;
+            font-size: 2.2rem;
+            margin-bottom: 0.8rem;
+            color: #FFFFFF;
+            font-weight: 700;
         }
 
         .cta-section p {
-            font-size: 1.2rem;
-            color: #555;
-            margin-bottom: 2rem;
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem;
+            color: #E9ECEF;
         }
 
         .cta-section .cta-btn {
-            font-size: 1.2rem;
+            background: #FFFFFF;
+            color: #16213e !important;
+            font-size: 1.05rem;
             padding: 1rem 2.5rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            font-weight: 700;
+            border: 2px solid #FFFFFF;
+        }
+
+        .cta-section .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: #4FACFE;
+            color: #FFFFFF !important;
+            border-color: #4FACFE;
         }
 
         /* Animations */
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .feature-card { animation: fadeInUp 0.6s ease-out; }
-        
-
         /* Responsive */
-        @media (max-width: 768px) {
-            .hero-content { grid-template-columns: 1fr; }
-            .hero-text { text-align: center; }
+        @media (max-width: 968px) {
             .hero h1 { font-size: 2rem; }
-            .features-grid { grid-template-columns: 1fr; }
+            .hero p { font-size: 1rem; }
+            .hero-content { 
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .hero-text { text-align: center; }
+            .feature-showcase {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+                gap: 2rem;
+            }
+            .feature-showcase:nth-child(even) .feature-visual {
+                order: 0;
+            }
+            .feature-visual { height: 300px; }
+            .additional-features { grid-template-columns: 1fr; }
+            .cta-section h2 { font-size: 2rem; }
             nav { justify-content: center; gap: 1rem; }
             .nav-menu { width: 100%; justify-content: center; margin-top: 1rem; }
         }
@@ -264,7 +448,12 @@
             <a href="how-it-works.html">How It Works</a>
             <a href="blog.html">Blog</a>
             <a href="subscription.html">Subscription</a>
-            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">Add to Chrome</a>
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">
+                <svg class="chrome-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z"/>
+                </svg>
+                Add to Chrome
+            </a>
         </div>
     </nav>
 
@@ -272,142 +461,124 @@
     <section class="hero">
         <div class="hero-content">
             <div class="hero-text">
-                <h1>Powerful Features That Accelerate Your Job Search</h1>
-                <p>Everything you need to apply smarter, faster, and land more interviews—all in one intelligent Chrome extension.</p>
-            </div>
-            <div class="hero-image">
-                
+                <h1>Transform Your Job Search with Intelligent Features</h1>
+                <p>Powerful AI-driven tools designed to accelerate your applications and land more interviews.</p>
             </div>
         </div>
     </section>
 
-    <!-- Core Features Section -->
-    <section class="features-section">
-        <div class="features-grid">
-            <!-- Ten feature cards copied from design -->
-            <div class="feature-card">
-                <div class="feature-number">1</div>
-                <h3>Smart Email Detection</h3>
-                <p>Automatically identifies recruiter emails in LinkedIn posts and adds a "Generate Email" button.</p>
-                <ul class="feature-list">
-                    <li>Instant detection in any LinkedIn job post</li>
-                    <li>No manual copying or searching needed</li>
-                    <li>Works across all LinkedIn job formats</li>
-                    <li>Saves 5+ minutes per application</li>
-                </ul>
+    <!-- Features Container -->
+    <div class="features-container">
+        <!-- Main Feature 1 -->
+        <div class="feature-showcase">
+            <div class="feature-content">
+                <h2>AI-Powered Email Generation</h2>
+                <p>Our intelligent AI crafts personalized, professional emails that highlight your strengths and match each job opportunity perfectly.</p>
+                <div class="feature-benefits">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>Personalized for every job posting</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>Professional tone and structure</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>Optimized for maximum response rates</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>Highlights relevant experience automatically</span>
+                    </div>
+                </div>
             </div>
-
-            <div class="feature-card">
-                <div class="feature-number">2</div>
-                <h3>AI-Powered Email Generation</h3>
-                <p>Crafts personalized, professional emails tailored to each job post using your resume.</p>
-                <ul class="feature-list">
-                    <li>Personalized for each job opportunity</li>
-                    <li>Professional tone and structure</li>
-                    <li>Highlights your most relevant experience</li>
-                    <li>Optimized for maximum response rates</li>
-                </ul>
+            <div class="feature-visual">
+                <img src="./Frontend/assets/features1.png" alt="AI Email Generation">
             </div>
+        </div>
 
-            <div class="feature-card">
-                <div class="feature-number">3</div>
-                <h3>Resume Intelligence</h3>
-                <p>Upload your resume once; AI customizes each email by highlighting your relevant skills and achievements.</p>
-                <ul class="feature-list">
-                    <li>One-time upload for unlimited applications</li>
-                    <li>Intelligent skill matching</li>
-                    <li>Automatic achievement highlighting</li>
-                    <li>Context-aware customization</li>
-                </ul>
+        <!-- Main Feature 2 -->
+        <div class="feature-showcase">
+            <div class="feature-content">
+                <h2>Seamless LinkedIn Integration</h2>
+                <p>Works directly inside LinkedIn with smart email detection and one-click generation. No more copying, pasting, or switching tabs.</p>
+                <div class="feature-benefits">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>Auto-detects recruiter emails in posts</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>One-click "Generate Email" button</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>Native LinkedIn experience</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>Saves 5+ minutes per application</span>
+                    </div>
+                </div>
             </div>
+            <div class="feature-visual">
+                <img src="./Frontend/assets/features2.png" alt="LinkedIn Integration">
+            </div>
+        </div>
 
-            <div class="feature-card">
-                <div class="feature-number">4</div>
+        <!-- Main Feature 3 -->
+        <div class="feature-showcase">
+            <div class="feature-content">
+                <h2>Smart Resume Intelligence</h2>
+                <p>Upload your resume once and our AI intelligently matches your skills and achievements to each job opportunity.</p>
+                <div class="feature-benefits">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>One-time upload for unlimited use</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>Intelligent skill matching</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>Automatic achievement highlighting</span>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <span>Context-aware customization</span>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-visual">
+                <img src="./Frontend/assets/features3.png" alt="Resume Intelligence">
+            </div>
+        </div>
+
+        <!-- Additional Features Grid -->
+        <div class="additional-features">
+            <div class="feature-card-modern">
+                <div class="feature-icon-large">📧</div>
                 <h3>Gmail Integration</h3>
-                <p>Seamless transition from LinkedIn to Gmail with perfectly formatted emails ready to send.</p>
-                <ul class="feature-list">
-                    <li>Direct Gmail integration</li>
-                    <li>Pre-filled subject lines and email body</li>
-                    <li>Maintains your email signature</li>
-                    <li>One-click sending</li>
-                </ul>
+                <p>Seamlessly transition from LinkedIn to Gmail with pre-filled, ready-to-send emails. One-click sending with your signature intact.</p>
             </div>
 
-            <div class="feature-card">
-                <div class="feature-number">5</div>
-                <h3>LinkedIn Native Experience</h3>
-                <p>Works directly inside LinkedIn without disrupting your workflow.</p>
-                <ul class="feature-list">
-                    <li>"Generate Email" button on posts</li>
-                    <li>Clean and intuitive interface</li>
-                    <li>Fast and responsive</li>
-                </ul>
+            <div class="feature-card-modern">
+                <div class="feature-icon-large">⚡</div>
+                <h3>Lightning Fast</h3>
+                <p>Optimized for Chrome with minimal resource usage. Generate professional emails in seconds, not minutes.</p>
             </div>
 
-            <div class="feature-card">
-                <div class="feature-number">6</div>
-                <h3>Privacy & Security</h3>
-                <p>Your data is safe with enterprise-grade encryption and strict privacy policies.</p>
-                <ul class="feature-list">
-                    <li>End-to-end encryption</li>
-                    <li>GDPR compliant</li>
-                    <li>No data selling or sharing</li>
-                    <li>Secure cloud storage</li>
-                </ul>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-number">7</div>
-                <h3>Multi-Job Support</h3>
-                <p>Apply to unlimited jobs with unique, personalized emails each time.</p>
-                <ul class="feature-list">
-                    <li>Unlimited email generation</li>
-                    <li>Batch processing capability</li>
-                    <li>No daily limits</li>
-                </ul>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-number">8</div>
-                <h3>Professional Templates</h3>
-                <p>AI-designed email formats tailored to your industry and experience level.</p>
-                <ul class="feature-list">
-                    <li>Tested, industry-specific formats</li>
-                    <li>Appropriate language and tone</li>
-                    <li>ATS-friendly content</li>
-                </ul>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-number">9</div>
-                <h3>Real-Time Post Analysis</h3>
-                <p>AI extracts key job details to tailor emails perfectly to each role and company culture.</p>
-                <ul class="feature-list">
-                    <li>Intelligent requirement parsing</li>
-                    <li>Keyword optimization</li>
-                    <li>Role-specific customization</li>
-                </ul>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-number">10</div>
-                <h3>Browser Compatibility</h3>
-                <p>Optimized exclusively for Chrome for fast, stable performance.</p>
-                <ul class="feature-list">
-                    <li>Lightweight and fast</li>
-                    <li>Minimal resource use</li>
-                    <li>Regular updates</li>
-                </ul>
+            <div class="feature-card-modern">
+                <div class="feature-icon-large">🎯</div>
+                <h3>Real-Time Analysis</h3>
+                <p>AI extracts key job details and company culture cues to tailor each email perfectly to the role.</p>
             </div>
         </div>
-    </section>
+    </div>
 
     <!-- CTA Section -->
-    <section class="cta-section">
-        <h2>Ready to Experience These Features?</h2>
-        <p>Start using JobMail AI today and transform your job search.</p>
-        <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">Add to Chrome Now</a>
-    </section>
+    
 </body>
 </html>
-

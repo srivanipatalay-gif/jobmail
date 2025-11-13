@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JobMail AI - Transform Your Job Hunt</title>
     <link rel="icon" href="../assets/icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -21,8 +24,10 @@
 
         /* Navigation */
         nav {
-            background: #ffffff;
-            padding: 1rem 5%;
+          background: #638ecb;
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            box-shadow: 0 2px 10px rgba(99, 142, 203, 0.3);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -35,7 +40,7 @@
         .logo {
             font-size: 1.5rem;
             font-weight: bold;
-            color: #333;
+            color: #FFFFFF;
             cursor: pointer;
             transition: transform 0.3s;
             text-decoration: none;
@@ -43,7 +48,7 @@
 
         .logo:hover {
             transform: scale(1.05);
-            color: #000;
+            color: #4FACFE;
         }
 
         .nav-menu {
@@ -55,36 +60,53 @@
 
         .nav-menu a {
             text-decoration: none;
-            color: #333;
+            color: #FFFFFF;
             font-weight: 500;
             transition: color 0.3s;
         }
 
         .nav-menu a:hover {
-            color: #FF6B6B;
+            color: #4FACFE;
         }
 
         .nav-cta-btn {
-            background: linear-gradient(135deg, #FF6B6B 0%, #FFA07A 100%);
-            color: white;
+          background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: #ffffff !important;
             padding: 0.7rem 1.5rem;
             border-radius: 25px;
             text-decoration: none;
             font-weight: 600;
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: none;
+            transition: all 0.3s;
+            border: 2px solid #0f3460;
             cursor: pointer;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.4);
+        }
+        .nav-cta-btn:hover,
+        .nav-cta-btn:focus,
+        .nav-cta-btn:active,
+        .nav-cta-btn:visited {
+            color: #4FACFE !important;
+            text-decoration: none;
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(15, 52, 96, 0.6);
+            border-color: #4FACFE;
         }
 
-        .nav-cta-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
         }
 
         /* Main Banner Section */
         .banner {
-            background: linear-gradient(135deg, #FFFFFF 0%, #F8FFFE 100%);
+            background: #ffffff;
             padding: 5rem 5%;
             min-height: 80vh;
             display: flex;
@@ -98,7 +120,7 @@
             position: absolute;
             width: 300px;
             height: 300px;
-            background: radial-gradient(circle, rgba(78, 205, 196, 0.1) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(15, 52, 96, 0.1) 0%, transparent 70%);
             top: -100px;
             right: -100px;
             border-radius: 50%;
@@ -110,7 +132,7 @@
             position: absolute;
             width: 250px;
             height: 250px;
-            background: radial-gradient(circle, rgba(255, 107, 107, 0.08) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(22, 33, 62, 0.08) 0%, transparent 70%);
             bottom: -80px;
             left: -80px;
             border-radius: 50%;
@@ -139,10 +161,8 @@
         .banner-image {
             text-align: center;
             order: 2;
+            background: transparent;
         }
-
-        
-        
 
         .banner-text {
             text-align: left;
@@ -153,24 +173,10 @@
             font-size: 3rem;
             margin-bottom: 1.5rem;
             line-height: 1.2;
-            background: linear-gradient(135deg, #2C3E50, #E74C3C, #8E44AD, #3498DB);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradientShift 4s ease infinite;
-        }
-
-        @keyframes gradientShift {
-            0% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-            100% {
-                background-position: 0% 50%;
-            }
+            color: #16213e;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
         }
 
         .banner-text p {
@@ -181,66 +187,192 @@
         }
 
         .cta-btn {
-            background: linear-gradient(135deg, #FF6B6B 0%, #FFA07A 100%);
+            
+          background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
             color: white;
-            padding: 1rem 2.5rem;
-            border-radius: 30px;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 1.1rem;
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: none;
+            transition: all 0.3s;
+            border: 2px solid #0f3460;
             cursor: pointer;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.4);
         }
 
         .cta-btn:hover {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            color: #4FACFE;
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+            box-shadow: 0 8px 20px rgba(15, 52, 96, 0.6);
+            border-color: #4FACFE;
         }
 
-        /* Connect Section */
+        .cta-icon {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+        }
+
+        /* Connect Us Section */
         .connect-section {
-            background: #FFFFFF;
-            padding: 2rem 5%;
             text-align: center;
-            margin: 0;
+            padding: 60px 20px;
+            background: #ffffff;
+            border: none;
         }
 
         .connect-section h2 {
-            font-size: 1.8rem;
-            color: #333;
-            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: #16213e;
+            margin-bottom: 25px;
+            font-weight: 700;
         }
 
-        .linkedin-btn {
+        .connect-section .cta-btn {
             display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            background: #0077B5;
-            color: white;
-            padding: 0.8rem 1.8rem;
-            border-radius: 30px;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: #ffffff;
+            padding: 14px 30px;
+            border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
             font-size: 1rem;
-            transition: transform 0.3s, box-shadow 0.3s;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: 2px solid #0f3460;
+            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.4);
         }
 
-        .linkedin-btn:hover {
+        .connect-section .cta-btn:hover {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            color: #4FACFE;
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 119, 181, 0.4);
+            border-color: #4FACFE;
+            box-shadow: 0 6px 20px rgba(15, 52, 96, 0.6);
         }
 
-        .linkedin-icon {
-            width: 24px;
-            height: 24px;
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.4s ease;
+            border: 2px solid #0f3460;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #555;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.3s;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #0f3460;
+            transform: rotate(90deg);
+        }
+
+        .modal-content h1 {
+            color: #16213e;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #0f3460;
+        }
+
+        .modal-content h2 {
+            color: #16213e;
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .modal-content p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        .modal-content li {
+            margin-bottom: 0.5rem;
+            line-height: 1.7;
+        }
+
+        .modal-content li strong {
+            color: #16213e;
+        }
+
+        .last-updated {
+            color: #777;
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
         }
 
         /* Footer */
         footer {
-            background: #F8F9FA;
+            background: #ffffff;
             padding: 1.5rem 5%;
+            border-top: 2px solid #0f3460;
         }
 
         .footer-content {
@@ -263,10 +395,11 @@
             font-weight: 500;
             font-size: 0.9rem;
             transition: color 0.3s;
+            cursor: pointer;
         }
 
         .footer-links a:hover {
-            color: #FF6B6B;
+            color: #0f3460;
         }
 
         .copyright {
@@ -350,6 +483,19 @@
                 justify-content: center;
                 margin-top: 1rem;
             }
+
+            .modal-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+
+            .modal-content h1 {
+                font-size: 1.5rem;
+            }
+
+            .modal-content h2 {
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
@@ -363,7 +509,12 @@
             <a href="how-it-works.html">How It Works</a>
             <a href="blog.html">Blog</a>
             <a href="subscription.html">Subscription</a>
-            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="nav-cta-btn">Add to Chrome</a>
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="nav-cta-btn">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z"/>
+                </svg>
+                Add to Chrome
+            </a>
         </div>
     </nav>
 
@@ -372,52 +523,62 @@
         <div class="banner-content">
             <!-- Left Side - Image -->
             <div class="banner-image">
-            <img src="/Frontend/assets/homepage.png" 
-            alt="JobMail AI illustration"
-            style="max-width: 100%; height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 8px 25px rgba(0,0,0,0.1)); border-radius: 20px;">
-            </div>
-
+                <img 
+                  src="/Frontend/assets/homepage.png" 
+                  alt="JobMail AI illustration"
+                  style="
+                    max-width: 100%;
+                    height: auto;
+                    display: block;
+                    margin: 0 auto;
+                    border-radius: 20px;
+                    background: transparent;
+                    filter: drop-shadow(0 8px 25px rgba(0, 0, 0, 0.1));
+                  "
+                >
+              </div>
 
             <!-- Right Side - Text Content -->
             <div class="banner-text">
                 <h1>Transform Your Job Hunt with JobMail AI</h1>
                 <p>Smart, personalized job recommendations delivered right to your inbox. Apply faster, land interviews quicker, and take control of your career journey.</p>
-                <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">Add to Chrome</a>
+                <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">
+                    <svg class="cta-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z"/>
+                    </svg>
+                    Add to Chrome
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Connect Us Section -->
-    <section class="connect-section">
+     <section class="connect-section">
         <h2>Connect With Us</h2>
-        <a id="addChromeBtn" href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">Add to Chrome</a>
-
-            <img src="assets/linkedin-icon.png" alt="LinkedIn" class="linkedin-icon">
-            Follow us on LinkedIn
-            <span style="font-size: 1.2rem;">↗</span>
+        <a href="https://www.linkedin.com/company/the-cogniq-ai/posts/?feedView=all" target="_blank" class="cta-btn">
+            <svg class="cta-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            Follow us on LinkedIn ↗
         </a>
-    </section>
+     </section>
+
     
 
     <!-- Footer Section -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-links">
-                <a href="policy/privacy.html">Privacy Policy</a>
-                <a href="policy/terms.html">Terms of Service</a>
-                <a href="policy/refund.html">Refund Policy</a>
-                <a href="policy/contact.html">Contact Us</a>
-                <a href="policy/about.html">About</a>
-            </div>
-            <p class="copyright">© 2025 Cogniq Labs. All rights reserved.</p>
-        </div>
-    </footer>
-    <script>
-        const btn = document.getElementById('addChromeBtn');
-        btn.addEventListener('click', function() {
-            btn.style.color = 'white'; // Changes text color to white
-        });
+        <footer>
+          <div class="footer-content">
+              <div class="footer-links">
+                  <a href="pages/privacy.html">Privacy Policy</a>
+                  <a href="pages/terms.html">Terms of Service</a>
+                  <a href="pages/refund.html">Refund Policy</a>
+                  <a href="pages/contact.html">Contact Us</a>
+                  <a href="pages/about.html">About</a>
+              </div>
+              <p class="copyright">© 2025 Cogniq Labs. All rights reserved.</p>
+          </div>
+        </footer>
+        
     </script>
-    
 </body>
 </html>
