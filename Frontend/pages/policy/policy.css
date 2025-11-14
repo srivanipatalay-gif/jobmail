@@ -41,6 +41,7 @@ body {
     border-radius: 10px; /* Softer radius */
     box-shadow: var(--card-shadow-policy);
     border-top: 5px solid var(--primary-color-policy); /* Accent border on top */
+    position: relative; /* Ensure absolute children (back button) are positioned inside */
 }
 
 h1 {
@@ -138,4 +139,44 @@ strong {
     h2 {
         font-size: 1.35em;
     }
+}
+
+/* Back to home button used in policy pages */
+.back-home-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 40px;
+    height: 40px;
+    border: 2px solid #638ecb;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.back-home-btn:hover {
+    background: #638ecb;
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(99, 142, 203, 0.3);
+}
+
+.back-home-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: #638ecb;
+    transition: fill 0.3s ease;
+}
+
+.back-home-btn:hover svg {
+    fill: white;
+}
+
+@media (max-width: 768px) {
+    .back-home-btn { top: 1rem; right: 1rem; width: 36px; height: 36px; }
+    .back-home-btn svg { width: 18px; height: 18px; }
 }

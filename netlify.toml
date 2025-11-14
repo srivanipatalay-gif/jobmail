@@ -79,11 +79,11 @@
 # --- Policy Pages (Frontend) ---
 [[redirects]]
   from = "/about"
-  to = "/Frontend/pages/about.html"
+  to = "/Frontend/pages/policy/about.html"
   status = 200
 [[redirects]]
   from = "/about.html"
-  to = "/Frontend/pages/about.html"
+  to = "/Frontend/pages/policy/about.html"
   status = 200
 [[redirects]]
   from = "/pricing"
@@ -133,5 +133,13 @@
 [[redirects]]
   from = "/policy/about.html"
   to = "/Frontend/pages/policy/about.html"
+  status = 200
+[[redirects]]
+  from = "/about-new"
+  to = "/Frontend/pages/about-new.html"
+  status = 200
+[[redirects]]
+  from = "/about-new.html"
+  to = "/Frontend/pages/about-new.html"
   status = 200
 # --- END Policy Pages ---

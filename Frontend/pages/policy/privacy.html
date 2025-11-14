@@ -1,14 +1,121 @@
-<!-- File: /Server/JobMail_AI/policy/privacy.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy - JobMail AI</title>
-    <link rel="stylesheet" href="policy.css">
+    <link rel="stylesheet" href="/Frontend/pages/policy/policy.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+            padding: 2rem;
+        }
+
+        .policy-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid #638ecb;
+            position: relative;
+        }
+
+
+        h1 {
+            color: #16213e;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            padding-right: 50px;
+        }
+
+        h2 {
+            color: #16213e;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            line-height: 1.7;
+        }
+
+        li strong {
+            color: #16213e;
+        }
+
+        a {
+            color: #638ecb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        a:hover {
+            color: #4a6fa5;
+            text-decoration: underline;
+        }
+
+        strong {
+            color: #16213e;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .policy-container {
+                padding: 1.5rem;
+                padding-top: 3.5rem;
+            }
+
+            /* back-home button styles are centralized in policy.css */
+
+            h1 {
+                font-size: 2rem;
+                padding-right: 0;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="policy-container">
+        <a href="/Frontend/pages/index.html" class="back-home-btn" title="Back to Home">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            </svg>
+        </a>
+
         <h1>Privacy Policy</h1>
         <p>Last Updated: 23 April 2025</p>
         <p>Your privacy is important to us. This Privacy Policy explains how JobMail AI collects, uses, and protects your information when you use our Chrome Extension.</p>
