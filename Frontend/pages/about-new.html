@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - JobMail AI</title>
+    <!-- Single Favicon -->
+    <link rel="icon" type="image/png" href="/Frontend/assets/browser-tab icon.png">
     <style>
         * {
             margin: 0;
@@ -45,7 +47,7 @@
 
         .logo:hover {
             transform: scale(1.05);
-            color: #4FACFE;
+            color: #FFFFFF;
         }
 
         .nav-menu {
@@ -60,14 +62,22 @@
             color: #FFFFFF;
             font-weight: 500;
             transition: color 0.2s ease;
+            position: relative;
         }
 
         .nav-menu a:hover {
-            color: #4FACFE;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .nav-menu a:active {
+            color: #FFFFFF;
+            text-decoration: none;
         }
 
         .nav-menu a.active {
-            color: #4FACFE;
+            color: #FFFFFF;
+            text-decoration: none;
         }
 
         .cta-btn {
@@ -90,18 +100,21 @@
         .cta-btn:focus,
         .cta-btn:active,
         .cta-btn:visited {
-            color: #4FACFE !important;
+            color: #ffffff !important;
             text-decoration: none;
             background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
             transform: translateY(-2px);
             box-shadow: 0 6px 25px rgba(15, 52, 96, 0.6);
             border-color: #4FACFE;
+            white-space: nowrap;
         }
 
         .chrome-icon {
             width: 20px;
             height: 20px;
             display: inline-block;
+            flex-shrink: 0;
+            color: #ffffff !important;
         }
 
         /* Hero Section */
