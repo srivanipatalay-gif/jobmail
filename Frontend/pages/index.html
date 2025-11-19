@@ -1,510 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JobMail AI - Transform Your Job Hunt</title>
-    <!-- Single Favicon -->
     <link rel="icon" type="image/png" href="/Frontend/assets/browser-tab icon.png">
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #ffffff;
-        }
-
-        /* Navigation */
-        nav {
-          background: #638ecb;
-            backdrop-filter: blur(10px);
-            padding: 1.2rem 5%;
-            box-shadow: 0 2px 10px rgba(99, 142, 203, 0.3);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #FFFFFF;
-            cursor: pointer;
-            transition: transform 0.3s;
-            text-decoration: none;
-        }
-
-        .logo:hover {
-            transform: scale(1.05);
-            color: #FFFFFF;
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .nav-menu a {
-            text-decoration: none;
-            color: #FFFFFF;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-menu a:hover {
-            color: #FFFFFF;
-        }
-
-        .nav-menu a:active {
-            color: #FFFFFF;
-        }
-
-        .nav-cta-btn {
-          background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
-            color: #ffffff !important;
-            padding: 0.7rem 1.5rem;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: 2px solid #0f3460;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.4);
-        }
-        .nav-cta-btn:hover,
-        .nav-cta-btn:focus,
-        .nav-cta-btn:active,
-        .nav-cta-btn:visited {
-            color: #ffffff !important;
-            text-decoration: none;
-            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(15, 52, 96, 0.6);
-            border-color: #4FACFE;
-        }
-
-
-
-        .icon {
-            width: 20px;
-            height: 20px;
-            display: inline-block;
-        }
-
-        /* Main Banner Section */
-        .banner {
-            background: #ffffff;
-            padding: 5rem 5%;
-            min-height: 80vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .banner::before {
-            content: '';
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(15, 52, 96, 0.1) 0%, transparent 70%);
-            top: -100px;
-            right: -100px;
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .banner::after {
-            content: '';
-            position: absolute;
-            width: 250px;
-            height: 250px;
-            background: radial-gradient(circle, rgba(22, 33, 62, 0.08) 0%, transparent 70%);
-            bottom: -80px;
-            left: -80px;
-            border-radius: 50%;
-            animation: float 8s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-
-        .banner-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .banner-image {
-            text-align: center;
-            order: 2;
-            background: transparent;
-        }
-
-        .banner-text {
-            text-align: left;
-            order: 1;
-        }
-
-        .banner-text h1 {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-            color: #16213e;
-            font-weight: 600;
-            letter-spacing: -0.5px;
-            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
-        }
-
-        .banner-text p {
-            font-size: 1.3rem;
-            color: #555;
-            line-height: 1.8;
-            margin-bottom: 2rem;
-        }
-
-        .cta-btn {
-            
-          background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
-            color: white;
-            padding: 0.7rem 1.5rem;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: 2px solid #0f3460;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.4);
-        }
-
-        .cta-btn:hover {
-            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
-            color: #4FACFE;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(15, 52, 96, 0.6);
-            border-color: #4FACFE;
-        }
-
-        .cta-icon {
-            width: 24px;
-            height: 24px;
-            display: inline-block;
-        }
-
-        /* Connect Us Section */
-        .connect-section {
-            text-align: center;
-            padding: 60px 20px;
-            background: #ffffff;
-            border: none;
-        }
-
-        .connect-section h2 {
-            font-size: 2rem;
-            color: #16213e;
-            margin-bottom: 25px;
-            font-weight: 700;
-        }
-
-        .connect-section .cta-btn {
-            display: inline-flex;
-            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
-            color: #ffffff;
-            padding: 14px 30px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease;
-            border: 2px solid #0f3460;
-            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.4);
-        }
-
-        .connect-section .cta-btn:hover {
-            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
-            color: #4FACFE;
-            transform: translateY(-3px);
-            border-color: #4FACFE;
-            box-shadow: 0 6px 20px rgba(15, 52, 96, 0.6);
-        }
-
-        /* Modal Styles */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 2000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.6);
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal.active {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            background: #ffffff;
-            padding: 2.5rem;
-            border-radius: 12px;
-            max-width: 800px;
-            width: 90%;
-            max-height: 85vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-            animation: slideUp 0.4s ease;
-            border: 2px solid #0f3460;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            font-size: 2rem;
-            font-weight: bold;
-            color: #555;
-            cursor: pointer;
-            transition: color 0.3s, transform 0.3s;
-            background: none;
-            border: none;
-            line-height: 1;
-        }
-
-        .modal-close:hover {
-            color: #0f3460;
-            transform: rotate(90deg);
-        }
-
-        .modal-content h1 {
-            color: #16213e;
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-            font-weight: 700;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid #0f3460;
-        }
-
-        .modal-content h2 {
-            color: #16213e;
-            font-size: 1.5rem;
-            margin-top: 1.5rem;
-            margin-bottom: 0.8rem;
-            font-weight: 600;
-        }
-
-        .modal-content p {
-            color: #555;
-            line-height: 1.8;
-            margin-bottom: 1rem;
-        }
-
-        .modal-content ul {
-            margin-left: 1.5rem;
-            margin-bottom: 1rem;
-            color: #555;
-        }
-
-        .modal-content li {
-            margin-bottom: 0.5rem;
-            line-height: 1.7;
-        }
-
-        .modal-content li strong {
-            color: #16213e;
-        }
-
-        .last-updated {
-            color: #777;
-            font-style: italic;
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-
-        /* Footer */
-        footer {
-            background: #ffffff;
-            padding: 1.5rem 5%;
-            border-top: 2px solid #0f3460;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: #555;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: color 0.3s;
-            cursor: pointer;
-        }
-
-        .footer-links a:hover {
-            color: #0f3460;
-        }
-
-        .copyright {
-            color: #777;
-            font-size: 0.85rem;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .banner-image {
-            animation: fadeInLeft 0.8s ease-out;
-        }
-
-        .banner-text {
-            animation: fadeInRight 0.8s ease-out;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .banner-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .banner-text {
-                text-align: center;
-            }
-
-            .banner-text h1 {
-                font-size: 2rem;
-            }
-
-            .banner-text p {
-                font-size: 1.1rem;
-            }
-
-            .footer-links {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            nav {
-                justify-content: center;
-                gap: 1rem;
-            }
-
-            .nav-menu {
-                width: 100%;
-                justify-content: center;
-                margin-top: 1rem;
-            }
-
-            .modal-content {
-                padding: 1.5rem;
-                width: 95%;
-            }
-
-            .modal-content h1 {
-                font-size: 1.5rem;
-            }
-
-            .modal-content h2 {
-                font-size: 1.2rem;
-            }
-        }
-    </style>
+    <!-- Styles -->
+    <link rel="stylesheet" href="/Frontend/styles/style.css">
 </head>
+
 <body>
     <!-- Navigation -->
     <nav>
@@ -515,76 +27,114 @@
             <a href="/how-it-works">How It Works</a>
             <a href="/blog">Blog</a>
             <a href="/subscription">Subscription</a>
-            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="nav-cta-btn">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z"/>
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd"
+                target="_blank" class="nav-cta-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z" />
                 </svg>
                 Add to Chrome
             </a>
         </div>
     </nav>
 
-    <!-- Main Banner Section -->
-    <section class="banner">
-        <div class="banner-content">
-            <!-- Left Side - Image -->
-            <div class="banner-image">
-                <img 
-                  src="/Frontend/assets/homepage.png" 
-                  alt="JobMail AI illustration"
-                  style="
-                    max-width: 100%;
-                    height: auto;
-                    display: block;
-                    margin: 0 auto;
-                    border-radius: 20px;
-                    background: transparent;
-                    filter: drop-shadow(0 8px 25px rgba(0, 0, 0, 0.1));
-                  "
-                >
-              </div>
-
-            <!-- Right Side - Text Content -->
-            <div class="banner-text">
-                <h1>Transform Your Job Hunt with JobMail AI</h1>
-                <p>Smart, personalized job recommendations delivered right to your inbox. Apply faster, land interviews quicker, and take control of your career journey.</p>
-                <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">
-                    <svg class="cta-icon" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z"/>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Transform Your Job Hunt with <span>JobMail AI</span></h1>
+                <p>Smart, personalized job recommendations delivered right to your inbox. Apply faster, land interviews
+                    quicker, and take control of your career journey.</p>
+                <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd"
+                    target="_blank" class="cta-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z" />
                     </svg>
                     Add to Chrome
+                </a>
+            </div>
+            <div class="hero-image">
+                <img src="/Frontend/assets/homepage.png" alt="JobMail AI Dashboard Preview">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="section-header">
+            <h2>Why Choose JobMail AI?</h2>
+            <p>Everything you need to streamline your job search process.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+                <h3>Tailored Emails</h3>
+                <p>Instantly generate personalized, recruiter-friendly emails directly from LinkedIn posts with one
+                    click.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <h3>Instant Alerts</h3>
+                <p>Get notified immediately when relevant positions open up, giving you the first-mover advantage.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+                <h3>Auto-Apply</h3>
+                <p>Streamline your applications with our automated tools that help you apply with one click.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect Section -->
+    <section class="connect-section">
+        <div class="connect-card">
+            <div class="connect-content">
+                <h2>Stay Connected</h2>
+                <p style="margin-bottom: 2rem; opacity: 0.9;">Join our community on LinkedIn for the latest updates and
+                    career tips.</p>
+                <a href="https://www.linkedin.com/company/the-cogniq-ai/posts/?feedView=all" target="_blank"
+                    class="linkedin-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                    Follow us on LinkedIn
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Connect Us Section -->
-     <section class="connect-section">
-        <h2>Connect With Us</h2>
-        <a href="https://www.linkedin.com/company/the-cogniq-ai/posts/?feedView=all" target="_blank" class="cta-btn">
-            <svg class="cta-icon" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-            Follow us on LinkedIn ↗
-        </a>
-     </section>
-
-    
-
-    <!-- Footer Section -->
-        <footer>
-          <div class="footer-content">
-              <div class="footer-links">
-                  <a href="/privacy">Privacy Policy</a>
-                  <a href="/terms">Terms of Service</a>
-                  <a href="/refund">Refund Policy</a>
-                  <a href="/contact">Contact Us</a>
-                  <a href="/about.html">About</a>
-              </div>
-              <p class="copyright">© 2025 Cogniq Labs. All rights reserved.</p>
-          </div>
-        </footer>
-        
-    </script>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms of Service</a>
+                <a href="/refund">Refund Policy</a>
+                <a href="/contact">Contact Us</a>
+            </div>
+            <p class="copyright">© 2025 Cogniq Labs. All rights reserved.</p>
+        </div>
+    </footer>
 </body>
+
 </html>
