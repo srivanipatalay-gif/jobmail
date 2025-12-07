@@ -30,7 +30,6 @@
             background: #fafafa;
         }
 
-        /* Blog Post Container - Wider and more spacious */
         .blog-post-wrapper {
             max-width: 1200px;
             margin: 0 auto;
@@ -58,7 +57,6 @@
             border-color: #0f3460;
         }
 
-        /* Article Layout - Full width native feel */
         article {
             background: white;
             border-radius: 20px;
@@ -66,7 +64,6 @@
             overflow: hidden;
         }
 
-        /* Post Header - Full width hero style */
         .post-header {
             background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
             padding: 3rem 4rem;
@@ -125,7 +122,6 @@
             max-width: 800px;
         }
 
-        /* Article Content - Wider and more readable */
         .post-content {
             padding: 3rem 4rem 4rem;
             max-width: none;
@@ -137,7 +133,6 @@
 
         .post-content h1 {
             display: none;
-            /* Hide first h1 since we show title in header */
         }
 
         .post-content h2 {
@@ -237,7 +232,50 @@
             margin: 3rem 0;
         }
 
-        /* Author & Share Section */
+        /* Tables */
+        .post-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.1);
+        }
+
+        .post-content thead {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+        }
+
+        .post-content th {
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .post-content td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .post-content tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .post-content tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .post-content tbody tr:hover {
+            background: rgba(15, 52, 96, 0.05);
+        }
+
+        /* Author & Footer */
         .post-footer {
             background: #f8f9fa;
             padding: 2rem 4rem;
@@ -278,7 +316,6 @@
             color: #666;
         }
 
-        /* CTA Section */
         .post-cta {
             background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
             padding: 3rem 4rem;
@@ -317,12 +354,10 @@
             color: white;
         }
 
-        /* Footer */
         footer {
             background: #ffffff;
             padding: 1.5rem 5%;
             border-top: 2px solid #0f3460;
-            margin-top: 0;
         }
 
         .footer-content {
@@ -356,7 +391,6 @@
             font-size: 0.85rem;
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
             .post-header {
                 padding: 2rem 1.5rem;
@@ -385,12 +419,20 @@
             .post-cta {
                 padding: 2rem 1.5rem;
             }
+
+            .post-content table {
+                font-size: 0.9rem;
+            }
+
+            .post-content th,
+            .post-content td {
+                padding: 0.8rem 1rem;
+            }
         }
     </style>
 </head>
 
 <body>
-    <!-- Navigation -->
     <nav>
         <a href="/" class="logo">JobMail AI</a>
         <div class="nav-menu">
@@ -543,7 +585,6 @@
         </article>
     </main>
 
-    <!-- Footer -->
     <footer>
         <div class="footer-content">
             <div class="footer-links">
