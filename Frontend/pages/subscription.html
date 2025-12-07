@@ -3,15 +3,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Subscription - JobMail AI</title>
+    <title>Pricing & Plans - JobMail AI | Free & Premium Options</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Choose the perfect JobMail AI plan for your job search. Free tier available with premium features for power users. Affordable pricing with no hidden fees.">
+    <meta name="keywords" content="JobMail AI pricing, job search tools pricing, Chrome extension free, premium job tools">
+    <meta name="author" content="Cogniq Labs">
+    <link rel="canonical" href="https://jobmail.cogniqlabs.com/subscription">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jobmail.cogniqlabs.com/subscription">
+    <meta property="og:title" content="Pricing & Plans - JobMail AI | Free & Premium Options">
+    <meta property="og:description" content="Choose the perfect JobMail AI plan for your job search. Free tier available with premium features for power users. Affordable pricing with no hidden fees.">
+    <meta property="og:image" content="https://jobmail.cogniqlabs.com/Frontend/assets/og-image.png">
+    <meta property="og:site_name" content="JobMail AI">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://jobmail.cogniqlabs.com/subscription">
+    <meta name="twitter:title" content="Pricing & Plans - JobMail AI | Free & Premium Options">
+    <meta name="twitter:description" content="Choose the perfect JobMail AI plan for your job search. Free tier available with premium features for power users. Affordable pricing with no hidden fees.">
+    <meta name="twitter:image" content="https://jobmail.cogniqlabs.com/Frontend/assets/og-image.png">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "JobMail AI Subscription",
+  "description": "Premium job application automation tool",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "0",
+    "highPrice": "9.99",
+    "priceCurrency": "USD"
+  }
+}
+    </script>
     <!-- Single Favicon -->
     <link rel="icon" type="image/png" href="/Frontend/assets/browser-tab icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="/Frontend/styles/style.css">
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.5; color: #1a1a1a; background: #ffffff; }
+        body { font-family: var(--font-family); line-height: 1.5; color: #1a1a1a; background: #ffffff; }
         
         /* Navigation matching reference */
-        nav { background: #638ecb;
+        nav { background: rgba(99, 142, 203, 0.9);
             backdrop-filter: blur(10px);
             padding: 1.2rem 5%;
             box-shadow: 0 2px 10px rgba(99, 142, 203, 0.3);
@@ -23,52 +68,13 @@
             align-items: center;
             flex-wrap: wrap; 
         }
-        .logo { font-size: 1.5rem; font-weight: 700; color: #FFFFFF; text-decoration: none; transition: transform 0.3s; }
-        .logo:hover { transform: scale(1.05); color: #FFFFFF; }
-        .nav-menu { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
-        .nav-menu a { text-decoration: none; color: #FFFFFF; font-weight: 500; transition: color 0.3s; position: relative; }
-        
-        .nav-menu a:hover {
-            color: #FFFFFF;
-        }
-
-        .nav-menu a:active {
-            color: #FFFFFF;
-        }
 
         .nav-menu a:not(.nav-cta):hover { color: #FFFFFF; }
         .nav-menu a:not(.nav-cta):active { color: #FFFFFF; }
-        
-        .nav-cta {
-            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
-            color: white;
-            padding: 0.7rem 1.5rem;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: 2px solid #0f3460;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.4);
-        }
         .icon {
             width: 20px;
             height: 20px;
             display: inline-block;
-        }
-        .nav-cta:focus,
-        .nav-cta:active,
-        .nav-cta:visited,
-        .nav-cta:hover { 
-            color: #ffffff !important;
-            text-decoration: none;
-            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(15, 52, 96, 0.6);
-            border-color: #4FACFE;
         }
 
         
@@ -337,7 +343,6 @@
                 width: 100%;
                 text-align: center;
             }
-            .nav-menu { gap: 1rem; font-size: 0.85rem; }
             .price { font-size: 1.8rem; }
         }
         footer {
@@ -381,6 +386,7 @@
 </head>
 <body>
     <!-- Navigation -->
+        <!-- Navigation -->
     <nav>
         <a href="/" class="logo">JobMail AI</a>
         <div class="nav-menu">
@@ -389,8 +395,9 @@
             <a href="/how-it-works">How It Works</a>
             <a href="/blog">Blog</a>
             <a href="/subscription">Subscription</a>
-            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="nav-cta">
-                <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd"
+                target="_blank" class="nav-cta-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z"/>
                 </svg>
                 Add to Chrome
@@ -461,7 +468,6 @@
                 <a href="/terms">Terms of Service</a>
                 <a href="/refund">Refund Policy</a>
                 <a href="/contact">Contact Us</a>
-                <a href="/about.html">About</a>
             </div>
             <p class="copyright">© 2025 Cogniq Labs. All rights reserved.</p>
         </div>

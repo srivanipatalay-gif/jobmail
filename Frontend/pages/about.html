@@ -6,6 +6,15 @@
     <title>About - JobMail AI</title>
     <!-- Single Favicon -->
     <link rel="icon" type="image/png" href="/Frontend/assets/browser-tab icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="/Frontend/styles/style.css">
+
     <style>
         * {
             margin: 0;
@@ -13,99 +22,14 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        body { font-family: var(--font-family);
             line-height: 1.6;
             color: #333;
             background: #ffffff;
             overflow-x: hidden;
         }
 
-        /* Navigation */
-        nav {
-            background: #638ecb;
-            backdrop-filter: blur(10px);
-            padding: 1.2rem 5%;
-            box-shadow: 0 2px 10px rgba(99, 142, 203, 0.3);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #FFFFFF;
-            cursor: pointer;
-            transition: transform 0.3s;
-            text-decoration: none;
-        }
-
-        .logo:hover {
-            transform: scale(1.05);
-            color: #FFFFFF;
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .nav-menu a {
-            text-decoration: none;
-            color: #FFFFFF;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .nav-menu a:hover {
-            color: #FFFFFF;
-        }
-
-        .nav-menu a.active {
-            color: #FFFFFF;
-        }
-
-        .cta-btn {
-            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
-            color: white;
-            padding: 0.7rem 1.5rem;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: 2px solid #0f3460;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.4);
-        }
-
-        .cta-btn:hover,
-        .cta-btn:focus,
-        .cta-btn:active,
-        .cta-btn:visited {
-            color: #4FACFE !important;
-            text-decoration: none;
-            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(15, 52, 96, 0.6);
-            border-color: #4FACFE;
-        }
-
-        .chrome-icon {
-            width: 20px;
-            height: 20px;
-            display: inline-block;
-            color: #ffffff !important;
-        }
+        
 
         /* Hero Section */
         .hero {
@@ -223,16 +147,18 @@
 </head>
 <body>
     <!-- Navigation -->
+        <!-- Navigation -->
     <nav>
-        <a href="/" class="logo" style="text-decoration: none;">JobMail AI</a>
+        <a href="/" class="logo">JobMail AI</a>
         <div class="nav-menu">
-            <a href="/about-new.html" class="active">About Us</a>
+            <a href="/about-new.html">About Us</a>
             <a href="/features">Features</a>
             <a href="/how-it-works">How It Works</a>
             <a href="/blog">Blog</a>
             <a href="/subscription">Subscription</a>
-            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">
-                <svg class="chrome-icon" viewBox="0 0 24 24" fill="currentColor">
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd"
+                target="_blank" class="nav-cta-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z"/>
                 </svg>
                 Add to Chrome
@@ -268,7 +194,6 @@
                 <a href="/terms">Terms of Service</a>
                 <a href="/refund">Refund Policy</a>
                 <a href="/contact">Contact Us</a>
-                <a href="/about.html">About</a>
             </div>
             <p class="copyright">© 2025 Cogniq Labs. All rights reserved.</p>
         </div>

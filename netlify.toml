@@ -1,6 +1,6 @@
 # --- Assumes you serve from root '.' ---
 [build]
-  command = "npm install"
+  command = "npm install && npm run build:blog"
   functions = "netlify/functions"
   publish = "." # Serve from the Server/JobMail_AI root
 
@@ -44,6 +44,11 @@
 [[redirects]]
   from = "/blog.html"
   to = "/Frontend/pages/blog.html"
+  status = 200
+# Individual blog posts
+[[redirects]]
+  from = "/blog/*"
+  to = "/Frontend/pages/blog/:splat.html"
   status = 200
 [[redirects]]
   from = "/features"
