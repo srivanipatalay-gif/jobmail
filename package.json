@@ -4,6 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build:blog": "node scripts/generate-blog.js",
+    "dev": "npm run build:blog && netlify dev",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -12,7 +14,9 @@
   "dependencies": {
     "bcrypt": "^5.1.1",
     "dotenv": "^16.4.7",
+    "gray-matter": "^4.0.3",
     "jsonwebtoken": "^9.0.2",
+    "markdown-it": "^14.1.0",
     "mongodb": "^6.15.0",
     "node-fetch": "^2.7.0",
     "razorpay": "^2.9.6",

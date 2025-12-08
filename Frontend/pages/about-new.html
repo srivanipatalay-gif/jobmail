@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - JobMail AI | Our Mission to Transform Job Searching</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Meet the team behind JobMail AI. We are building the future of job applications with AI-powered tools that save time and get results. Privacy-first, user-focused.">
+    <meta name="keywords" content="JobMail AI team, about JobMail, Cogniq Labs, job search innovation">
+    <meta name="author" content="Cogniq Labs">
+    <link rel="canonical" href="https://jobmail.cogniqlabs.com/about-new">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jobmail.cogniqlabs.com/about-new">
+    <meta property="og:title" content="About Us - JobMail AI | Our Mission to Transform Job Searching">
+    <meta property="og:description" content="Meet the team behind JobMail AI. We are building the future of job applications with AI-powered tools that save time and get results. Privacy-first, user-focused.">
+    <meta property="og:image" content="https://jobmail.cogniqlabs.com/Frontend/assets/og-image.png">
+    <meta property="og:site_name" content="JobMail AI">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://jobmail.cogniqlabs.com/about-new">
+    <meta name="twitter:title" content="About Us - JobMail AI | Our Mission to Transform Job Searching">
+    <meta name="twitter:description" content="Meet the team behind JobMail AI. We are building the future of job applications with AI-powered tools that save time and get results. Privacy-first, user-focused.">
+    <meta name="twitter:image" content="https://jobmail.cogniqlabs.com/Frontend/assets/og-image.png">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About JobMail AI",
+  "description": "Learn about our mission and team"
+}
+    </script>
+    <!-- Single Favicon -->
+    <link rel="icon" type="image/png" href="/Frontend/assets/browser-tab icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: #638ecb;
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            box-shadow: 0 2px 10px rgba(99, 142, 203, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+            color: #FFFFFF;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #FFFFFF;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .nav-menu a:active {
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .nav-menu a.active {
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid #0f3460;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.4);
+        }
+
+        .cta-btn:hover,
+        .cta-btn:focus,
+        .cta-btn:active,
+        .cta-btn:visited {
+            color: #ffffff !important;
+            text-decoration: none;
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(15, 52, 96, 0.6);
+            border-color: #4FACFE;
+            white-space: nowrap;
+        }
+
+        .chrome-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            flex-shrink: 0;
+            color: #ffffff !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: #ffffff;
+            padding: 5rem 5% 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 142, 203, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -150px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero:after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(99, 142, 203, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -100px;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-30px) translateX(20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #16213e;
+            animation: fadeInUp 1s;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+            animation: fadeInUp 1s 0.2s backwards;
+            color: #555;
+            font-weight: 400;
+        }
+
+        /* Main Content Section */
+        .main-content {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            margin-top: 2rem;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-block {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: #16213e;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            color: #666;
+            text-align: center;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .story-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #555;
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .simple-card {
+            background: #fff;
+            padding: 2rem;
+            border: 2px solid #e8e8e8;
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .simple-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #0f3460, #16213e);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .simple-card:hover {
+            border-color: #0f3460;
+            box-shadow: 0 12px 30px rgba(15, 52, 96, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .simple-card:hover:before {
+            transform: scaleX(1);
+        }
+
+        .simple-card h4 {
+            color: #16213e;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .simple-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Statement Boxes */
+        .big-statement {
+            text-align: center;
+            padding: 2rem 2.5rem;
+            margin: 3rem 0;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(15, 52, 96, 0.3);
+        }
+
+        .big-statement:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(79, 172, 254, 0.1) 0%, transparent 70%);
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .big-statement h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+
+        .big-statement p {
+            font-size: 1.05rem;
+            margin-top: 0.8rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            padding: 1.8rem 2.5rem;
+            margin: 2.5rem 0;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(15, 52, 96, 0.25);
+        }
+
+        .highlight-box p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .highlight-box strong {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Box */
+        .contact-box {
+            text-align: center;
+            padding: 2.5rem;
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            border-radius: 16px;
+            max-width: 600px;
+            margin: 2rem auto 0;
+            transition: all 0.3s;
+        }
+
+        .contact-box:hover {
+            border-color: #0f3460;
+            background: #fff;
+            box-shadow: 0 8px 20px rgba(15, 52, 96, 0.1);
+        }
+
+        .contact-box p {
+            margin-bottom: 1.2rem;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .contact-box a {
+            color: #0f3460;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border-bottom: 2px solid #0f3460;
+            transition: opacity 0.3s;
+        }
+
+        .contact-box a:hover {
+            opacity: 0.7;
+            color: #16213e;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+        }
+
+        .final-cta h2 {
+            color: #fff;
+            font-size: 2.5rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .final-cta p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .final-cta .cta-btn {
+            background: #FFFFFF !important;
+            color: #16213e !important;
+            padding: 1rem 2.5rem;
+            font-size: 1.05rem;
+            border: 2px solid #FFFFFF;
+        }
+
+        .final-cta .cta-btn:hover {
+            background: #4FACFE !important;
+            color: #FFFFFF !important;
+            border-color: #4FACFE;
+        }
+
+        /* Footer */
+        footer {
+            background: #ffffff;
+            padding: 1.5rem 5%;
+            border-top: 2px solid #0f3460;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: #0f3460;
+        }
+
+        .copyright {
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .main-content {
+                padding: 3rem 5%;
+                margin-top: -1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            nav {
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .nav-menu {
+                width: 100%;
+                justify-content: center;
+                margin-top: 1rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .big-statement h3 {
+                font-size: 1.3rem;
+            }
+
+            .big-statement p {
+                font-size: 0.95rem;
+            }
+
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .card-grid {
+                gap: 1.5rem;
+            }
+            
+            .simple-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="/" class="logo" style="text-decoration: none;">JobMail AI</a>
+        <div class="nav-menu">
+            <a href="/about-new.html" class="active">About Us</a>
+            <a href="/features">Features</a>
+            <a href="/how-it-works">How It Works</a>
+            <a href="/blog">Blog</a>
+            <a href="/subscription">Subscription</a>
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd" target="_blank" class="cta-btn">
+                <svg class="chrome-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z"/>
+                </svg>
+                Add to Chrome
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>About Us</h1>
+            <p>Where AI meets ambition to transform your job search journey</p>
+            <p>From endless applications to endless opportunities—one click at a time</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Our Story -->
+        <div class="section-block">
+            <h2 class="section-title">Our Story & Mission</h2>
+            <div class="story-text">
+                Out of the tangled hours and weary hopes of job seekers, JobMail AI was born. A team, once lost in the exhausting routine of LinkedIn applications, determined to rewrite the ending. They created an AI companion to lighten the burden, granting a single click the power to find recruiter emails and set opportunity in motion. The vision grew—fueled by user feedback, grounded by privacy, guided by trust.
+            </div>
+            
+            <div class="big-statement">
+                <h3>We believe job searching shouldn't be a full-time job</h3>
+                <p>That's why we built technology that works as hard as you do</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="simple-card">
+                    <h4>⏰ Save Hours Every Week</h4>
+                    <p>Automate tedious applications and focus on what matters—preparing for interviews and building your career.</p>
+                </div>
+                <div class="simple-card">
+                    <h4>📈 Boost Interview Rates</h4>
+                    <p>Tailored applications that get noticed by recruiters and increase your chances of landing interviews.</p>
+                </div>
+                <div class="simple-card">
+                    <h4>🤖 AI-Powered Simplicity</h4>
+                    <p>One-click applications with smart email detection and custom cover letters generated instantly.</p>
+                </div>
+            </div>
+
+            <div class="story-text" style="margin-top: 2rem;">
+                <strong>✨ Why It Matters:</strong> Every feature we build is laser-focused on one mission—helping you land your dream job faster while keeping your data private and secure.
+            </div>
+        </div>
+
+        <!-- What Makes Us Different -->
+        <div class="section-block">
+            <h2 class="section-title">What Makes Us Different</h2>
+            <p class="section-subtitle">Built specifically for job seekers who value speed, privacy, and results</p>
+            
+            <div class="big-statement">
+                <h3>Trusted by job seekers worldwide to accelerate their careers</h3>
+                <p>Join a community that's landing interviews 3x faster</p>
+            </div>
+            
+            <div class="card-grid">
+                <div class="simple-card">
+                    <h4>🎯 LinkedIn Native</h4>
+                    <p>Works directly on LinkedIn—no tab switching, no copy-pasting. Seamless integration with your workflow.</p>
+                </div>
+                <div class="simple-card">
+                    <h4>🔐 Private & Secure</h4>
+                    <p>End-to-end encryption, no third-party sharing. Your data stays yours, always protected and secure.</p>
+                </div>
+                <div class="simple-card">
+                    <h4>⚡ Fast & Simple</h4>
+                    <p>Auto-detects recruiter emails, creates custom applications, and opens Gmail—all in seconds.</p>
+                </div>
+            </div>
+
+            <div class="story-text" style="margin-top: 2rem;">
+                <strong>💪 Built Different:</strong> While others complicate the process, we simplify it. No gimmicks, no data selling—just smart technology that puts you in front of the right people at the right time.
+            </div>
+        </div>
+
+        <!-- Contact Us -->
+        <div class="section-block">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-box">
+                <p>Have questions? We'd love to hear from you.</p>
+                <a href="mailto:team@cogniqlabs.com">team@cogniqlabs.com</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms of Service</a>
+                <a href="/refund">Refund Policy</a>
+                <a href="/contact">Contact Us</a>
+                <a href="/about.html">About</a>
+            </div>
+            <p class="copyright">© 2025 Cogniq Labs. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started with JobMail AI: Your Ultimate Job Search Companion - JobMail AI Blog</title>
+    <meta name="description" content="Learn how to supercharge your job search with JobMail AI - the Chrome extension that helps you apply to jobs faster with AI-powered email generation.">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Getting Started with JobMail AI: Your Ultimate Job Search Companion">
+    <meta property="og:description" content="Learn how to supercharge your job search with JobMail AI - the Chrome extension that helps you apply to jobs faster with AI-powered email generation.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://jobmail.cogniqlabs.com/blog/getting-started-jobmail-ai">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/Frontend/assets/browser-tab icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="/Frontend/styles/style.css">
+
+    <style>
+        body {
+            background: #fafafa;
+        }
+
+        .blog-post-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 5% 4rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #0f3460;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            transform: translateX(-3px);
+            border-color: #0f3460;
+        }
+
+        article {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .post-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 3rem 4rem;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .post-category {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .post-date,
+        .post-read-time {
+            color: #666;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .post-date::before {
+            content: "📅";
+        }
+
+        .post-read-time::before {
+            content: "⏱️";
+        }
+
+        .post-title {
+            font-size: 2.8rem;
+            color: #16213e;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.5px;
+        }
+
+        .post-description {
+            font-size: 1.25rem;
+            color: #555;
+            line-height: 1.7;
+            max-width: 800px;
+        }
+
+        .post-content {
+            padding: 3rem 4rem 4rem;
+            max-width: none;
+        }
+
+        .post-content>*:first-child {
+            margin-top: 0;
+        }
+
+        .post-content h1 {
+            display: none;
+        }
+
+        .post-content h2 {
+            font-size: 1.8rem;
+            color: #16213e;
+            margin: 3rem 0 1.2rem;
+            font-weight: 700;
+            padding-bottom: 0.6rem;
+            border-bottom: 3px solid #0f3460;
+        }
+
+        .post-content h3 {
+            font-size: 1.4rem;
+            color: #0f3460;
+            margin: 2rem 0 1rem;
+            font-weight: 600;
+        }
+
+        .post-content p {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .post-content ul,
+        .post-content ol {
+            margin: 1.5rem 0 2rem 1.5rem;
+            line-height: 1.9;
+        }
+
+        .post-content li {
+            margin-bottom: 0.8rem;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .post-content strong {
+            color: #16213e;
+            font-weight: 600;
+        }
+
+        .post-content a {
+            color: #0f3460;
+            text-decoration: underline;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .post-content a:hover {
+            color: #16213e;
+        }
+
+        .post-content code {
+            background: #f0f4f8;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+        }
+
+        .post-content pre {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            color: #f0f4f8;
+            padding: 1.8rem 2rem;
+            border-radius: 16px;
+            overflow-x: auto;
+            margin: 2rem 0;
+            box-shadow: 0 4px 20px rgba(15, 52, 96, 0.2);
+        }
+
+        .post-content pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        .post-content blockquote {
+            border-left: 5px solid #0f3460;
+            padding: 1.5rem 2rem;
+            background: linear-gradient(90deg, rgba(15, 52, 96, 0.05) 0%, transparent 100%);
+            margin: 2rem 0;
+            border-radius: 0 12px 12px 0;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        .post-content blockquote p {
+            margin-bottom: 0;
+            font-style: italic;
+        }
+
+        .post-content hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, #0f3460, rgba(15, 52, 96, 0.1));
+            margin: 3rem 0;
+        }
+
+        /* Tables */
+        .post-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(15, 52, 96, 0.1);
+        }
+
+        .post-content thead {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+        }
+
+        .post-content th {
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .post-content td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        .post-content tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .post-content tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .post-content tbody tr:hover {
+            background: rgba(15, 52, 96, 0.05);
+        }
+
+        /* Author & Footer */
+        .post-footer {
+            background: #f8f9fa;
+            padding: 2rem 4rem;
+            border-top: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: #16213e;
+        }
+
+        .author-role {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .post-cta {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            padding: 3rem 4rem;
+            text-align: center;
+            color: white;
+        }
+
+        .post-cta h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .post-cta p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .post-cta .cta-btn {
+            background: white;
+            color: #16213e;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+
+        .post-cta .cta-btn:hover {
+            background: transparent;
+            color: white;
+        }
+
+        footer {
+            background: #ffffff;
+            padding: 1.5rem 5%;
+            border-top: 2px solid #0f3460;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #0f3460;
+        }
+
+        .copyright {
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .post-header {
+                padding: 2rem 1.5rem;
+            }
+
+            .post-title {
+                font-size: 1.8rem;
+            }
+
+            .post-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .post-content h2 {
+                font-size: 1.4rem;
+            }
+
+            .post-content p {
+                font-size: 1rem;
+            }
+
+            .post-footer {
+                padding: 1.5rem;
+            }
+
+            .post-cta {
+                padding: 2rem 1.5rem;
+            }
+
+            .post-content table {
+                font-size: 0.9rem;
+            }
+
+            .post-content th,
+            .post-content td {
+                padding: 0.8rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="/" class="logo">JobMail AI</a>
+        <div class="nav-menu">
+            <a href="/about-new.html">About Us</a>
+            <a href="/features">Features</a>
+            <a href="/how-it-works">How It Works</a>
+            <a href="/blog">Blog</a>
+            <a href="/subscription">Subscription</a>
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd"
+                target="_blank" class="nav-cta-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z" />
+                </svg>
+                Add to Chrome
+            </a>
+        </div>
+    </nav>
+
+    <main class="blog-post-wrapper">
+        <a href="/blog" class="back-link">← Back to Blog</a>
+
+        <article>
+            <header class="post-header">
+                <div class="post-meta">
+                    <span class="post-category">Getting Started</span>
+                    <span class="post-date">December 7, 2025</span>
+                    <span class="post-read-time">8 min read</span>
+                </div>
+                <h1 class="post-title">Getting Started with JobMail AI: Your Ultimate Job Search Companion</h1>
+                <p class="post-description">Learn how to supercharge your job search with JobMail AI - the Chrome extension that helps you apply to jobs faster with AI-powered email generation.</p>
+            </header>
+
+            <div class="post-content">
+                <p>Are you tired of spending hours crafting the perfect cold email for every job application? <strong>JobMail AI</strong> is here to transform your job search experience and help you land your dream job faster than ever.</p>
+<h2>What is JobMail AI?</h2>
+<p>JobMail AI is a powerful Chrome extension that integrates directly with LinkedIn to revolutionize your job application process. Instead of spending 30 minutes crafting each cold email, you can now generate personalized, recruiter-ready emails in just 30 seconds.</p>
+<h3>Key Features</h3>
+<ul>
+<li><strong>Automatic Email Detection</strong>: Instantly detects recruiter email addresses from LinkedIn job posts</li>
+<li><strong>AI-Powered Personalization</strong>: Generates custom emails based on the job description and your profile</li>
+<li><strong>One-Click Gmail Integration</strong>: Opens your composed email directly in Gmail, ready to send</li>
+<li><strong>Resume-Based Customization</strong>: Tailors each email to highlight your most relevant experience</li>
+<li><strong>Privacy First</strong>: Your data stays secure and is never sold to third parties</li>
+</ul>
+<h2>How to Install JobMail AI</h2>
+<p>Getting started with JobMail AI takes less than a minute:</p>
+<h3>Step 1: Visit the Chrome Web Store</h3>
+<p>Head to the <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd">Chrome Web Store</a> and search for “JobMail AI” or click the link above.</p>
+<h3>Step 2: Add to Chrome</h3>
+<p>Click the blue “Add to Chrome” button. A popup will appear asking for permissions - don’t worry, we only request the minimum permissions needed to help you find jobs.</p>
+<h3>Step 3: Pin the Extension</h3>
+<p>For easy access, pin JobMail AI to your Chrome toolbar by clicking the puzzle piece icon and selecting the pin next to JobMail AI.</p>
+<p><strong>That’s it!</strong> You’re now ready to supercharge your job search.</p>
+<h2>Your First Application with JobMail AI</h2>
+<p>Once installed, here’s how to send your first AI-powered job application:</p>
+<h3>Finding Job Posts</h3>
+<ol>
+<li>Navigate to LinkedIn and search for jobs in your field</li>
+<li>Look for posts where recruiters share their email addresses</li>
+<li>When JobMail AI detects an email, you’ll see a “Generate Email” button appear</li>
+</ol>
+<h3>Generating Your Email</h3>
+<p>When you click “Generate Email,” our AI analyzes:</p>
+<ul>
+<li><strong>The job description</strong> to understand what the company is looking for</li>
+<li><strong>Your uploaded resume</strong> to highlight your most relevant skills</li>
+<li><strong>Best practices</strong> for cold emailing recruiters</li>
+</ul>
+<p>Within seconds, you’ll have a personalized, professional email ready to send.</p>
+<h3>Sending Your Application</h3>
+<p>The email opens directly in Gmail (or your preferred email client), pre-filled and ready to go. Simply review, make any personal touches you’d like, and hit send!</p>
+<h2>Why Job Seekers Love JobMail AI</h2>
+<h3>Save Hours Every Week</h3>
+<p>The average job seeker spends 10-15 hours per week on applications. With JobMail AI, you can apply to more positions in less time, freeing you up to:</p>
+<ul>
+<li>Prepare for interviews</li>
+<li>Network with professionals in your field</li>
+<li>Develop new skills</li>
+<li>Actually enjoy your job search (yes, it’s possible!)</li>
+</ul>
+<h3>Higher Quality Applications</h3>
+<p>Our AI doesn’t just save time—it helps you write better emails:</p>
+<ul>
+<li><strong>Personalized openers</strong> that grab attention</li>
+<li><strong>Relevant skill highlights</strong> matched to the job</li>
+<li><strong>Professional tone</strong> that recruiters appreciate</li>
+<li><strong>Proper formatting</strong> that looks clean and organized</li>
+</ul>
+<h3>Better Response Rates</h3>
+<p>Users report <strong>3x higher response rates</strong> compared to their manually written emails. Why? Because every email is:</p>
+<ul>
+<li>Specifically tailored to the position</li>
+<li>Professionally written with proven templates</li>
+<li>Sent quickly while the job post is still fresh</li>
+</ul>
+<h2>Privacy and Security</h2>
+<p>We take your privacy seriously. Here’s our commitment to you:</p>
+<ul>
+<li><strong>No data selling</strong>: Your information is never sold to third parties</li>
+<li><strong>Secure storage</strong>: All data is encrypted end-to-end</li>
+<li><strong>Minimal permissions</strong>: We only request what’s absolutely necessary</li>
+<li><strong>Transparent practices</strong>: You can delete your data anytime</li>
+</ul>
+<h2>Tips for Success</h2>
+<p>To get the most out of JobMail AI, follow these best practices:</p>
+<h3>Keep Your Resume Updated</h3>
+<p>Upload your most current resume to ensure the AI can highlight your latest achievements and skills.</p>
+<h3>Apply Early</h3>
+<p>When you see a job post, apply quickly! Fresh applications get more attention than those that arrive days later.</p>
+<h3>Follow Up Strategically</h3>
+<p>If you don’t hear back within a week, consider sending a brief follow-up email. Persistence (not pestering) pays off.</p>
+<h3>Track Your Applications</h3>
+<p>Keep a simple spreadsheet of where you’ve applied, when, and any responses. This helps you stay organized and follow up appropriately.</p>
+<h2>Ready to Transform Your Job Search?</h2>
+<p>Stop spending hours on applications that might not even get read. With JobMail AI, you can:</p>
+<ul>
+<li>Apply to more positions in less time</li>
+<li>Send higher-quality, personalized emails</li>
+<li>Focus on what matters: preparing for interviews</li>
+</ul>
+<p><strong><a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd">Add JobMail AI to Chrome</a></strong> and start landing more interviews today!</p>
+<hr>
+<p><em>Have questions about JobMail AI? Reach out to us at <a href="mailto:team@cogniqlabs.com">team@cogniqlabs.com</a> — we’d love to hear from you!</em></p>
+
+            </div>
+
+            <div class="post-footer">
+                <div class="author-info">
+                    <div class="author-avatar">JM</div>
+                    <div>
+                        <div class="author-name">JobMail AI Team</div>
+                        <div class="author-role">Content Team</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="post-cta">
+                <h3>Ready to Transform Your Job Search?</h3>
+                <p>Join thousands of job seekers who are landing interviews 3x faster.</p>
+                <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd"
+                    target="_blank" class="cta-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z" />
+                    </svg>
+                    Add JobMail AI to Chrome
+                </a>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms of Service</a>
+                <a href="/refund">Refund Policy</a>
+                <a href="/contact">Contact Us</a>
+            </div>
+            <p class="copyright">© 2025 Cogniq Labs. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

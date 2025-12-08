@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobMail AI - AI-Powered Job Application Chrome Extension</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Transform your job search with JobMail AI. Automatically generate personalized cold emails from LinkedIn job posts. Apply faster, land interviews quicker with our free Chrome extension.">
+    <meta name="keywords" content="job search, cold email generator, LinkedIn extension, job application, AI email, recruiter email finder, career tools, Chrome extension">
+    <meta name="author" content="Cogniq Labs">
+    <link rel="canonical" href="https://jobmail.cogniqlabs.com">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jobmail.cogniqlabs.com">
+    <meta property="og:title" content="JobMail AI - AI-Powered Job Application Chrome Extension">
+    <meta property="og:description" content="Transform your job search with JobMail AI. Automatically generate personalized cold emails from LinkedIn job posts. Apply faster, land interviews quicker with our free Chrome extension.">
+    <meta property="og:image" content="https://jobmail.cogniqlabs.com/Frontend/assets/og-image.png">
+    <meta property="og:site_name" content="JobMail AI">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://jobmail.cogniqlabs.com">
+    <meta name="twitter:title" content="JobMail AI - AI-Powered Job Application Chrome Extension">
+    <meta name="twitter:description" content="Transform your job search with JobMail AI. Automatically generate personalized cold emails from LinkedIn job posts. Apply faster, land interviews quicker with our free Chrome extension.">
+    <meta name="twitter:image" content="https://jobmail.cogniqlabs.com/Frontend/assets/og-image.png">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "JobMail AI",
+  "description": "AI-powered Chrome extension that helps job seekers generate personalized cold emails from LinkedIn job posts",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Chrome",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "ratingCount": "50"
+  }
+}
+    </script>
+    <link rel="icon" type="image/png" href="/Frontend/assets/browser-tab icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/Frontend/styles/style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="/" class="logo">JobMail AI</a>
+        <div class="nav-menu">
+            <a href="/about-new.html">About Us</a>
+            <a href="/features">Features</a>
+            <a href="/how-it-works">How It Works</a>
+            <a href="/blog">Blog</a>
+            <a href="/subscription">Subscription</a>
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd"
+                target="_blank" class="nav-cta-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z" />
+                </svg>
+                Add to Chrome
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Transform Your Job Hunt with <span>JobMail AI</span></h1>
+                <p>Smart, personalized job recommendations delivered right to your inbox. Apply faster, land interviews
+                    quicker, and take control of your career journey.</p>
+                <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd"
+                    target="_blank" class="cta-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z" />
+                    </svg>
+                    Add to Chrome
+                </a>
+            </div>
+            <div class="hero-image">
+                <img src="/Frontend/assets/homepage.png" alt="JobMail AI Dashboard Preview">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="section-header">
+            <h2>Why Choose JobMail AI?</h2>
+            <p>Everything you need to streamline your job search process.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+                <h3>Tailored Emails</h3>
+                <p>Instantly generate personalized, recruiter-friendly emails directly from LinkedIn posts with one
+                    click.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <h3>Instant Alerts</h3>
+                <p>Get notified immediately when relevant positions open up, giving you the first-mover advantage.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </div>
+                <h3>Auto-Apply</h3>
+                <p>Streamline your applications with our automated tools that help you apply with one click.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect Section -->
+    <section class="connect-section">
+        <div class="connect-card">
+            <div class="connect-content">
+                <h2>Stay Connected</h2>
+                <p style="margin-bottom: 2rem; opacity: 0.9;">Join our community on LinkedIn for the latest updates and
+                    career tips.</p>
+                <a href="https://www.linkedin.com/company/the-cogniq-ai/posts/?feedView=all" target="_blank"
+                    class="linkedin-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                    Follow us on LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms of Service</a>
+                <a href="/refund">Refund Policy</a>
+                <a href="/contact">Contact Us</a>
+            </div>
+            <p class="copyright">© 2025 Cogniq Labs. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
