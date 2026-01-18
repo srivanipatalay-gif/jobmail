@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - JobMail AI</title>
+    <!-- Single Favicon -->
+    <link rel="icon" type="image/png" href="/assets/browser-tab icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="/styles/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { font-family: var(--font-family);
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        
+
+        /* Hero Section */
+        .hero {
+            background: #ffffff;
+            padding: 5rem 5% 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 142, 203, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -150px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero:after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(99, 142, 203, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -100px;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            50% { transform: translateY(-30px) translateX(20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #16213e;
+            animation: fadeInUp 1s;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 1s 0.2s backwards;
+            color: #555;
+            font-weight: 400;
+        }
+
+        /* Main Content Section */
+        .main-content {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            margin-top: 2rem;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Footer */
+        footer {
+            background: #ffffff;
+            padding: 1.5rem 5%;
+            border-top: 2px solid #0f3460;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #555;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: #0f3460;
+        }
+
+        .copyright {
+            color: #777;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+        <!-- Navigation -->
+    <nav>
+        <a href="/" class="logo">JobMail AI</a>
+        <div class="nav-menu">
+            <a href="/about-new.html">About Us</a>
+            <a href="/features">Features</a>
+            <a href="/how-it-works">How It Works</a>
+            <a href="/blog">Blog</a>
+            <a href="/subscription">Subscription</a>
+            <a href="https://chromewebstore.google.com/detail/jobmail-ai-%E2%80%93-free-cold-em/cmbfapbfoidfiachhjnnolciohmhaofd"
+                target="_blank" class="nav-cta-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728z"/>
+                </svg>
+                Add to Chrome
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>About Us</h1>
+            <p>Where AI meets ambition to transform your job search journey</p>
+            <p>From endless applications to endless opportunities—one click at a time</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Content intentionally same as about-new -->
+        <div class="section-block">
+            <h2 class="section-title">Our Story & Mission</h2>
+            <div class="story-text">
+                Out of the tangled hours and weary hopes of job seekers, JobMail AI was born. A team, once lost in the exhausting routine of LinkedIn applications, determined to rewrite the ending. They created an AI companion to lighten the burden, granting a single click the power to find recruiter emails and set opportunity in motion. The vision grew—fueled by user feedback, grounded by privacy, guided by trust.
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms of Service</a>
+                <a href="/refund">Refund Policy</a>
+                <a href="/contact">Contact Us</a>
+            </div>
+            <p class="copyright">© 2025 Cogniq Labs. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+
+
