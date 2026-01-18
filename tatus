@@ -1,0 +1,76 @@
+[33mf9c3b31[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mblog4[m[33m, [m[1;31morigin/blog4[m[33m)[m Add professional blog: Email First, LinkedIn Next
+[33mae5c4d8[m Add blog: follow up after job application email
+[33m6f219f6[m Add blog: How Long Should a Job Application Email Be?
+[33m4499bcb[m Add job application email checklist blog post
+[33mfbc8a30[m Add blog: What Recruiters See First in a Job Application Email
+[33mbd3696e[m[33m ([m[1;31morigin/blog3[m[33m, [m[1;32mblog3[m[33m)[m Add blog post: Improve AI job application emails
+[33m4c562ce[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m, [m[1;32mblog2[m[33m)[m Remove broken JobMail_AI submodule reference
+[33mfc08bd8[m Merge branch 'tushar'
+[33me399452[m Added npm run dev
+[33mfb9f433[m Fixed style issues
+[33m824190f[m Added new blog and table styles updated
+[33m85541e8[m Added blog automation and improved overall SEO
+[33m0614cfb[m Added tag to verify site on Yahoo!
+[33m7b5823b[m Improved Home Page
+[33m3daf2b2[m Saving changes on tushar branch
+[33md3e579c[m updated all code on tushar branch
+[33m20963a3[m Saved changes on tushar branch
+[33m45b9523[m Updated code on tushar branch
+[33mf5b16f1[m updated all code
+[33me07e887[m Updated frontend files on tushar branch
+[33ma1fc3cc[m index
+[33m4d07919[m Image is not showing
+[33ma79251b[m deleted duplicate files
+[33ma204645[m Cleaned folder structure
+[33mbffe0ba[m Implement new home design, pages, and favicon
+[33m4e8f224[m prompt update: contact details hallucination resolved
+[33mc140931[m prompt update: contact details hallucination resolved
+[33m8317e53[m prompt udpate, contact details
+[33m17c614a[m prompt update: contact details email body
+[33m39d5947[m prompt update: contact details
+[33m52edfe9[m prompt update: contact info body
+[33mb0c6d82[m Subject pick Correction
+[33m0fd2bca[m enhanced with producthunt
+[33mf3d4848[m updated  producthunt
+[33m5757aa2[m added producthunt
+[33m5b536e8[m text
+[33mcca9f1e[m added webstore link
+[33m9166fcc[m ...
+[33mb05b325[m updated index page and styles
+[33m159b7b1[m updated index page
+[33mc64313b[m enhanced index page
+[33mc550f70[m updated index page
+[33mda9bd80[m added new index page
+[33m9054709[m added homepage
+[33ma8acc43[m discount
+[33m5d3859c[m discount
+[33m161790d[m Removed back button from Privacy Policy Pages
+[33m21b29ba[m Added Privacy Policy Pages
+[33mf8a0c61[m Removed Comments
+[33m55d9ff5[m url fix
+[33me0ead9e[m UI
+[33ma69a2e7[m geo
+[33md2b7f4d[m geolocation
+[33m9fb669e[m countryh code
+[33m0c4f3b6[m initiate file fix
+[33m3ac3da5[m adding paypal - try 1
+[33m308c215[m removed comments
+[33mf1e5b9e[m removed comments
+[33mf9ba981[m message updated
+[33mc56b630[m Improved UI
+[33mec0e957[m fixes for style and js file load in html
+[33m26cf4a4[m login.html
+[33m44b2927[m js file 404 fix
+[33m24119f5[m added library
+[33me6f42b3[m added admin page
+[33m6fc86f8[m added payment page styles
+[33mac3e8b6[m reciept too long, issue resolution
+[33m22d60c5[m added razorpay dependency in package.json
+[33m06b780f[m payment migration to netlify server
+[33m3732fbb[m email body prompt updates
+[33m63c8a0d[m company name extraction prompt update
+[33m933914d[m now sending extracted data to extension
+[33m56e7fd8[m two api calls + model to gemini 2.0
+[33m59b3733[m added enpoint to get user status
+[33mf5113e4[m Implement server-side Gemini API call
+[33m11f79cf[m Initial commit
